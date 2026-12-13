@@ -65,7 +65,7 @@ function showView(name) {
 
 async function init() {
   try {
-    const res = await fetch("./data/manifest.json");
+    const res = await fetch(`./data/manifest.json?t=${Date.now()}`, { cache: "no-store" });
     if (!res.ok) throw new Error("تعذر تحميل manifest.json");
     state.manifest = await res.json();
     renderSubjectsView();
@@ -138,14 +138,17 @@ async function openSubject(subject) {
     const allQuestionsMap = new Map();
 
     const promises = subject.lectures.map(async (lec) => {
-      const res = await fetch(lec.file);
+      const res = await fetch(`${lec.file}?t=${Date.now()}`, { cache: "no-store" });
       if (!res.ok) throw new Error(`فشل تحميل ${lec.file}`);
       const raw = await res.json();
       const rawList = Array.isArray(raw) ? raw : raw.questions || [];
 
       const normalized = rawList.map((q, idx) => ({
         ...q,
-        id: q.id || `${subject.id}-${lec.id}-Q${idx + 1}`,
+        id:
+          q.id !== undefined && q.id !== null && String(q.id).trim() !== ""
+            ? String(q.id)
+            : `${subject.id}-${lec.id}-Q${idx + 1}`,
         lectureLabel: q.lecture ? `محاضرة ${q.lecture}` : lec.title
       }));
 
@@ -156,15 +159,19 @@ async function openSubject(subject) {
     settled.forEach((result) => {
       if (result.status === "fulfilled") {
         const { lecId, questions } = result.value;
-        lecturesData[lecId] = questions;
-        questions.forEach((q) => allQuestionsMap.set(q.id, q));
+        const uniqueQuestions = questions.map((q) => {
+          const finalId = allQuestionsMap.has(q.id) ? `${lecId}-${q.id}` : q.id;
+          return { ...q, id: finalId };
+        });
+        lecturesData[lecId] = uniqueQuestions;
+        uniqueQuestions.forEach((q) => allQuestionsMap.set(q.id, q));
       }
     });
 
     let exams = [];
     if (subject.examsFile) {
       try {
-        const examsRes = await fetch(subject.examsFile);
+        const examsRes = await fetch(`${subject.examsFile}?t=${Date.now()}`, { cache: "no-store" });
         if (examsRes.ok) exams = await examsRes.json();
       } catch {
         exams = [];
@@ -242,7 +249,7 @@ function renderSubjectHome() {
 
     exams.forEach((exam) => {
       const resolvedQuestions = (exam.questionIds || [])
-        .map((id) => allQuestionsMap.get(id))
+        .map((id) => allQuestionsMap.get(String(id)))
         .filter(Boolean);
 
       const card = document.createElement("div");
@@ -667,6 +674,7 @@ document.querySelectorAll(".filter-btn").forEach((btn) => {
 });
 
 init();
+
 // === الوضع الليلي + اختصارات الكيبورد + حركة تبديل الأسئلة ===
 (function setupUXEnhancements() {
   const THEME_KEY = "quiz_platform_theme";
@@ -699,7 +707,7 @@ init();
     observer.observe(qTextEl, { childList: true, characterData: true, subtree: true });
   }
 
-  // اختصارات الكيبورد أثناء الاختبار (أرقام 1-4 للخيارات والأسهم للتنقل)
+  // اختصارات الكيبورد أثناء الاختبار (أرقام 1-6 للخيارات والأسهم للتنقل)
   document.addEventListener("keydown", (e) => {
     const quizActive = document.getElementById("quiz-view")?.classList.contains("active");
     if (!quizActive) return;

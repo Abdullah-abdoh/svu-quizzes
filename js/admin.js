@@ -13,7 +13,10 @@ function applyTheme(theme) {
 }
 applyTheme(localStorage.getItem(THEME_KEY) || "light");
 themeBtn.addEventListener("click", () => {
-  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  const next =
+    document.documentElement.getAttribute("data-theme") === "dark"
+      ? "light"
+      : "dark";
   applyTheme(next);
 });
 
@@ -42,7 +45,9 @@ function showStatus(elId, msg, isOk) {
 // === تحميل قائمة المواد والملفات الحالية من manifest.json ===
 async function loadManifestOptions() {
   try {
-    const res = await fetch("./data/manifest.json");
+    const res = await fetch(`./data/manifest.json?t=${Date.now()}`, {
+      cache: "no-store",
+    });
     if (!res.ok) return;
     const manifest = await res.json();
 
@@ -85,17 +90,21 @@ async function loadManifestOptions() {
   }
 }
 
-document.getElementById("delete-file-select").addEventListener("change", (e) => {
-  if (e.target.value) {
-    document.getElementById("delete-custom-path").value = e.target.value;
-  }
-});
+document
+  .getElementById("delete-file-select")
+  .addEventListener("change", (e) => {
+    if (e.target.value) {
+      document.getElementById("delete-custom-path").value = e.target.value;
+    }
+  });
 
 // === التبديل بين التبويبات ===
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     activeTab = btn.dataset.tab;
-    document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+    document
+      .querySelectorAll(".tab-btn")
+      .forEach((b) => b.classList.remove("active"));
     btn.classList.add("active");
     document.querySelectorAll(".tab-content").forEach((c) => {
       c.style.display = c.id === activeTab ? "block" : "none";
@@ -111,19 +120,34 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
   const options = optInputs.map((i) => i.value.trim());
   const correctIndex = parseInt(
     document.querySelector('input[name="correct-opt"]:checked').value,
-    10
+    10,
   );
   const explanation = document.getElementById("q-exp").value.trim();
 
-  if (!question) return showStatus("action-status", "الرجاء كتابة نص السؤال أولاً.", false);
+  if (!question)
+    return showStatus("action-status", "الرجاء كتابة نص السؤال أولاً.", false);
   if (options.some((o) => !o)) {
-    return showStatus("action-status", "الرجاء تعبئة جميع الخيارات الأربعة.", false);
+    return showStatus(
+      "action-status",
+      "الرجاء تعبئة جميع الخيارات الأربعة.",
+      false,
+    );
   }
 
-  const fileBase = document.getElementById("file-name").value.replace(/\.json$/i, "").toUpperCase();
+  const fileBase = document
+    .getElementById("file-name")
+    .value.replace(/\.json$/i, "")
+    .toUpperCase();
   const id = `${fileBase || "LEC"}-Q${String(formQuestions.length + 1).padStart(2, "0")}`;
 
-  formQuestions.push({ id, question, code, options, correctIndex, explanation });
+  formQuestions.push({
+    id,
+    question,
+    code,
+    options,
+    correctIndex,
+    explanation,
+  });
 
   document.getElementById("q-text").value = "";
   document.getElementById("q-code").value = "";
@@ -181,11 +205,21 @@ function validateJsonBox() {
       throw new Error("الملف لا يحتوي على مصفوفة questions صالحة.");
     }
     list.forEach((q, i) => {
-      if (!q.question || !Array.isArray(q.options) || typeof q.correctIndex !== "number") {
-        throw new Error(`السؤال رقم ${i + 1} ينقصه question أو options أو correctIndex.`);
+      if (
+        !q.question ||
+        !Array.isArray(q.options) ||
+        typeof q.correctIndex !== "number"
+      ) {
+        throw new Error(
+          `السؤال رقم ${i + 1} ينقصه question أو options أو correctIndex.`,
+        );
       }
     });
-    showStatus("json-check-banner", `✅ الملف سليم 100% ويحتوي على ${list.length} سؤال.`, true);
+    showStatus(
+      "json-check-banner",
+      `✅ الملف سليم 100% ويحتوي على ${list.length} سؤال.`,
+      true,
+    );
     return parsed;
   } catch (err) {
     showStatus("json-check-banner", `❌ خطأ في JSON: ${err.message}`, false);
@@ -193,18 +227,26 @@ function validateJsonBox() {
   }
 }
 
-document.getElementById("btn-validate-json").addEventListener("click", validateJsonBox);
+document
+  .getElementById("btn-validate-json")
+  .addEventListener("click", validateJsonBox);
 
 function buildFinalPayload() {
   const title = document.getElementById("lecture-title").value.trim();
   if (activeTab === "form-tab") {
     if (formQuestions.length === 0) {
-      showStatus("action-status", "أضف سؤالاً واحداً على الأقل قبل الحفظ.", false);
+      showStatus(
+        "action-status",
+        "أضف سؤالاً واحداً على الأقل قبل الحفظ.",
+        false,
+      );
       return null;
     }
     return {
-      title: title || document.getElementById("file-name").value.replace(/\.json$/i, ""),
-      questions: formQuestions
+      title:
+        title ||
+        document.getElementById("file-name").value.replace(/\.json$/i, ""),
+      questions: formQuestions,
     };
   } else {
     const parsed = validateJsonBox();
@@ -224,10 +266,13 @@ document.getElementById("btn-download-json").addEventListener("click", () => {
   const payload = buildFinalPayload();
   if (!payload) return;
 
-  let fileName = document.getElementById("file-name").value.trim() || "lecture.json";
+  let fileName =
+    document.getElementById("file-name").value.trim() || "lecture.json";
   if (!fileName.endsWith(".json")) fileName += ".json";
 
-  const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {
+    type: "application/json",
+  });
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
@@ -235,11 +280,12 @@ document.getElementById("btn-download-json").addEventListener("click", () => {
   a.click();
   URL.revokeObjectURL(url);
 
-  const slug = document.getElementById("subject-slug").value.trim() || "subject";
+  const slug =
+    document.getElementById("subject-slug").value.trim() || "subject";
   showStatus(
     "action-status",
     `✅ تم تنزيل ${fileName}. ضعه داخل data/${slug}/ ثم شغّل: node scripts/generate-manifest.js`,
-    true
+    true,
   );
 });
 
@@ -255,7 +301,7 @@ function getGhConfig() {
     owner: document.getElementById("gh-owner").value.trim(),
     repo: document.getElementById("gh-repo").value.trim(),
     branch: document.getElementById("gh-branch").value.trim() || "main",
-    token: document.getElementById("gh-token").value.trim()
+    token: document.getElementById("gh-token").value.trim(),
   };
 }
 
@@ -265,139 +311,156 @@ document.getElementById("btn-save-gh").addEventListener("click", () => {
 });
 
 // === النشر المباشر على GitHub ===
-document.getElementById("btn-publish-github").addEventListener("click", async () => {
-  try {
-    const payload = buildFinalPayload();
-    if (!payload) return;
+document
+  .getElementById("btn-publish-github")
+  .addEventListener("click", async () => {
+    try {
+      const payload = buildFinalPayload();
+      if (!payload) return;
 
-    const { owner, repo, branch, token } = getGhConfig();
-    const slug = document.getElementById("subject-slug").value.trim();
-    let fileName = document.getElementById("file-name").value.trim();
+      const { owner, repo, branch, token } = getGhConfig();
+      const slug = document.getElementById("subject-slug").value.trim();
+      let fileName = document.getElementById("file-name").value.trim();
 
-    if (!owner || !repo || !token) {
-      throw new Error("أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.");
+      if (!owner || !repo || !token) {
+        throw new Error(
+          "أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.",
+        );
+      }
+      if (!slug || !fileName) {
+        throw new Error("الرجاء تحديد مجلد المادة واسم الملف.");
+      }
+      if (slug.includes("..") || fileName.includes("..")) {
+        throw new Error("مسار الملف غير صالح.");
+      }
+      if (!fileName.endsWith(".json")) fileName += ".json";
+
+      const filePath = `data/${slug}/${fileName}`;
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      };
+
+      showStatus("action-status", "⏳ جاري رفع الملف إلى GitHub...", true);
+
+      let sha = undefined;
+      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+      if (checkRes.ok) {
+        const existing = await checkRes.json();
+        sha = existing.sha;
+      }
+
+      const body = {
+        message: `${sha ? "Update" : "Add"} ${filePath} via Admin Panel`,
+        content: utf8ToBase64(JSON.stringify(payload, null, 2)),
+        branch,
+      };
+      if (sha) body.sha = sha;
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers,
+        body: JSON.stringify(body),
+      });
+
+      if (!putRes.ok) {
+        const errData = await putRes.json();
+        throw new Error(errData.message || `HTTP ${putRes.status}`);
+      }
+
+      showStatus(
+        "action-status",
+        `✅ تم نشر ${filePath} بنجاح! خلال ~30 ثانية سيحدّث GitHub Actions الموقع تلقائياً.`,
+        true,
+      );
+    } catch (err) {
+      showStatus("action-status", `❌ ${err.message}`, false);
     }
-    if (!slug || !fileName) {
-      throw new Error("الرجاء تحديد مجلد المادة واسم الملف.");
-    }
-    if (slug.includes("..") || fileName.includes("..")) {
-      throw new Error("مسار الملف غير صالح.");
-    }
-    if (!fileName.endsWith(".json")) fileName += ".json";
-
-    const filePath = `data/${slug}/${fileName}`;
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json"
-    };
-
-    showStatus("action-status", "⏳ جاري رفع الملف إلى GitHub...", true);
-
-    let sha = undefined;
-    const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
-    if (checkRes.ok) {
-      const existing = await checkRes.json();
-      sha = existing.sha;
-    }
-
-    const body = {
-      message: `${sha ? "Update" : "Add"} ${filePath} via Admin Panel`,
-      content: utf8ToBase64(JSON.stringify(payload, null, 2)),
-      branch
-    };
-    if (sha) body.sha = sha;
-
-    const putRes = await fetch(apiUrl, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify(body)
-    });
-
-    if (!putRes.ok) {
-      const errData = await putRes.json();
-      throw new Error(errData.message || `HTTP ${putRes.status}`);
-    }
-
-    showStatus(
-      "action-status",
-      `✅ تم نشر ${filePath} بنجاح! خلال ~30 ثانية سيحدّث GitHub Actions الموقع تلقائياً.`,
-      true
-    );
-  } catch (err) {
-    showStatus("action-status", `❌ ${err.message}`, false);
-  }
-});
+  });
 
 // === الحذف المباشر من GitHub ===
-document.getElementById("btn-delete-github").addEventListener("click", async () => {
-  try {
-    const { owner, repo, branch, token } = getGhConfig();
-    if (!owner || !repo || !token) {
-      throw new Error("أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.");
+document
+  .getElementById("btn-delete-github")
+  .addEventListener("click", async () => {
+    try {
+      const { owner, repo, branch, token } = getGhConfig();
+      if (!owner || !repo || !token) {
+        throw new Error(
+          "أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.",
+        );
+      }
+
+      let filePath = document.getElementById("delete-custom-path").value.trim();
+      if (!filePath) {
+        filePath = document.getElementById("delete-file-select").value.trim();
+      }
+      filePath = filePath.replace(/^\.?\//, "");
+
+      if (!filePath) {
+        throw new Error("اختر محاضرة أو اكتب مسار الملف المراد حذفه.");
+      }
+      if (!filePath.startsWith("data/") || filePath.includes("..")) {
+        throw new Error(
+          "لأمان الموقع، يُسمح فقط بحذف الملفات الموجودة داخل مجلد data/ .",
+        );
+      }
+
+      const ok = confirm(
+        `هل أنت متأكد تماماً من حذف الملف:\n${filePath}\nمن المستودع؟`,
+      );
+      if (!ok) return;
+
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+      const headers = {
+        Authorization: `Bearer ${token}`,
+        Accept: "application/vnd.github+json",
+        "Content-Type": "application/json",
+      };
+
+      showStatus(
+        "delete-status",
+        "⏳ جاري التحقق من الملف وحذفه من GitHub...",
+        true,
+      );
+
+      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+      if (!checkRes.ok) {
+        throw new Error("الملف غير موجود في المستودع أو المسار غير صحيح.");
+      }
+      const existing = await checkRes.json();
+
+      const delRes = await fetch(apiUrl, {
+        method: "DELETE",
+        headers,
+        body: JSON.stringify({
+          message: `Delete ${filePath} via Admin Panel`,
+          sha: existing.sha,
+          branch,
+        }),
+      });
+
+      if (!delRes.ok) {
+        const errData = await delRes.json();
+        throw new Error(errData.message || `HTTP ${delRes.status}`);
+      }
+
+      const selectEl = document.getElementById("delete-file-select");
+      [...selectEl.options].forEach((opt) => {
+        if (opt.value === filePath) opt.remove();
+      });
+      document.getElementById("delete-custom-path").value = "";
+
+      showStatus(
+        "delete-status",
+        `✅ تم حذف ${filePath} بنجاح! خلال ~30 ثانية سيزيله GitHub Actions من الموقع تلقائياً.`,
+        true,
+      );
+    } catch (err) {
+      showStatus("delete-status", `❌ ${err.message}`, false);
     }
-
-    let filePath = document.getElementById("delete-custom-path").value.trim();
-    if (!filePath) {
-      filePath = document.getElementById("delete-file-select").value.trim();
-    }
-    filePath = filePath.replace(/^\.?\//, "");
-
-    if (!filePath) {
-      throw new Error("اختر محاضرة أو اكتب مسار الملف المراد حذفه.");
-    }
-    if (!filePath.startsWith("data/") || filePath.includes("..")) {
-      throw new Error("لأمان الموقع، يُسمح فقط بحذف الملفات الموجودة داخل مجلد data/ .");
-    }
-
-    const ok = confirm(`هل أنت متأكد تماماً من حذف الملف:\n${filePath}\nمن المستودع؟`);
-    if (!ok) return;
-
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json"
-    };
-
-    showStatus("delete-status", "⏳ جاري التحقق من الملف وحذفه من GitHub...", true);
-
-    const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
-    if (!checkRes.ok) {
-      throw new Error("الملف غير موجود في المستودع أو المسار غير صحيح.");
-    }
-    const existing = await checkRes.json();
-
-    const delRes = await fetch(apiUrl, {
-      method: "DELETE",
-      headers,
-      body: JSON.stringify({
-        message: `Delete ${filePath} via Admin Panel`,
-        sha: existing.sha,
-        branch
-      })
-    });
-
-    if (!delRes.ok) {
-      const errData = await delRes.json();
-      throw new Error(errData.message || `HTTP ${delRes.status}`);
-    }
-
-    const selectEl = document.getElementById("delete-file-select");
-    [...selectEl.options].forEach((opt) => {
-      if (opt.value === filePath) opt.remove();
-    });
-    document.getElementById("delete-custom-path").value = "";
-
-    showStatus(
-      "delete-status",
-      `✅ تم حذف ${filePath} بنجاح! خلال ~30 ثانية سيزيله GitHub Actions من الموقع تلقائياً.`,
-      true
-    );
-  } catch (err) {
-    showStatus("delete-status", `❌ ${err.message}`, false);
-  }
-});
+  });
 
 loadManifestOptions();
+
