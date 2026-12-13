@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>منصة اختبارات الأتمتة الشاملة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="./index.html" class="brand-mark">🎓 منصة الأتمتة</a>
+      <div class="top-nav-actions">
+        <a href="./admin.html" class="btn btn-outline btn-sm">➕ إدارة الأسئلة</a>
+        <button id="btn-theme-toggle" class="btn btn-outline btn-sm" type="button">🌙 ليلي</button>
+      </div>
+    </nav>
+    <!-- 1. الصفحة الرئيسية: اختيار المادة -->
+    <section id="subjects-view" class="view active">
+      <header class="hero">
+        <h1 id="site-title">جاري التحميل...</h1>
+        <p id="site-subtitle"></p>
+        <div class="stats-bar">
+          <div class="stat-pill">عدد المواد: <strong id="global-subjects">0</strong></div>
+          <div class="stat-pill">إجمالي الأسئلة بالمنصة: <strong id="global-questions">0</strong></div>
+        </div>
+      </header>
+
+      <div class="section-block">
+        <h2 class="section-title">📂 المواد المتاحة</h2>
+        <div id="subjects-grid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- 2. صفحة المادة المختارة -->
+    <section id="home-view" class="view">
+      <div class="back-bar">
+        <button id="btn-back-subjects" class="btn btn-outline">→ العودة لجميع المواد</button>
+      </div>
+
+      <header class="hero">
+        <h1 id="course-title"></h1>
+        <p id="course-subtitle"></p>
+        <div class="stats-bar">
+          <div class="stat-pill">أسئلة المادة: <strong id="stat-total">0</strong></div>
+          <div class="stat-pill">المحاضرات: <strong id="stat-lectures">0</strong></div>
+          <div class="stat-pill stat-danger">أخطائي بهذه المادة: <strong id="stat-mistakes">0</strong></div>
+        </div>
+      </header>
+
+      <div id="subject-loading" class="loading-box" style="display: none;">
+        جاري تحميل أسئلة المادة...
+      </div>
+
+      <div id="subject-content">
+        <div class="quick-actions">
+          <button id="btn-random-exam" class="btn btn-primary btn-lg">
+            🎯 امتحان شامل عشوائي
+          </button>
+          <button id="btn-review-mistakes" class="btn btn-danger btn-lg" disabled>
+            🔁 راجع أخطائي (<span id="mistakes-btn-count">0</span>)
+          </button>
+        </div>
+
+        <div class="options-bar">
+          <label class="checkbox-label">
+            <input type="checkbox" id="toggle-shuffle-questions" checked />
+            خلط ترتيب الأسئلة في كل محاولة
+          </label>
+        </div>
+
+        <div class="section-block">
+          <h2 class="section-title">📚 اختبارات المحاضرات (تصحيح فوري + تعليل)</h2>
+          <div id="lectures-grid" class="cards-grid"></div>
+        </div>
+
+        <div class="section-block" id="exams-section" style="display: none;">
+          <h2 class="section-title">📝 النماذج الامتحانية الثابتة (بمؤقت)</h2>
+          <div id="exams-grid" class="cards-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. واجهة الاختبار -->
+    <section id="quiz-view" class="view">
+      <div class="quiz-header">
+        <div>
+          <span id="quiz-mode-badge" class="badge"></span>
+          <h2 id="quiz-title"></h2>
+        </div>
+        <div class="quiz-header-actions">
+          <div id="quiz-timer" class="timer" style="display: none;">00:00</div>
+          <button id="btn-exit-quiz" class="btn btn-outline">خروج</button>
+        </div>
+      </div>
+
+      <div class="progress-wrapper">
+        <div class="progress-info">
+          <span id="progress-text">السؤال 1 من 10</span>
+          <span id="answered-count">تمت الإجابة: 0</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progress-fill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="question-card">
+        <div class="question-meta">
+          <span id="question-id-tag" class="meta-tag"></span>
+          <span id="question-lec-tag" class="meta-tag"></span>
+        </div>
+        <h3 id="question-text" class="question-text"></h3>
+        <pre id="question-code" class="code-block" dir="ltr" style="display: none;"><code></code></pre>
+        <div id="options-list" class="options-list"></div>
+
+        <div id="instant-feedback" class="explanation-box" style="display: none;">
+          <strong id="feedback-status"></strong>
+          <p id="feedback-text"></p>
+        </div>
+      </div>
+
+      <div class="quiz-nav">
+        <button id="btn-prev" class="btn btn-outline">السابق</button>
+        <button id="btn-finish" class="btn btn-success">إنهاء وعرض النتيجة</button>
+        <button id="btn-next" class="btn btn-primary">التالي</button>
+      </div>
+
+      <div class="question-palette-wrapper">
+        <p class="palette-title">التنقل السريع بين الأسئلة:</p>
+        <div id="question-palette" class="question-palette"></div>
+      </div>
+    </section>
+
+    <!-- 4. واجهة النتيجة والمراجعة -->
+    <section id="result-view" class="view">
+      <div class="result-summary">
+        <h2 id="result-title">نتيجة الاختبار</h2>
+        <div id="result-score-circle" class="score-circle">0%</div>
+        <div class="result-stats">
+          <div class="r-stat r-correct">صحيح: <strong id="res-correct">0</strong></div>
+          <div class="r-stat r-wrong">خطأ: <strong id="res-wrong">0</strong></div>
+          <div class="r-stat r-skipped">متروك: <strong id="res-skipped">0</strong></div>
+        </div>
+        <div class="result-actions">
+          <button id="btn-retry-quiz" class="btn btn-primary">إعادة نفس الاختبار</button>
+          <button id="btn-back-home" class="btn btn-outline">العودة لصفحة المادة</button>
+        </div>
+      </div>
+
+      <div class="review-filters">
+        <button class="filter-btn active" data-filter="all">الكل</button>
+        <button class="filter-btn" data-filter="wrong">الأخطاء والمتروك فقط</button>
+        <button class="filter-btn" data-filter="correct">الصحيحة فقط</button>
+      </div>
+
+      <div id="review-list" class="review-list"></div>
+    </section>
+  </div>
+
+  <script src="./js/app.js"></script>
+</body>
+</html>

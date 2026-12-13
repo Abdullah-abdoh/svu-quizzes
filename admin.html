@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إدارة وإضافة وحذف الأسئلة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="container">
+    <nav class="top-nav">
+      <a href="./index.html" class="brand-mark">→ العودة للمنصة</a>
+      <div class="top-nav-actions">
+        <button id="btn-theme-toggle" class="btn btn-outline btn-sm" type="button">🌙 ليلي</button>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>🛠️ لوحة إدارة الأسئلة</h1>
+      <p>إضافة وتحديث وحذف المحاضرات على GitHub مباشرة من المتصفح</p>
+    </header>
+
+    <!-- 1. إعدادات GitHub -->
+    <section class="admin-panel">
+      <details open>
+        <summary style="cursor: pointer; font-weight: 800; font-size: 1.05rem;">
+          ⚙️ إعدادات الربط مع GitHub (تُحفظ بمتصفحك فقط)
+        </summary>
+        <div class="form-grid" style="margin-top: 14px;">
+          <div class="field">
+            <label for="gh-owner">اسم حساب GitHub</label>
+            <input id="gh-owner" class="input" value="Abdullah-abdoh" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="gh-repo">اسم المستودع (Repository)</label>
+            <input id="gh-repo" class="input" placeholder="مثال: svu-quizzes" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="gh-branch">الفرع (Branch)</label>
+            <input id="gh-branch" class="input" value="main" dir="ltr" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="gh-token">GitHub Personal Access Token</label>
+          <input id="gh-token" type="password" class="input" placeholder="github_pat_..." dir="ltr" />
+        </div>
+        <button id="btn-save-gh" class="btn btn-outline btn-sm" type="button">💾 حفظ إعدادات GitHub بالمتصفح</button>
+        <div id="gh-save-status" class="status-banner"></div>
+      </details>
+    </section>
+
+    <!-- 2. إضافة أو تعديل محاضرة -->
+    <section class="admin-panel">
+      <h2>➕ إضافة أو تحديث محاضرة</h2>
+      <div class="form-grid">
+        <div class="field">
+          <label for="subject-slug">مجلد المادة (اختر موجود أو اكتب جديد)</label>
+          <input id="subject-slug" list="existing-subjects" class="input" value="iis202-databases" placeholder="مثال: iis202-databases" dir="ltr" />
+          <datalist id="existing-subjects"></datalist>
+        </div>
+        <div class="field">
+          <label for="file-name">اسم ملف المحاضرة</label>
+          <input id="file-name" class="input" value="lec2.json" placeholder="مثال: lec2.json" dir="ltr" />
+        </div>
+        <div class="field">
+          <label for="lecture-title">عنوان المحاضرة (يظهر للطلاب)</label>
+          <input id="lecture-title" class="input" placeholder="مثال: المحاضرة 2: النموذج العلائقي" />
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="form-tab" type="button">✍️ إضافة سؤال بسؤال</button>
+        <button class="tab-btn" data-tab="json-tab" type="button">📋 لصق أو رفع ملف JSON جاهز</button>
+      </div>
+
+      <!-- تبويب الفورم -->
+      <div id="form-tab" class="tab-content">
+        <div class="field">
+          <label for="q-text">نص السؤال</label>
+          <textarea id="q-text" class="textarea" placeholder="اكتب السؤال هنا..."></textarea>
+        </div>
+
+        <div class="field">
+          <label for="q-code">كود SQL أو برمجة (اختياري)</label>
+          <textarea id="q-code" class="textarea code-input" style="min-height: 80px;" placeholder="SELECT * FROM Students;"></textarea>
+        </div>
+
+        <div class="field">
+          <label>الخيارات (حدّد الدائرة بجانب الإجابة الصحيحة)</label>
+          <div class="option-row">
+            <input type="radio" name="correct-opt" value="0" checked />
+            <input class="input q-opt" placeholder="الخيار الأول (أ)" />
+          </div>
+          <div class="option-row">
+            <input type="radio" name="correct-opt" value="1" />
+            <input class="input q-opt" placeholder="الخيار الثاني (ب)" />
+          </div>
+          <div class="option-row">
+            <input type="radio" name="correct-opt" value="2" />
+            <input class="input q-opt" placeholder="الخيار الثالث (ج)" />
+          </div>
+          <div class="option-row">
+            <input type="radio" name="correct-opt" value="3" />
+            <input class="input q-opt" placeholder="الخيار الرابع (د)" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="q-exp">التعليل (لماذا هذه الإجابة هي الصحيحة؟)</label>
+          <textarea id="q-exp" class="textarea" style="min-height: 75px;" placeholder="اكتب تعليل الإجابة..."></textarea>
+        </div>
+
+        <button id="btn-add-question" class="btn btn-primary" type="button">➕ إضافة السؤال للقائمة</button>
+
+        <div style="margin-top: 18px;">
+          <h3 style="font-size: 0.98rem; margin-bottom: 10px;">
+            الأسئلة المضافة حالياً (<span id="form-q-count">0</span>)
+          </h3>
+          <div id="form-questions-list"></div>
+        </div>
+      </div>
+
+      <!-- تبويب JSON -->
+      <div id="json-tab" class="tab-content" style="display: none;">
+        <div class="field">
+          <label for="json-file-input">رفع ملف JSON من جهازك (اختياري)</label>
+          <input id="json-file-input" type="file" accept=".json" class="input" />
+        </div>
+        <div class="field">
+          <label for="json-raw">أو الصق كود الـ JSON مباشرة هنا</label>
+          <textarea id="json-raw" class="textarea code-input" placeholder='{"title": "المحاضرة 2", "questions": [ ... ]}'></textarea>
+        </div>
+        <button id="btn-validate-json" class="btn btn-outline" type="button">🔍 فحص صحة الـ JSON</button>
+        <div id="json-check-banner" class="status-banner"></div>
+      </div>
+
+      <hr style="border: none; border-top: 1px solid var(--border); margin: 20px 0;" />
+
+      <div class="quick-actions" style="margin-bottom: 0;">
+        <button id="btn-publish-github" class="btn btn-primary btn-lg" type="button">
+          🚀 نشر مباشر على GitHub
+        </button>
+        <button id="btn-download-json" class="btn btn-outline btn-lg" type="button">
+          ⬇️ تحميل JSON فقط (محلي)
+        </button>
+      </div>
+      <div id="action-status" class="status-banner"></div>
+    </section>
+
+    <!-- 3. قسم الحذف -->
+    <section class="admin-panel" style="border-color: rgba(220, 38, 38, 0.35);">
+      <h2 style="color: var(--danger);">🗑️ حذف محاضرة أو ملف من المنصة</h2>
+      <p style="font-size: 0.88rem; color: var(--muted); margin-bottom: 14px;">
+        الحذف محصور فقط داخل مجلد <code>data/</code> ولن يعمل بدون الـ GitHub Token الخاص بك.
+      </p>
+
+      <div class="form-grid">
+        <div class="field">
+          <label for="delete-file-select">اختر ملفاً موجوداً من المنصة</label>
+          <select id="delete-file-select" class="input">
+            <option value="">-- اختر محاضرة للحذف --</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="delete-custom-path">أو اكتب المسار يدوياً (اختياري)</label>
+          <input id="delete-custom-path" class="input" placeholder="مثال: data/iis202-databases/lec2.json" dir="ltr" />
+        </div>
+      </div>
+
+      <button id="btn-delete-github" class="btn btn-danger" type="button">
+        🗑️ حذف الملف من GitHub
+      </button>
+      <div id="delete-status" class="status-banner"></div>
+    </section>
+  </div>
+
+  <script src="./js/admin.js"></script>
+</body>
+</html>

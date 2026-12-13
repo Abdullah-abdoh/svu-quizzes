@@ -1,0 +1,9 @@
+.github/workflows/deploy.yml
+
+scripts/generate-manifest.js
+
+index.html
+
+css/style.css
+
+js/app.js
