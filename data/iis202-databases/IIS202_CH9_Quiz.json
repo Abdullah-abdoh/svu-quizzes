@@ -1,0 +1,737 @@
+{
+  "course_code": "IIS202",
+  "course_name": "تصميم وبنيان قواعد البيانات (Database Architecture and Design)",
+  "chapter_number": 9,
+  "chapter_title": "الفصل التاسع: لغة الاستعلامات المهيكلة SQL (2) (مراجعة امتحانية شاملة)",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "الاختيار (Selection) والإسقاط (Projection)",
+      "question": "في تعليمة `SELECT` (الفصل التاسع)، ما المقصود بعملية «الاختيار» (`Selection`)، وكيف يتم ربط عدة شروط فيها؟",
+      "options": [
+        "استرجاع مجموعة جزئية من «تسجيلات (أسطر)» المصدر بناءً على شرط أو مجموعة شروط تُربط بالمعاملات المنطقية `AND, OR, NOT`",
+        "استرجاع مجموعة جزئية من «أعمدة» المصدر مع إمكانية إعادة تسميتها",
+        "دمج جدولين دون أي شرط للحصول على كل الأزواج الممكنة",
+        "تجميع السجلات المتشابهة وإلغاء التكرار منها"
+      ],
+      "correctIndex": 0,
+      "explanation": "الاختيار (`Selection`) يُنفّذ عبر بند `WHERE` لاسترجاع مجموعة جزئية من «الأسطر/التسجيلات»، وتُربط الشروط المتعددة بـ `AND, OR, NOT`."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "الاختيار (Selection) والإسقاط (Projection)",
+      "question": "بناءً على جدول `Employee` في الفصل التاسع: `(1, A, HR)`, `(2, B, Finance)`, `(3, C, HR)`, `(4, D, Sales)`، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT * FROM Employee WHERE id <= 3 AND name <> 'B';`",
+      "options": [
+        "السجلان `(1, A, HR)` و `(3, C, HR)` فقط",
+        "السجلات `(1, A, HR)` و `(2, B, Finance)` و `(3, C, HR)`",
+        "السجل `(2, B, Finance)` فقط",
+        "السجلان `(1, A, HR)` و `(4, D, Sales)`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تتبّع الشرطين (ص4): `id <= 3` يختار السجلات (1، 2، 3)، ثم `AND name <> 'B'` (الاسم لا يساوي B) يستبعد السجل (2)، فيبقى السجلان `(1, A, HR)` و`(3, C, HR)`."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "الاختيار (Selection) والإسقاط (Projection)",
+      "question": "ما الذي تتيحه عملية «الإسقاط» (`Projection`) عند استرجاع البيانات بتعليمة `SELECT` وفق الفصل التاسع؟",
+      "options": [
+        "استرجاع مجموعة جزئية من أعمدة المصدر، مع إمكانية ترتيبها بغير ترتيبها في المصدر وإعطائها تسميات جديدة (باستخدام `AS`)",
+        "استرجاع جميع أعمدة الجدول حصراً بنفس ترتيب إنشائها",
+        "حذف الأعمدة غير المختارة نهائياً من الجدول الأصلي",
+        "ربط جدولين عبر مفتاح مستورد"
+      ],
+      "correctIndex": 0,
+      "explanation": "مثال ص5: `SELECT section AS S, Name AS E FROM Employee ORDER BY section;` — هنا استرجعنا عمودين فقط، وبعكس ترتيبهما الأصلي في الجدول، مع إعطائهما اسمين جديدين (`S` و`E`)."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الاختيار (Selection) والإسقاط (Projection)",
+      "question": "في مثال الإسقاط (ص5) على `Employee(Id, Name, Section)`: `(1, A, HR)`, `(2, B, Finance)`, `(3, C, HR)`, `(4, D, Sales)`، عند تنفيذ:\n`SELECT section AS S, Name AS E FROM Employee ORDER BY section;`\nما هو عنوان العمودين وأول سطر يظهر في النتيجة؟",
+      "options": [
+        "عنوان العمودين `(S, E)` وأول سطر هو `(Finance, B)`",
+        "عنوان العمودين `(section, Name)` وأول سطر هو `(HR, A)`",
+        "عنوان العمودين `(E, S)` وأول سطر هو `(A, HR)`",
+        "عنوان العمودين `(S, E)` وأول سطر هو `(Sales, D)`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تغيّر `AS` عنواني العمودين إلى `S` و`E`، وبما أن الترتيب الافتراضي لـ `ORDER BY section` هو تصاعدي أبجدياً (`ASC`) فيأتي `Finance` أولاً قبل `HR` و`Sales`."
+    },
+    {
+      "id": 5,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "الاختيار (Selection) والإسقاط (Projection)",
+      "question": "الرمز `<>` في شرط `WHERE` بلغة SQL يعني «لا يساوي».",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ كما ورد في مثال الاختيار (ص4): `name <> 'B'` أي الاسم لا يساوي `'B'`."
+    },
+    {
+      "id": 6,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "الاختيار (Selection) والإسقاط (Projection)",
+      "question": "عند تنفيذ عملية الإسقاط في `SELECT`، يجب دائماً كتابة أسماء الأعمدة بنفس الترتيب الذي وُجدت به في الجدول المصدر.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ نصت فقرة الإسقاط (ص5) صراحةً على أنه «يمكن ترتيب الأعمدة المسترجعة بغير ترتيبها في المصدر ويمكن أيضاً إعطاؤها تسميات جديدة»."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "عند اختيار البيانات من جدولين في تعليمة `SELECT` دون تطبيق أي طريقة من طرق الضم (أو شرط ربط) بينهما (مثل `SELECT S_Name, E_Name FROM Employee, Section;`)، ماذا تكون النتيجة؟",
+      "options": [
+        "الضم الداخلي (`Inner Join`)",
+        "الجداء الديكارتي (`Product`) لمحتوى الجدولين (كل سجل من الأول مع جميع سجلات الثاني)",
+        "تقاطع الجدولين (`Intersect`)",
+        "رسالة خطأ نحوي"
+      ],
+      "correctIndex": 1,
+      "explanation": "معلومة محورية في ص6 وص9: اختيار السجلات من جدولين دون ربطهما بإحدى طرق الضم الأربع يُنتج «الجداء الديكارتي» (`Product`)."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "أي نمط من أنماط الضم الأربعة يُرجع «فقط السجلات التي لها مقابل في الطرف الآخر» من كلا الجدولين (اليساري واليميني)؟",
+      "options": [
+        "`Inner Join`",
+        "`Left Join`",
+        "`Right Join`",
+        "`Full Outer Join`"
+      ],
+      "correctIndex": 0,
+      "explanation": "احفظ جدول الضم الأربعة (ص6) جيداً:\n- `Inner Join`: المتقابلة فقط من الطرفين.\n- `Left Join`: كل اليسار + المقابلة من اليمين.\n- `Right Join`: المقابلة من اليسار + كل اليمين.\n- `Outer / Full Outer Join`: جميع السجلات من الطرفين."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "في مثال الفصل التاسع:\n- `Employee(E_Id, E_Name, E_Section)`: `(1, A, 3)`, `(2, B, 4)`, `(3, C, 3)`, `(4, D, NULL)`\n- `Section(S_Id, S_Name)`: `(1, HR)`, `(2, Finance)`, `(3, Production)`, `(4, Sales)`\nما هي السجلات الناتجة عن تطبيق `INNER JOIN` على `Employee.E_Section = Section.S_Id`؟",
+      "options": [
+        "3 أسطر فقط: `(Production, A)`، `(Sales, B)`، `(Production, C)`",
+        "4 أسطر تتضمن الموظف `D` بدون قسم",
+        "5 أسطر تتضمن القسمين `HR` و `Finance` بدون موظفين",
+        "6 أسطر تشمل الجميع"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورة مباشر (S22 ق15)! في `INNER JOIN` يظهر فقط من تحقق شرط الربط بينهما: A (قسم 3=Production)، B (قسم 4=Sales)، C (قسم 3=Production). ويُستبعد الموظف D (لا قسم له) والقسمان HR وFinance (لا موظفين فيهما)."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "اعتماداً على نفس جدولي `Employee` (4 موظفين: A, B, C, D حيث D بلا قسم) و `Section` (4 أقسام: HR, Finance, Production, Sales)، ما هي النتيجة الناتجة عن:\n`SELECT S_Name, E_Name FROM Employee LEFT OUTER JOIN Section ON Employee.E_Section = Section.S_Id;`",
+      "options": [
+        "3 أسطر: `(Production, A)`, `(Sales, B)`, `(Production, C)`",
+        "4 أسطر: `(Production, A)`, `(Sales, B)`, `(Production, C)`, و `(NULL, D)`",
+        "5 أسطر: المتقابلة الثلاثة بالإضافة إلى `(HR, NULL)` و `(Finance, NULL)`",
+        "6 أسطر تشمل D و HR و Finance"
+      ],
+      "correctIndex": 1,
+      "explanation": "الطرف اليساري هو `Employee`، لذلك يُعيد `LEFT OUTER JOIN` جميع الموظفين الأربعة، ويظهر الموظف `D` بقيمة فارغة (`NULL`) في عمود اسم القسم `S_Name` (ص8)."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "اعتماداً على نفس الجدولين `Employee` و `Section`، ما هي النتيجة الناتجة عن:\n`SELECT S_Name, E_Name FROM Employee RIGHT OUTER JOIN Section ON Employee.E_Section = Section.S_Id;`",
+      "options": [
+        "3 أسطر فقط",
+        "4 أسطر مع الموظف `D`",
+        "5 أسطر: `(Production, A)`, `(Sales, B)`, `(Production, C)`, و `(HR, NULL)`, و `(Finance, NULL)`",
+        "16 سطراً"
+      ],
+      "correctIndex": 2,
+      "explanation": "الطرف اليميني هو `Section`، فيُعيد `RIGHT OUTER JOIN` جميع الأقسام بما فيها القسمان `HR` و `Finance` (مع قيمة فارغة لاسم الموظف)، ويستبعد الموظف `D` لعدم وجود قسم مقابل له (ص8)."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "في نفس مثال `Employee` (4 أسطر) و `Section` (4 أسطر)، كم عدد الأسطر الناتجة عن `FULL OUTER JOIN` مقارنةً بعدد الأسطر الناتجة عن «الجداء الديكارتي» (`FROM Employee, Section`) على الترتيب؟",
+      "options": [
+        "6 أسطر في `FULL OUTER JOIN`، و 16 سطراً في الجداء الديكارتي",
+        "5 أسطر في `FULL OUTER JOIN`، و 8 أسطر في الجداء الديكارتي",
+        "4 أسطر في `FULL OUTER JOIN`، و 16 سطراً في الجداء الديكارتي",
+        "16 سطراً في كلتا الحالتين"
+      ],
+      "correctIndex": 0,
+      "explanation": "`FULL OUTER JOIN` يعيد 3 متقابلات + D + HR + Finance = **6 أسطر** (ص8). أما الجداء الديكارتي فيضرب عدد أسطر الأول بعدد أسطر الثاني = `4 × 4` = **16 سطراً** (ص10)."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "إذا عكسنا ترتيب الجدولين في التعليمة فأصبحت:\n`SELECT S_Name, E_Name FROM Section LEFT OUTER JOIN Employee ON Employee.E_Section = Section.S_Id;`\nفإن نتيجتها تطابق تماماً نتيجة:",
+      "options": [
+        "`Employee RIGHT OUTER JOIN Section` (5 أسطر تشمل HR و Finance دون موظفين)",
+        "`Employee LEFT OUTER JOIN Section` (4 أسطر تشمل D دون قسم)",
+        "`Employee INNER JOIN Section` (3 أسطر فقط)",
+        "`Employee, Section` (16 سطراً)"
+      ],
+      "correctIndex": 0,
+      "explanation": "انتبه لمن هو «الطرف اليساري»! عندما نضع `Section` على اليسار ونستخدم `LEFT JOIN` فكأننا نضع `Section` على اليمين ونستخدم `RIGHT JOIN` — في الحالتين ستظهر جميع سجلات `Section` (5 أسطر)."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "كيف نكتب تعليمة `SELECT` باستخدام الضم الخارجي لاستخراج «الموظفين الذين لا ينتمون لأي قسم» (أي الموظف `D` وحده) من جدولي `Employee` و `Section`؟",
+      "options": [
+        "`SELECT E_Name FROM Employee INNER JOIN Section ON E_Section = S_Id;`",
+        "`SELECT E_Name FROM Employee LEFT OUTER JOIN Section ON E_Section = S_Id WHERE Section.S_Id IS NULL;`",
+        "`SELECT E_Name FROM Employee RIGHT OUTER JOIN Section ON E_Section = S_Id;`",
+        "`SELECT E_Name FROM Employee, Section;`"
+      ],
+      "correctIndex": 1,
+      "explanation": "فكرة عملية هامة جداً (وهي نفس فكرة الطلب الأخير في تطبيق ص20: «الأشخاص الذين ليست لهم بيانات اتصال مدخلة»): نستخدم `LEFT OUTER JOIN` لنحصل على كل سجلات اليسار، ثم `WHERE` على حقل من اليمين `IS NULL` لعزل السجلات التي لم تجد مقابلاً!"
+    },
+    {
+      "id": 15,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "في الضم الخارجي الكامل (`Full Outer Join`)، يتم تضمين جميع السجلات من الطرف اليساري وجميع السجلات من الطرف اليميني (مع وضع قيم فارغة عند عدم وجود مقابل).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ وفق جدول ص6 ومثال ص8، يجمع `Full Outer Join` كل السجلات المتقابلة وغير المتقابلة من كلا الطرفين."
+    },
+    {
+      "id": 16,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "الضم (Join) والجداء الديكارتي (Product)",
+      "question": "إذا احتوى الجدول الأول على 5 أسطر والجدول الثاني على 3 أسطر ونُفّذت تعليمة `SELECT * FROM T1, T2;` دون شرط ضم، فينتج عن ذلك 8 أسطر.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ النتيجة هي الجداء الديكارتي أي حاصل «الضرب» (`5 × 3 = 15` سطراً) وليس حاصل الجمع."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "ما هو المصطلح العربي المقابل لكل من العمليات المجموعاتية الثلاث في SQL (`UNION`، `INTERSECT`، `EXCEPT`) على الترتيب؟",
+      "options": [
+        "الاجتماع، التقاطع، والفرق",
+        "التقاطع، الاجتماع، والضم",
+        "الفرق، الجداء، والتقسيم",
+        "الاجتماع، الإسقاط، والاختيار"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورات مباشر (ورد في F21 وS22: `Union` = الاجتماع)! احفظ الثلاثية: `UNION` = الاجتماع، `INTERSECT` = التقاطع، `EXCEPT` = الفرق."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "ما هو الشرط المشترك الواجب تحققه لتطبيق أي من العمليات الثلاث (`UNION`, `INTERSECT`, `EXCEPT`) على نتيجتي تعليمتي `SELECT`؟",
+      "options": [
+        "أن تكون أسماء الجداول متطابقة",
+        "أن تتطابق النتيجتان في «ترتيب وأنماط الأعمدة» (وعددها)",
+        "أن يتساوى عدد الأسطر في نتيجتي التعليمتين",
+        "أن تحتوي كل تعليمة على بند `ORDER BY`"
+      ],
+      "correctIndex": 1,
+      "explanation": "ذُكر نفس الشرط نصاً في كل من `Union` (ص10) و`Intersect` (ص12) و`Except` (ص13): يجب أن تتطابق النتيجتان في عدد وترتيب وأنماط الأعمدة."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "بناءً على مثال الفصل التاسع:\n- `Staff(Id, Name, Location)`: `(1, A, Sales section)`, `(2, B, HR section)`, `(3, C, Sales section)`\n- `Manager(Id, Department, Name)`: `(1, HR section, B)`, `(3, QA, D)`\nما هي نتيجة تنفيذ:\n`SELECT name, location FROM Staff INTERSECT SELECT name, department FROM Manager;`",
+      "options": [
+        "لا شيء (`Nothing`)",
+        "السطر `(B, HR section)` فقط",
+        "السطران `(B, HR section)` و `(D, QA)`",
+        "السطر `(A, Sales section)` فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "بعد توحيد ترتيب الأعمدة في التعليمتين `(الاسم، القسم)`: يعطي `Staff` القيم `(A, Sales)`, `(B, HR)`, `(C, Sales)`، ويعطي `Manager` القيم `(B, HR)`, `(D, QA)`؛ فيكون السطر المشترك الوحيد في التقاطع هو `(B, HR section)` (ص13)."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "في نفس جدولي `Staff(Id, Name, Location)` و `Manager(Id, Department, Name)`، لماذا أعادت التعليمة:\n`SELECT * FROM Staff INTERSECT SELECT * FROM Manager;`\nنتيجة فارغة (`Nothing`) رغم وجود الموظف `B` في قسم `HR section` في الجدولين؟",
+      "options": [
+        "لأن `INTERSECT` لا تقبل استخدام النجمة `*`",
+        "لاختلاف ترتيب الأعمدة بين الجدولين (`Name, Location` مقابل `Department, Name`) واختلاف قيمة `Id` (`2` مقابل `1`) فلم يتطابق أي سطر كامل",
+        "لأن `INTERSECT` تحذف الأسطر المتشابهة",
+        "لأن الجدولين من قاعدتي بيانات مختلفتين"
+      ],
+      "correctIndex": 1,
+      "explanation": "تفصيل ذكي جداً من ص13: السطر في `Staff` هو `(2, B, HR section)` والسطر في `Manager` هو `(1, HR section, B)` — مختلفان في `Id` وفي ترتيب العمودين الثاني والثالث، لذلك التقاطع فارغ (`Nothing`)."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "في نفس جدولي `Staff` و `Manager` (ص13–14)، ما هي نتيجة تنفيذ عملية الفرق:\n`SELECT location FROM Staff EXCEPT SELECT Department FROM Manager;`",
+      "options": [
+        "`Sales section` فقط",
+        "`HR section` فقط",
+        "`QA` فقط",
+        "`Sales section` و `QA`"
+      ],
+      "correctIndex": 0,
+      "explanation": "الأقسام في `Staff` هي `{Sales section, HR section}`، والأقسام في `Manager` هي `{HR section, QA}`. الفرق `Staff EXCEPT Manager` يعيد ما في الأولى باستثناء ما في الثانية، أي `Sales section` فقط."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "في نفس الجدولين `Staff` و `Manager`، لو عكسنا الترتيب في الفرق:\n`SELECT Department FROM Manager EXCEPT SELECT location FROM Staff;`\nفماذا ستكون النتيجة؟",
+      "options": [
+        "`Sales section`",
+        "`HR section`",
+        "`QA` فقط",
+        "نتيجة فارغة (`Nothing`)"
+      ],
+      "correctIndex": 2,
+      "explanation": "`Manager` فيها `{HR section, QA}`، نستثني منها الموجود في `Staff` (`HR section`) فيبقى `QA` فقط. (تأكيد عملي على أن الفرق `EXCEPT` غير تبديلي)."
+    },
+    {
+      "id": 23,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "تجمع عملية `UNION` كافة الأسطر المسترجعة من تعليمتي `SELECT` «دون تكرار» الأسطر الموجودة في نتيجة كلتا التعليمتين.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد هذا التعريف حرفياً في ص10 من الفصل التاسع."
+    },
+    {
+      "id": 24,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "العمليات المجموعاتية (Union, Intersect, Except)",
+      "question": "العملية `SELECT location FROM Staff INTERSECT SELECT Department FROM Manager;` تُعيد القيمة `HR section` لأنها القيمة المشتركة الوحيدة بين العمودين.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ هذا هو المثال الأول في فقرة `Intersection` (ص12 من الفصل التاسع)."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "في حال كان الحقل المراد تطبيق شرط عليه في `WHERE` من «نمط نصي»، ما هو أهم تعبير للمقارنة ذُكر في الفصل التاسع؟",
+      "options": [
+        "`LIKE`",
+        "`INTO`",
+        "`GROUP BY`",
+        "`HAVING`"
+      ],
+      "correctIndex": 0,
+      "explanation": "ذكر الفصل التاسع (ص14) أن بنية الشرط تختلف حسب نمط المعطيات، وفي حال النمط النصي فإن أهم تعبير للمقارنة هو `LIKE`."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "ما هو الفرق بين المحرفين البديلين `%` و `_` عند استخدامهما داخل تعبير `LIKE` في SQL؟",
+      "options": [
+        "`%` يمكن استبدالها بأي سلسلة محارف (صفر أو أكثر)، بينما `_` تُستبدل «بمحرف واحد فقط»",
+        "`_` تُستبدل بأي سلسلة محارف، بينما `%` تُستبدل بمحرف واحد فقط",
+        "`%` تُستخدم للأرقام فقط، و `_` للحروف فقط",
+        "كلاهما لهما نفس المعنى تماماً"
+      ],
+      "correctIndex": 0,
+      "explanation": "قاعدة لا تُنسى للامتحان: `%` = أي عدد من المحارف (0 أو أكثر)، و `_` = محرف واحد بالضبط."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "ما هو المعنى الدقيق للشرط `WHERE Name LIKE '_A%'` كما ورد في الفصل التاسع؟",
+      "options": [
+        "يبدأ الاسم بحرف `A`",
+        "ينتهي الاسم بحرف `A`",
+        "الحرف الثاني من الاسم هو `A`",
+        "الاسم مؤلف من حرفين أولهما `A`"
+      ],
+      "correctIndex": 2,
+      "explanation": "سؤال دورة حرفي (F21)! احفظ الأمثلة الخمسة الواردة في ص14:\n- `'A%'`: يبدأ بـ A\n- `'%A'`: ينتهي بـ A\n- `'%A%'`: يحوي A\n- `'A_'`: مؤلف من حرفين أولهما A\n- `'_A%'`: الحرف الثاني هو A"
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "أي شرط من الشروط التالية يسترجع فقط الأسماء «المؤلفة من حرفين أولهما الحرف A»؟",
+      "options": [
+        "`Name LIKE 'A%'`",
+        "`Name LIKE 'A_'`",
+        "`Name LIKE '_A'`",
+        "`Name LIKE '%A%'`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`'A_'` = الحرف الأول A ويتبعه محرف واحد فقط (إذن حرفان أولهما A). أما `'_A'` فتعني حرفين ثانيهما A."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "إذا أردنا استرجاع الموظفين الذين «طول أسمائهم 3 أحرف على الأقل وينتهي الاسم بحرف `n`»، أي شرط `LIKE` مما يلي يحقق المطلوب بدقة؟",
+      "options": [
+        "`Name LIKE '%__n'`",
+        "`Name LIKE '__n'`",
+        "`Name LIKE 'n__%'`",
+        "`Name LIKE '%n'`"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال استنتاجي: `'%n'` يقبل اسماً من حرف واحد أو حرفين مثل `'An'`؛ و`'__n'` يقبل 3 أحرف بالضبط فقط؛ أما `'%__n'` فيفرض وجود حرفين على الأقل قبل `n` مع إمكانية وجود حروف إضافية قبلهما (أي 3 أحرف على الأقل وينتهي بـ `n`)."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "ما هي وظيفة تعبير `INTO` في التعليمة:\n`SELECT id, name INTO HREmp FROM Employee WHERE location = 'HR section';`",
+      "options": [
+        "إنشاء جدول جديد دائم باسم `HREmp` في قاعدة المعطيات وتخزين نتيجة تعليمة `SELECT` فيه",
+        "إدخال سجلات جديدة في جدول `Employee`",
+        "تحديث قيمة العمود `location` ليصبح `HREmp`",
+        "عرض البيانات مؤقتاً دون حفظها"
+      ],
+      "correctIndex": 0,
+      "explanation": "تعبير `INTO` (ص15) يُخزّن نتيجة تطبيق تعليمة `SELECT` في جدول جديد في قاعدة المعطيات ليُحفظ بشكل دائم."
+    },
+    {
+      "id": 31,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "في الشرط `WHERE Name LIKE '%A'`، يتم استرجاع جميع الأسماء التي «تبدأ» بالحرف `A`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (معكوسة)؛ `'%A'` تعني أي سلسلة محارف متبوعة بـ `A` في النهاية (أي «ينتهي» بـ A). أما «يبدأ بـ A» فيُكتب `'A%'`."
+    },
+    {
+      "id": 32,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "المتممات (LIKE و INTO)",
+      "question": "عند تنفيذ تعليمة `SELECT ... INTO NewTable FROM ...`، تُحفظ النتيجة في الجدول الجديد `NewTable` بشكل دائم في قاعدة المعطيات.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد ذلك نصاً في فقرة «تعبير Into» (ص15 من الفصل التاسع)."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "الترتيب (ORDER BY)",
+      "question": "كيف يرتّب بند `ORDER BY` كلاً من الحقول «الرقمية» و«النصية» و«التاريخ» على الترتيب؟",
+      "options": [
+        "الأصغر والأكبر (للرقمية) — الترتيب الأبجدي (للنصية) — الأقدم والأحدث (للتاريخ)",
+        "حسب ترتيب الإدخال لجميع الأنماط",
+        "الأكبر والأصغر فقط لجميع الأنماط",
+        "الترتيب الأبجدي فقط حتى للأرقام والتواريخ"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق ص15: لا ضمان لترتيب السجلات دون `ORDER BY`، وعند استخدامه تُرتب الرقمية حسب الأصغر والأكبر، والنصية أبجدياً، والتاريخ حسب الأقدم والأحدث."
+    },
+    {
+      "id": 34,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الترتيب (ORDER BY)",
+      "question": "في مثال الترتيب المتعدد (ص16) على جدول `Employee` الذي يضم: `(1, Ahmad, HR)`, `(2, Bassem, Sales)`, `(3, Ahmad, Sales)`, `(4, Mazen, HR)`، ما هو ترتيب أرقام الموظفين (`Id`) الناتج عن تنفيذ:\n`SELECT * FROM Employee ORDER BY name ASC, id DESC;`",
+      "options": [
+        "`1, 3, 2, 4`",
+        "`3, 1, 2, 4`",
+        "`4, 3, 2, 1`",
+        "`4, 2, 3, 1`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تتبّع الترتيب بدقة: أولاً حسب الاسم تصاعدياً (`Ahmad`, `Ahmad`, `Bassem`, `Mazen`). ولأن اسم `Ahmad` متشابه في السجلين `1` و`3`، نطبق المعيار الثاني `id DESC` (تنازلياً) فيأتي `3` قبل `1`! الترتيب النهائي: `3, 1, 2, 4`."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "التجميع (GROUP BY & HAVING)",
+      "question": "ما هو الفرق الجوهري بين البندين `WHERE` و `HAVING` في تعليمة `SELECT` كما شدد الفصل التاسع؟",
+      "options": [
+        "`WHERE` تضع شرطاً على «التسجيلات (الأسطر)» المسترجعة، بينما `HAVING` تضع شرطاً على «المجموعات» الناتجة عن `GROUP BY`",
+        "`WHERE` تضع شرطاً على المجموعات، و `HAVING` تضع شرطاً على الأسطر",
+        "`HAVING` تأتي قبل `GROUP BY` دائماً، و `WHERE` تأتي بعده",
+        "لا يوجد فرق بينهما ويمكن استخدام `WHERE` مع التوابع التجميعية بدلاً من `HAVING`"
+      ],
+      "correctIndex": 0,
+      "explanation": "قاعدة امتحانية ذهبية (ص17): `WHERE` تصفّي السجلات الفردية قبل التجميع، و`HAVING` تصفّي المجموعات بعد `GROUP BY` (وغالباً تحتوي تابعاً تجميعياً مثل `HAVING count(name) > 1`)."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التجميع (GROUP BY & HAVING)",
+      "question": "عند تنفيذ التعليمة التالية (ص17 من الفصل التاسع) على جدول `Employee(Id, Name, Age, Salary)`:\n`SELECT name, age FROM Employee GROUP BY salary;`\nلماذا تنتج رسالة «خطأ»؟",
+      "options": [
+        "لأن `GROUP BY` لا تعمل مع الحقول الرقمية مثل `salary`",
+        "لأن الحقول المنتقاة في `SELECT` (`name, age`) ليست جزءاً من الحقول التي يجري التجميع حسبها (`salary`) وليست نتيجة تطبيق تابع تجميعي يعطي قيمة وحيدة لكل مجموعة",
+        "لعدم وجود بند `ORDER BY` بعدها",
+        "لعدم وجود بند `HAVING` بعدها"
+      ],
+      "correctIndex": 1,
+      "explanation": "قاعدة صارمة جداً في SQL وواردة نصاً في ص17: مع `GROUP BY`، كل عمود يظهر في `SELECT` يجب أن يكون إما مذكوراً في `GROUP BY` أو داخل تابع تجميعي (`COUNT, SUM, AVG, MIN, MAX`)."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التجميع (GROUP BY & HAVING)",
+      "question": "في مثال ص17–18 على جدول `Employee` الذي يضم 5 موظفين برواتب: `(9000, 8000, 6000, 9000, 8000)`، ما هي النتيجة الناتجة عن:\n`SELECT salary, count(name) FROM Employee GROUP BY salary HAVING count(name) > 1;`",
+      "options": [
+        "ثلاثة أسطر: `(9000, 2)` و `(8000, 2)` و `(6000, 1)`",
+        "سطران فقط: `(9000, 2)` و `(8000, 2)` (تُستبعد مجموعة الراتب `6000` لأن عددها 1)",
+        "سطر واحد فقط: `(6000, 1)`",
+        "خطأ نحوي لأن `count(name)` موجودة في `HAVING`"
+      ],
+      "correctIndex": 1,
+      "explanation": "أولاً تُنشئ `GROUP BY salary` ثلاث مجموعات: `(9000 → 2)`, `(8000 → 2)`, `(6000 → 1)`. ثم يُطبّق شرط المجموعة `HAVING count(name) > 1` فيُبقي فقط على مجموعتي `9000` و`8000`."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "إلغاء التكرار (DISTINCT)",
+      "question": "ما هي نتيجة تنفيذ تعليمة SQL التالية (من أسئلة الدورات):\n`SELECT DISTINCT name FROM Employee;`",
+      "options": [
+        "استعلام أسماء الموظفين مع التكرار",
+        "استعلام أسماء الموظفين «بدون تكرار» (الاسم المكرر يظهر مرة واحدة فقط)",
+        "حذف الأسماء المكررة من الجدول الأصلي نهائياً",
+        "رسالة خطأ لعدم وجود شرط `WHERE`"
+      ],
+      "correctIndex": 1,
+      "explanation": "سؤال دورات حرفي في F21 وS22! الكلمة المفتاحية `DISTINCT` تلغي التكرار في «النتيجة المسترجعة» فقط (دون تعديل الجدول الأصلي)."
+    },
+    {
+      "id": 39,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "إلغاء التكرار (DISTINCT)",
+      "question": "في مثال `DISTINCT` (ص19) على جدول `Employee` الذي يضم:\n`(1, Ahmad, HR Section)`, `(2, Bassem, Sales Section)`, `(3, Ahmad, HR Section)`, `(4, Mazen, HR Section)`\nكم عدد الأسطر المسترجعة عند تنفيذ `SELECT DISTINCT (name, location) FROM Employee;`؟",
+      "options": [
+        "سطران فقط",
+        "3 أسطر: `(Ahmad, HR Section)`، `(Bassem, Sales Section)`، `(Mazen, HR Section)`",
+        "4 أسطر (جميع السجلات)",
+        "سطر واحد فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "عند تطبيق `DISTINCT` على عمودين معاً `(name, location)`، يُعدّ السطر مكرراً فقط إذا تطابقت القيمتان معاً (هنا `Ahmad` في `HR Section` مكررة مرتين فتظهر مرة واحدة، أما لو كان `Ahmad` في قسمين مختلفين كما في ص18 فيظهران كليهما)."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التجميع (GROUP BY & HAVING)",
+      "question": "بفرض وجود جدول `Employee(Id, Name, Dept, Salary)`، أي استعلام مما يلي صحيح نحوياً ويعيد «الأقسام التي يزيد مجموع رواتب موظفيها (ممن تزيد رواتبهم عن 1000) على 50000» مرتبة تنازلياً حسب مجموع الرواتب؟",
+      "options": [
+        "`SELECT Dept, SUM(Salary) FROM Employee WHERE Salary > 1000 GROUP BY Dept HAVING SUM(Salary) > 50000 ORDER BY SUM(Salary) DESC;`",
+        "`SELECT Dept, SUM(Salary) FROM Employee HAVING Salary > 1000 GROUP BY Dept WHERE SUM(Salary) > 50000 ORDER BY SUM(Salary) DESC;`",
+        "`SELECT Name, Dept, SUM(Salary) FROM Employee WHERE Salary > 1000 GROUP BY Dept HAVING SUM(Salary) > 50000;`",
+        "`SELECT Dept, SUM(Salary) FROM Employee GROUP BY Dept WHERE Salary > 1000 ORDER BY SUM(Salary) DESC HAVING SUM(Salary) > 50000;`"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورة شامل (نمط S22 ق26)! راقب ثلاث قواعد دفعة واحدة: (1) الترتيب الصحيح `WHERE → GROUP BY → HAVING → ORDER BY`. (2) شرط السطر (`Salary > 1000`) في `WHERE` وشرط المجموعة (`SUM(Salary) > 50000`) في `HAVING`. (3) عدم إدراج `Name` في `SELECT` لأنه غير موجود في `GROUP BY`."
+    },
+    {
+      "id": 41,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "التجميع (GROUP BY & HAVING)",
+      "question": "يمكن تجميع البيانات المسترجعة باستخدام `GROUP BY` حسب «عمود واحد أو أكثر» من الأعمدة المسترجعة.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد في بداية الفقرة الرابعة (ص17): «يمكن تجميع البيانات المسترجعة من عملية Select حسب واحد أو أكثر من الأعمدة المسترجعة باستخدام Group by»."
+    },
+    {
+      "id": 42,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "التجميع (GROUP BY & HAVING)",
+      "question": "استخدام الكلمة المفتاحية `DISTINCT` في تعليمة `SELECT` يؤدي إلى حذف السجلات المكررة نهائياً من الجدول المخزّن في قاعدة البيانات.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `DISTINCT` تلغي التكرار في «النتيجة المسترجعة (العرض)» فقط ولا تعدّل أو تحذف أي بيانات من الجدول الأصلي."
+    },
+    {
+      "id": 43,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "الترتيب (ORDER BY)",
+      "question": "عند تنفيذ `SELECT * FROM Employee;` بدون بند `ORDER BY`، تضمن لغة SQL أن تظهر السجلات بنفس ترتيب إدخالها.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ ورد نصاً في ص15 أنه «لا ضمانة على ترتيب السجلات المسترجعة (الترتيب ليس بالضرورة حسب ترتيب الإدخال)، ولترتيب النتيجة لا بد من استخدام Order by»."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التطبيق العملي وتدريبات الفصل التاسع",
+      "question": "في تطبيق الفصل التاسع (ص19–20) المؤلّف من الجداول: `Person`, `Nationality`, `ContactMedia`, `PersonContact`، ما نوع العلاقة بين `Nationality` و `Person`، وما نوع العلاقة بين `ContactMedia` و `Person` على الترتيب؟",
+      "options": [
+        "واحد لعدة (`1:M`) حيث تصدّر `Nationality` مفتاحها لـ `Person`؛ وعدة لعدة (`M:N`) بين `ContactMedia` و `Person` تُحلّ عبر الجدول الوسيط `PersonContact`",
+        "واحد لواحد (`1:1`) في كلتا الحالتين",
+        "عدة لعدة (`M:N`) مع `Nationality`، وواحد لعدة (`1:M`) مع `ContactMedia`",
+        "علاقة عودية في كلتا الحالتين"
+      ],
+      "correctIndex": 0,
+      "explanation": "معلومة صريحة في ص20: تصدر `Nationality` مفتاحها إلى `Person` (ارتباط واحد لعدة)، وترتبط `ContactMedia` مع `Person` عبر جدول وسيط `PersonContact` لأن نفس الشخص قد يملك أكثر من وسيلة اتصال (عدة لعدة)."
+    },
+    {
+      "id": 45,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التطبيق العملي وتدريبات الفصل التاسع",
+      "question": "في تطبيق ص20، أي استعلام مما يلي يحقق الطلب: «قائمة بأرقام موبايل الأشخاص من جنسية فرنسية (`Frensh`)»؟",
+      "options": [
+        "`SELECT ContactValue FROM Person, Nationality, ContactMedia, PersonContact WHERE Person.Nationality = Nationality.Id AND Person.Id = PersonContact.Person AND PersonContact.ContactMedia = ContactMedia.Id AND Nationality.Name = 'Frensh' AND ContactMedia.Media = 'Mobile';`",
+        "`SELECT ContactValue FROM PersonContact WHERE Media = 'Mobile' AND Nationality = 'Frensh';`",
+        "`SELECT FName FROM Person WHERE Nationality = 'Frensh';`",
+        "`SELECT ContactValue FROM Person, ContactMedia WHERE Person.Id = ContactMedia.Id;`"
+      ],
+      "correctIndex": 0,
+      "explanation": "للوصول من الجنسية إلى رقم الموبايل لا بد من ربط الجداول الأربعة معاً عبر المفاتيح (Person ↔ Nationality، و Person ↔ PersonContact ↔ ContactMedia) وتطبيق الشرطين معاً (`Name = 'Frensh'` و `Media = 'Mobile'`)."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التطبيق العملي وتدريبات الفصل التاسع",
+      "question": "في تطبيق ص20، أي عبارة تحقق الطلبين: «الأشخاص الذين لهم بيانات اتصال مدخلة» مقابل «الأشخاص الذين ليست لهم بيانات اتصال مدخلة»؟",
+      "options": [
+        "الذين لهم بيانات اتصال عبر `INNER JOIN` مع `PersonContact` (مع `DISTINCT`)؛ والذين ليست لهم بيانات اتصال عبر `LEFT OUTER JOIN` مع شرط `WHERE PersonContact.Person IS NULL`",
+        "كلاهما عبر `INNER JOIN` فقط",
+        "الذين ليست لهم بيانات اتصال عبر `RIGHT OUTER JOIN` مع `ContactMedia`",
+        "كلاهما عبر الجداء الديكارتي `FROM Person, PersonContact`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`INNER JOIN` يُرجع فقط الأشخاص الذين لهم سجل مقابل في `PersonContact` (ونضيف `DISTINCT` لعدم تكرار اسم الشخص إذا كان له أكثر من رقم)، أما `LEFT JOIN ... WHERE PersonContact.Person IS NULL` فيُرجع من ليس له أي سجل في `PersonContact`."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التطبيق العملي وتدريبات الفصل التاسع",
+      "question": "من تدريبات الفصل التاسع (ص23) على جداول الفواتير (`Invoice`, `Material`, `Invoice_Item`)، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT Sum(price) FROM Invoice, Material, Invoice_Item WHERE Invoice.Id = Invoice_Item.Invoice AND Invoice_Item.material = Material.Id AND Invoice.id = 2;`",
+      "options": [
+        "إجمالي سعر جميع الفواتير",
+        "إجمالي الفاتورة رقم 2 (أي مع ضرب السعر بالكمية)",
+        "إجمالي فواتير الزبون 1",
+        "مجموع أسعار المواد المتضمنة في الفاتورة رقم 2 (وللحصول على إجمالي الفاتورة يجب استخدام `Sum(Price * QTY)`)"
+      ],
+      "correctIndex": 3,
+      "explanation": "تمرين ص23 حرفياً! انتبه للفخ الدقيق: التعليمة فيها `Sum(price)` وليس `Sum(price * QTY)`، فهي تجمع أسعار القطع المفردة للمواد الواردة في الفاتورة 2 دون ضربها بالكمية (`QTY`)."
+    },
+    {
+      "id": 48,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التطبيق العملي وتدريبات الفصل التاسع",
+      "question": "من تدريبات الفصل التاسع (ص23)، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT Sum(QTY * Price) FROM Invoice, Material, Invoice_Item WHERE Invoice.Id = Invoice_Item.Invoice AND Invoice_Item.material = Material.Id AND Client.Name = 'C 1';`",
+      "options": [
+        "إجمالي فواتير الزبون `C 1`",
+        "إجمالي الفواتير بصرف النظر عن الزبون",
+        "خطأ (لأن الجدول المصدر لاسم الزبون `Client` غير وارد في قائمة `FROM`)",
+        "مجموع أسعار المواد المتضمنة في فواتير الزبون `C 1`"
+      ],
+      "correctIndex": 2,
+      "explanation": "انتبه للتصحيح المهم في ص23! التعليل المكتوب أسفل التمرين بالمحاضرة يقول صراحةً: «الجدول المصدر لاسم الزبون غير وارد في قائمة From» (لذلك الإجابة الصحيحة هي «خطأ»، وكان كتابة رقم (4) في الملف خطأً مطبعياً). دائماً افحص قائمة `FROM` قبل أي شيء!"
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التطبيق العملي وتدريبات الفصل التاسع",
+      "question": "من تدريبات الفصل التاسع (ص24)، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT Sum(QTY * Price) FROM Invoice, Material, Invoice_Item WHERE Invoice.Id = Invoice_Item.Invoice AND Invoice_Item.material = Material.Id GROUP BY Invoice_Item.Invoice HAVING count(Invoice_Item.id) > 1;`",
+      "options": [
+        "قائمة بإجمالي جميع الفواتير",
+        "قائمة بإجمالي الفواتير التي تحوي «أكثر من قلم» (أكثر من بند)",
+        "مجموع قيم الفواتير التي تحوي أكثر من قلم كرقم واحد إجمالي",
+        "إجمالي الفواتير مرتبة حسب رقم الفاتورة"
+      ],
+      "correctIndex": 1,
+      "explanation": "تمرين ص24 حرفياً! `GROUP BY Invoice_Item.Invoice` يُنتج «قائمة» (سطراً لكل فاتورة)، و`HAVING count(Invoice_Item.id) > 1` يحصر القائمة بالفواتير التي تحوي أكثر من قلم واحد."
+    },
+    {
+      "id": 50,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التطبيق العملي وتدريبات الفصل التاسع",
+      "question": "من تدريبات الفصل التاسع (ص24)، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT DISTINCT Invoice.Date FROM Invoice, Client WHERE Invoice.Client = Client.Id AND Client.Name = 'C 2';`",
+      "options": [
+        "تاريخ آخر فاتورة للزبون `C 2` فقط",
+        "قائمة بتاريخ الأيام التي اشترى فيها الزبون `C 2` «بدون تكرار»",
+        "قائمة بتاريخ فواتير الزبون `C 2` مع التكرار",
+        "إجمالي فواتير الزبون `C 2`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تمرين ص24 حرفياً! وجود `DISTINCT Invoice.Date` يعيد تواريخ الأيام التي اشترى فيها الزبون `'C 2'` بدون تكرار (حتى لو كان له أكثر من فاتورة في نفس اليوم)."
+    }
+  ]
+}
