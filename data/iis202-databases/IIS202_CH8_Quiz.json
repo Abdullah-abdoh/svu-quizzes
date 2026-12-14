@@ -1,0 +1,664 @@
+{
+  "course_code": "IIS202",
+  "course_name": "تصميم وبنيان قواعد البيانات (Database Architecture and Design)",
+  "chapter_number": 8,
+  "chapter_title": "الفصل الثامن: لغة الاستعلامات المهيكلة SQL (1) (مراجعة امتحانية شاملة)",
+  "total_questions": 45,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "مقدمة عن SQL",
+      "question": "ما هو المصطلح الإنكليزي الكامل الذي يرمز إليه الاختصار `SQL`؟",
+      "options": [
+        "Structured Query Language (لغة الاستعلام المهيكلة)",
+        "Simple Question Language (لغة الأسئلة البسيطة)",
+        "System Quality Language (لغة جودة النظام)",
+        "Standard Queue Logic (منطق الأرتال القياسي)"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورة مباشر (F21)! يرمز الاختصار `SQL` إلى `Structured Query Language` (لغة الاستعلام المهيكلة)، وتُستخدم للولوج إلى قواعد المعطيات والتعامل معها."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "مقدمة عن SQL",
+      "question": "ما هي الهيئة التي تتولى إدارة مقاييس ومعايير لغة `SQL` كما ورد في مقدمة الفصل الثامن؟",
+      "options": [
+        "المعهد الوطني الأميركي للمقاييس (American National Standards Institute) ويُشار للهيئة المختصة بـ `ANSI SQL`",
+        "هيئة `CODASYL DBTG`",
+        "منظمة `DMQL` العالمية",
+        "شركة IBM عبر نظام `IMS`"
+      ],
+      "correctIndex": 0,
+      "explanation": "يدير المعهد الوطني الأميركي للمقاييس (ANSI) مقاييس ومعايير لغة SQL، ويُشار إلى الهيئة المختصة بمواصفات هذه اللغة بهيئة `ANSI SQL`."
+    },
+    {
+      "id": 3,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "مقدمة عن SQL",
+      "question": "تُعتبر لغة `SQL` لغة بسيطة نسبياً لكنها فعالة للغاية، إذ تخفي الكثير من تعليماتها البسيطة خصائص فعّالة للقيام بعمليات معقدة في قواعد المعطيات.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ هذا هو التوصيف الوارد نصاً في مقدمة الفصل الثامن (ص4)."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تصنيف تعليمات SQL",
+      "question": "إلى كم مجموعة تُصنّف تعليمات لغة `SQL` حسب الغاية منها وفق الفصل الثامن، وما هي اختصاراتها؟",
+      "options": [
+        "خمس مجموعات: `DDL`، `DML`، `DCL`، `DQL`، و `TCL`",
+        "ثلاث مجموعات فقط: `DDL`، `DML`، و `DCL`",
+        "أربع مجموعات: `DDL`، `DML`، `ERD`، و `ACID`",
+        "مجموعتان فقط: `Create` و `Select`"
+      ],
+      "correctIndex": 0,
+      "explanation": "احفظ المجموعات الخمس مع معانيها لأنها تتكرر في كل امتحان:\n- `DDL` (تعريف البنى): Create, Alter, Drop\n- `DML` (معالجة البيانات): Insert, Update, Delete\n- `DCL` (التحكم بالوصول): Grant, Revoke\n- `TCL` (إدارة المناقلات): Commit, Rollback\n- `DQL` (اختيار البيانات): Select"
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تصنيف تعليمات SQL",
+      "question": "إلى أي مجموعة من مجموعات تعليمات SQL تتبع كل من التعليمات: `CREATE` و `ALTER` و `DROP`؟",
+      "options": [
+        "`DDL` (Data Definition Language — تعريف البنى في قاعدة المعطيات)",
+        "`DML` (Data Manipulation Language — معالجة البيانات)",
+        "`DCL` (Data Control Language — التحكم بالوصول)",
+        "`TCL` (Transaction Control Language — إدارة المناقلات)"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورات ثابت في F21 وS22! التعليمات التي تتعامل مع «بنية» الجداول والأغراض (إنشاء Create، تعديل بنية Alter، حذف غرض Drop) تتبع لـ `DDL`."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تصنيف تعليمات SQL",
+      "question": "إلى أي مجموعة من مجموعات تعليمات SQL تتبع تعليمات `INSERT` و `UPDATE` و `DELETE`؟",
+      "options": [
+        "`DDL`",
+        "`DML` (Data Manipulation Language — معالجة البيانات في قاعدة المعطيات)",
+        "`DCL`",
+        "`DQL`"
+      ],
+      "correctIndex": 1,
+      "explanation": "سؤال دورات ثابت في F21! التعليمات التي تتعامل مع «البيانات/السجلات» داخل الجدول (إدخال Insert، تعديل بيانات Update، حذف بيانات Delete) تتبع لـ `DML`."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تصنيف تعليمات SQL",
+      "question": "ما هما التعليمتان التابعتان لمجموعة `DCL` (Data Control Language — التحكم بالوصول إلى بيانات جدول)؟",
+      "options": [
+        "`Commit` و `Rollback`",
+        "`Grant` (منح صلاحية) و `Revoke` (حجب صلاحية)",
+        "`Create` و `Drop`",
+        "`Insert` و `Delete`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`DCL` خاصة بالصلاحيات والتحكم بالوصول: `Grant` لمنح صلاحية أو دور، و`Revoke` لحجبها."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تصنيف تعليمات SQL",
+      "question": "ما هي التعليمة الوحيدة التابعة لمجموعة `DQL` (Data Query Language) في الفصل الثامن، وما هي وظيفتها؟",
+      "options": [
+        "`Select` — لانتقاء وعرض بيانات من جدول أو أكثر ومعالجة البيانات المسترجعة",
+        "`Insert` — لإدخال بيانات في جدول",
+        "`Commit` — لتثبيت التعديلات بشكل نهائي",
+        "`Alter` — لتعديل بنية جدول"
+      ],
+      "correctIndex": 0,
+      "explanation": "تعليمات اختيار البيانات (`DQL`) هي تعليمة واحدة فقط هي `Select`، ولها أشكال وخيارات متعددة لاسترجاع البيانات ومعالجتها."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تصنيف تعليمات SQL",
+      "question": "تندرج تعليمتا `Commit` (تثبيت التعديلات) و `Rollback` (التراجع عن التعديلات) ضمن مجموعة:",
+      "options": [
+        "`DDL`",
+        "`DML`",
+        "`DCL`",
+        "`TCL` (Transaction Control Language — إدارة المناقلات)"
+      ],
+      "correctIndex": 3,
+      "explanation": "حرف `T` في `TCL` يرمز إلى `Transaction` (مناقلة)؛ وتضم `Commit` لتثبيت التعديلات نهائياً و`Rollback` للتراجع عنها."
+    },
+    {
+      "id": 10,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "تصنيف تعليمات SQL",
+      "question": "تُصنّف تعليمة `DELETE` ضمن تعليمات `DDL` لأنها تحذف الجدول من قاعدة المعطيات، بينما تُصنّف `DROP` ضمن تعليمات `DML`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (فخ متكرر جداً بالامتحانات!)؛ العكس تماماً: `DROP` تتبع `DDL` وتحذف «الجدول نفسه وبنيته»، أما `DELETE` فتتبع `DML` وتحذف «البيانات/السجلات» مع بقاء بنية الجدول."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Create Table والأنماط)",
+      "question": "أي عبارة مما يلي تصف بدقة قواعد تسمية الجداول والحقول في `CREATE TABLE` وفق الفصل الثامن (النسخة المنقّحة)؟",
+      "options": [
+        "يبدأ الاسم بحرف حصراً، ويمكن أن تتبعه أرقام أو حروف أو إشارات `_` (underscores)، بشرط ألا يزيد طوله عن `30` محرفاً، مع تجنب الكلمات المفتاحية مثل `SELECT` و `CREATE`",
+        "يمكن أن يبدأ اسم الجدول برقم أو إشارة `_`، وبحد أقصى `255` محرفاً",
+        "يبدأ الاسم بحرف حصراً ولا يزيد طوله عن `10` محارف ويُمنع استخدام الأرقام فيه",
+        "يُسمح باستخدام الكلمات المفتاحية مثل `CREATE` كاسم حقل إذا كُتبت بأحرف صغيرة"
+      ],
+      "correctIndex": 0,
+      "explanation": "احفظ القواعد الثلاث لأسماء الجداول والحقول (ص5): (1) يبدأ بحرف حصراً (تتبعه حروف/أرقام/`_`)، (2) طوله الأقصى `30` محرفاً، (3) تجنّب الكلمات المفتاحية مثل `SELECT` و`CREATE`."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Create Table والأنماط)",
+      "question": "في جدول أنماط المعطيات في SQL (الفصل الثامن)، ما هو الفرق بين `char(size)` و `varchar(size)`؟",
+      "options": [
+        "`char(size)` سلسلة محارف بطول «ثابت» لا يزيد على `255` بايت، بينما `varchar(size)` سلسلة محارف بطول «متغير» محدد في size",
+        "`char(size)` بطول متغير، بينما `varchar(size)` بطول ثابت",
+        "`char(size)` للأعداد الصحيحة، و `varchar(size)` للأعداد الحقيقية",
+        "لا يوجد أي فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "تأكّد من الرقم الصحيح في النسخة المنقّحة (ص6): `char(size)` = سلسلة محارف بطول **ثابت** لا يزيد على **255 بايت**؛ و`varchar(size)` = سلسلة محارف بطول **متغير**."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Create Table والأنماط)",
+      "question": "ما هو الفرق بين نمطي البيانات `number(size)` و `number(size, d)` كما ورد في الفصل الثامن؟",
+      "options": [
+        "`number(size)` نمط عددي صحيح بعدد أرقام محدد في size، أما `number(size, d)` فنمط عددي حقيقي بعدد أرقام قبل الفاصلة محدد في size وبعد الفاصلة محدد في d",
+        "`number(size)` نمط نصي، و `number(size, d)` نمط تاريخ",
+        "`number(size)` للعملات فقط، و `number(size, d)` للأرقام السالبة فقط",
+        "المعامل `d` في `number(size, d)` يحدد القيمة الافتراضية للحقل"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق جدول الأنماط في ص6: `number(size)` = عدد صحيح، `number(size, d)` = عدد حقيقي (`size` قبل الفاصلة و`d` بعد الفاصلة)، و`date` = تاريخ."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "تعليمات DDL (Create Table والأنماط)",
+      "question": "ما هي نتيجة تنفيذ تعليمة إنشاء الجدول التالية (من أسئلة الدورات):\n`CREATE TABLE product (id int PRIMARY KEY NULL, description varchar(30), price int NOT NULL);`",
+      "options": [
+        "يتم إنشاء الجدول بنجاح ويُسمح بترك حقل `id` فارغاً",
+        "تنتج رسالة «خطأ» بسبب وضع `NULL` بعد `PRIMARY KEY` لأن المفتاح الأساسي لا يجوز أن يقبل القيمة `NULL`",
+        "تنتج رسالة خطأ بسبب وجود `NOT NULL` على حقل `price`",
+        "يتم تجاهل `PRIMARY KEY` وإنشاء الجدول بدون مفتاح"
+      ],
+      "correctIndex": 1,
+      "explanation": "سؤال دورة حرفي (S22)! شروط التكامل المرجعي في `CREATE TABLE` تشمل (`Primary Key, Foreign Key, Unique, Not Null`)؛ والمفتاح الأساسي لا يقبل `NULL` إطلاقاً، لذا الجمع بين `PRIMARY KEY` و`NULL` يعطي خطأ مباشراً."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Create Table والأنماط)",
+      "question": "أي من أسماء الجداول أو الحقول التالية يُعدّ «غير صالح / مخالفاً لقواعد التسمية» في SQL وفق الفصل الثامن؟",
+      "options": [
+        "`Emp_Id`",
+        "`Hire_date_2025`",
+        "`2nd_Employee` أو `SELECT`",
+        "`Department_Name`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`2nd_Employee` يبدأ برقم (والقاعدة أنه يبدأ بحرف حصراً)، و`SELECT` كلمة مفتاحية محجوزة في SQL (يُمنع استخدامها كاسم جدول أو حقل)."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DDL (Drop & Alter Table)",
+      "question": "ما هي العمليات الأربع التي تتضمنها تعليمة تعديل بنية الجدول `ALTER TABLE` كما ورد في الفصل الثامن؟",
+      "options": [
+        "إدخال سطر (`Insert`)، تعديل سطر (`Update`)، حذف سطر (`Delete`)، وعرض سطر (`Select`)",
+        "إضافة حقل (`add`)، تعديل نمط/خصائص حقل (`modify`)، حذف حقل (`drop`)، وإعادة تسمية حقل (`rename`)",
+        "منح صلاحية (`grant`)، حجب صلاحية (`revoke`)، تثبيت (`commit`)، وتراجع (`rollback`)",
+        "إنشاء جدول، نسخ جدول، دمج جدولين، وفرز جدول"
+      ],
+      "correctIndex": 1,
+      "explanation": "احفظ الصيغ الأربع لـ `ALTER TABLE` (ص7):\n1) `Alter table T add (col datatype);`\n2) `Alter table T modify (col datatype);`\n3) `Alter table T drop (col);`\n4) `Alter table T rename old_col to new_col;`"
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Drop & Alter Table)",
+      "question": "ما هي التعليمة الصحيحة لـ «تعديل نمط حقل» موجود في جدول (مثلاً تحويل حقل `Hire_date` في جدول `Employee` إلى `varchar(50)`)؟",
+      "options": [
+        "`UPDATE Employee SET Hire_date = varchar(50);`",
+        "`ALTER TABLE Employee MODIFY (Hire_date varchar(50));`",
+        "`ALTER TABLE Employee ADD (Hire_date varchar(50));`",
+        "`ALTER TABLE Employee RENAME Hire_date TO varchar(50);`"
+      ],
+      "correctIndex": 1,
+      "explanation": "سؤال دورة مهم (S22: التمييز بين `Alter Table Modify` و `Update Set`)! لتعديل «بنية/نمط» الحقل نستخدم `ALTER TABLE ... MODIFY`، أما لتعديل «قيمة البيانات» داخل السجلات فنستخدم `UPDATE ... SET`."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Drop & Alter Table)",
+      "question": "عند استخدام `ALTER TABLE ... MODIFY` لتعديل نمط حقل في جدول يحتوي على بيانات، متى تنتج «رسالة خطأ» عن تطبيق التعليمة؟",
+      "options": [
+        "إذا كان الجدول يحتوي على أكثر من سجل واحد دائماً",
+        "إذا كانت القيم المتضمنة حالياً في هذا الحقل «غير قابلة للتحويل» إلى النمط الجديد",
+        "إذا كان الحقل يحتوي على قيم `NULL`",
+        "إذا لم يتم استخدام بند `WHERE` في التعليمة"
+      ],
+      "correctIndex": 1,
+      "explanation": "ملاحظة هامة في ص8: «لتعديل نمط حقل في جدول يجب أن تكون القيم المتضمنة في هذا الحقل قابلة للتحويل إلى النمط الجديد، وإلا فإن رسالة خطأ ستنتج عن تطبيق التعليمة» (مثلاً تحويل نص 'Jamal' إلى number سيفشل)."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Drop & Alter Table)",
+      "question": "بالإضافة إلى تغيير نمط الحقل، ماذا يمكن أن يشمل التعديل على حقل عند استخدام `ALTER TABLE ... MODIFY` وفق ملاحظة ص8؟",
+      "options": [
+        "إضافة قيمة افتراضية (`Default`) أو إضافة شرط تكامل مرجعي (`Constraint`)",
+        "حذف جميع سجلات الجدول فقط",
+        "منح صلاحية `sysdba` للمستخدم",
+        "ترتيب سجلات الجدول تنازلياً"
+      ],
+      "correctIndex": 0,
+      "explanation": "ورد نصاً في نهاية ص8: «في حالة تعديل حقل، يمكن أن يكون التعديل هو تغيير نمط الحقل، أو إضافة قيمة افتراضية أو شرط تكامل مرجعي»."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DDL (Drop & Alter Table)",
+      "question": "ما الفرق الجوهري بين تعليمتي `DROP TABLE Employee;` و `DELETE FROM Employee;`؟",
+      "options": [
+        "`DROP TABLE` تحذف بنية الجدول بالكامل من قاعدة المعطيات، بينما `DELETE FROM` تحذف جميع السجلات (البيانات) فقط وتبقي بنية الجدول فارغة",
+        "`DELETE FROM` تحذف الجدول نهائياً، بينما `DROP TABLE` تحذف سطراً واحداً",
+        "كلاهما تقومان بنفس العملية بالضبط",
+        "`DROP TABLE` تتبع DML، و `DELETE FROM` تتبع DDL"
+      ],
+      "correctIndex": 0,
+      "explanation": "تمييز أساسي يتكرر كثيراً بالامتحانات: `DROP TABLE` (من DDL) يزيل الجدول وبنيته تماماً، أما `DELETE FROM` بدون شرط (من DML) فيحذف جميع السجلات مع بقاء الجدول قائماً."
+    },
+    {
+      "id": 21,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "تعليمات DDL (Drop & Alter Table)",
+      "question": "في مثال الفصل الثامن، بعد تنفيذ `ALTER TABLE Employee ADD (Hire_date date);` على جدول يحتوي سجلّين مسبقاً، تأخذ قيمة الحقل الجديد `Hire_date` في السجلّين الموجودين القيمة الفارغة (`NULL`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ كما يظهر في مثال ص8 بعد إضافة الحقل `Hire_date`، بقيت خلاياه فارغة (`NULL`) للسجلين (1 John Smith) و(2 Samer)، وهو ما أتاح لاحقاً تعديل نمطه إلى `varchar(50)` بدون خطأ تحويل!"
+    },
+    {
+      "id": 22,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "تعليمات DDL (Drop & Alter Table)",
+      "question": "تُستخدم تعليمة `ALTER TABLE Employee DROP (DOB);` لحذف العمود `DOB` من بنية جدول `Employee`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ هذا هو أول مثال على `ALTER TABLE` في ص8 من الفصل الثامن، ويؤدي إلى إزالة حقل `DOB` من الجدول."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "ما هما الشكلان الأبسط لتعليمة إدخال البيانات `INSERT` كما وردا في الفصل الثامن؟",
+      "options": [
+        "`Insert into table-name values (...);` (إدخال قيم لجميع الحقول بالترتيب)، و `Insert into table-name (col1, col2, ...) values (...);` (إدخال قيم لحقول محددة)",
+        "`Insert table-name set col=val;` فقط",
+        "`Add into table-name values (...);` فقط",
+        "`Insert into table-name where condition;` فقط"
+      ],
+      "correctIndex": 0,
+      "explanation": "في الشكل الأول يجب تمرير قيم لكل أعمدة الجدول بالترتيب؛ وفي الشكل الثاني نحدد أسماء الأعمدة المراد إدخالها وتأخذ الأعمدة المتروكة القيمة `NULL` (ما لم يخالف قيد تكامل)."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "بفرض إنشاء الجدول `Item (Id int PRIMARY KEY, Name varchar(30), Price int)` (ثلاثة أعمدة)، ما هي نتيجة تنفيذ التعليمة التالية (من أسئلة الدورات):\n`INSERT INTO Item VALUES (1);`",
+      "options": [
+        "يتم إدخال السجل `(1, NULL, NULL)` بنجاح",
+        "تنتج رسالة «خطأ»؛ لأنه عند عدم تحديد أسماء الأعمدة بعد اسم الجدول يجب تمرير قيم لجميع أعمدة الجدول الثلاثة (ولإدخال `Id` فقط كان يجب كتابة `INSERT INTO Item (Id) VALUES (1);`)",
+        "يتم تخزين القيمة `1` في جميع الأعمدة الثلاثة",
+        "يتم حذف الجدول وإعادة إنشائه بعمود واحد"
+      ],
+      "correctIndex": 1,
+      "explanation": "سؤال دورة مهم جداً (S22 ق31)! عندما لا نذكر قائمة الأعمدة في `INSERT INTO table VALUES (...)` يجب أن يتطابق عدد القيم مع عدد أعمدة الجدول تماماً. لإدخال `Id` وحده وترك الباقي `NULL` نكتب `INSERT INTO Item (Id) VALUES (1);` أو `VALUES (1, NULL, NULL)`."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "في جدول `Employee(Id, Name, Hire_month)`، عند تنفيذ `INSERT INTO Employee (Id, Name) VALUES (9, 'xxx');` ماذا تكون قيمة حقل `Hire_month`؟",
+      "options": [
+        "تأخذ قيمة `NULL` (ما لم يتعارض ذلك مع شرط تكامل مرجعي)",
+        "تأخذ تاريخ اليوم تلقائياً دائماً",
+        "تأخذ نفس قيمة السطر السابق لها",
+        "تنتج رسالة خطأ دائماً عند ترك أي حقل"
+      ],
+      "correctIndex": 0,
+      "explanation": "ملاحظة ص10: «الحقول التي لا يتم إدخال قيم لها تأخذ قيمة Null إذا لم يتعارض ذلك مع شرط تكامل مرجعي»، كما يمكن تمرير `Null` صراحةً مثل `VALUES (15, 'yyy', Null)`."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "ما هي الصيغة الصحيحة لتعديل حقل `Hire_month` ليصبح `'June 2013'` للموظف الذي رقمه `8` فقط في جدول `Employee`؟",
+      "options": [
+        "`ALTER TABLE Employee SET Hire_month = 'June 2013' WHERE id = 8;`",
+        "`UPDATE Employee SET Hire_month = 'June 2013' WHERE id = 8;`",
+        "`UPDATE Employee WHERE id = 8 SET Hire_month = 'June 2013';`",
+        "`MODIFY Employee SET Hire_month = 'June 2013' WHERE id = 8;`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الصيغة القياسية لتعديل بيانات سجل أو أكثر هي: `Update table-name set column-name = value where condition;` (لاحظ ترتيب `SET` قبل `WHERE`)."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "ماذا يحدث عند تنفيذ تعليمة `DELETE FROM Employee;` بدون تحديد شرط `WHERE`؟",
+      "options": [
+        "حذف الجدول وبنيته من قاعدة البيانات",
+        "حذف حقول الجدول فقط",
+        "حذف جميع سجلات الجدول `Employee`",
+        "عدم حذف أي سجل لعدم وجود شرط"
+      ],
+      "correctIndex": 2,
+      "explanation": "سؤال دورات مكرر حرفياً في F21 وS22! عدم استخدام الشرط `WHERE` في `DELETE` يؤدي إلى «حذف جميع سجلات الجدول»، وبالمثل عدم استخدام `WHERE` في `UPDATE` يؤدي لتعديل جميع سجلات الجدول."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "في جدول `Employee` الذي يحوي الموظفين بأرقام `(1, 2, 5, 8)`، إذا نُفّذت التعليمة:\n`DELETE FROM Employee WHERE id >= 5;`\nما هي أرقام الموظفين المتبقين في الجدول؟",
+      "options": [
+        "1 و 2 و 5",
+        "1 و 2 فقط",
+        "5 و 8 فقط",
+        "لا يبقى أي موظف"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال ص11 من الفصل الثامن: الشرط `id >= 5` يشمل الرقم `5` والرقم `8` فيتم حذفهما، ويبقى الموظفان `1` و`2` فقط."
+    },
+    {
+      "id": 29,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "يمكن إدخال القيمة `NULL` بشكل صريح لأحد الحقول ضمن تعليمة `INSERT` (مثل `Insert into Employee values (15, 'yyy', Null);`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد هذا المثال نصاً في ص10 من الفصل الثامن (ما لم يمنع الحقل ذلك بقيد `NOT NULL` أو `PRIMARY KEY`)."
+    },
+    {
+      "id": 30,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "تعليمات DML (Insert, Update, Delete)",
+      "question": "عند تنفيذ التعليمة `UPDATE Employee SET Name = 'Smith';` دون بند `WHERE`، يتم تعديل السجل الأول فقط في الجدول.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ كما في مثال ص11، غياب الشرط `WHERE` في `UPDATE` يؤدي إلى تعديل حقل `Name` في «جميع سجلات الجدول» لتصبح كلها `'Smith'`."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DCL (Grant & Revoke)",
+      "question": "مَن الذي يملك حق منح الصلاحية لمستخدم باستخدام `GRANT` أو حجبها باستخدام `REVOKE` وفق الفصل الثامن؟",
+      "options": [
+        "مدير النظام أو مالك الصلاحية",
+        "أي مستخدم عادي متصل بقاعدة البيانات",
+        "تُمنح تلقائياً بدون حاجة لأي صلاحية",
+        "تُمنح عبر تعليمة `SELECT` فقط"
+      ],
+      "correctIndex": 0,
+      "explanation": "لتنفيذ أي عملية على القاعدة يحتاج المستخدم لصلاحية مناسبة يمنحها «مدير النظام أو مالك الصلاحية» بـ `GRANT` ويحجبها بـ `REVOKE`."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DCL (Grant & Revoke)",
+      "question": "أي من الصيغ التالية صحيحة لـ «منح» صلاحية الاستعلام على جدول `Employee` للمستخدم `Scott` ثم «حجبها» عنه لاحقاً؟",
+      "options": [
+        "`GRANT select ON Employee TO Scott;` ثم `REVOKE select ON Employee FROM Scott;`",
+        "`GRANT select ON Employee FROM Scott;` ثم `REVOKE select ON Employee TO Scott;`",
+        "`ALLOW select ON Employee TO Scott;` ثم `DENY select ON Employee FROM Scott;`",
+        "`GRANT Employee ON select TO Scott;` ثم `REVOKE Employee ON select FROM Scott;`"
+      ],
+      "correctIndex": 0,
+      "explanation": "انتبه لحرف الجر في الامتحان! `GRANT` تأخذ **`TO`** (`to user-name`)، بينما `REVOKE` تأخذ **`FROM`** (`from user-name`)."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DCL (Grant & Revoke)",
+      "question": "ما الفرق بين التعليمتين الواردتين في أمثلة ص12 من الفصل الثامن:\n1) `GRANT select ON Employee TO Scott;`\n2) `GRANT sysdba TO Scott;`",
+      "options": [
+        "الأولى تمنح «صلاحية» (privilege) على غرض محدد (جدول)، والثانية تمنح «دوراً» (role) للمستخدم",
+        "الأولى تحجب صلاحية، والثانية تحذف جدولاً",
+        "الأولى صحيحة نحوياً، والثانية خاطئة لعدم وجود كلمة `ON`",
+        "كلاهما تمنحان صلاحية حذف الجداول فقط"
+      ],
+      "correctIndex": 0,
+      "explanation": "للـ `GRANT` و`REVOKE` شكلان: (1) منح/حجب «صلاحية على غرض» (`privilege on object-name`)، و(2) منح/حجب «دور» (`role` مثل `sysdba`) بدون كلمة `ON`."
+    },
+    {
+      "id": 34,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "تعليمات DCL (Grant & Revoke)",
+      "question": "الصيغة الصحيحة لحجب دور `sysdba` عن المستخدم `Scott` هي `REVOKE sysdba FROM Scott;`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد هذا المثال حرفياً في ص12 من الفصل الثامن (`Revoke role from user-name;`)."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات TCL (Commit & Rollback)",
+      "question": "ما هي وظيفة كل من التعليمتين `Commit` و `Rollback` في SQL على الترتيب؟",
+      "options": [
+        "`Commit` لتثبيت التعديلات التي تمت منذ آخر استدعاء لها بشكل نهائي، و `Rollback` للتراجع إلى آخر تعليمة `Commit`",
+        "`Commit` للتراجع عن التعديلات، و `Rollback` لتثبيتها نهائياً",
+        "`Commit` لمنح صلاحية، و `Rollback` لحجبها",
+        "`Commit` لإنشاء جدول، و `Rollback` لحذفه"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورات مباشر في F21 وS22! `Commit` تثبّت التعديلات نهائياً، و`Rollback` تتراجع عنها وتعود إلى نقطة «آخر `Commit`»."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات TCL (Commit & Rollback)",
+      "question": "ماذا يستدعي نظام إدارة قواعد البيانات «بشكل ضمني» عند إنهاء جلسة مستخدم متصل بالقاعدة «بشكل نظامي» مقابل إنهائها «بشكل غير نظامي» على الترتيب؟",
+      "options": [
+        "`Commit` عند الإنهاء النظامي، و `Rollback` عند الإنهاء غير النظامي",
+        "`Rollback` عند الإنهاء النظامي، و `Commit` عند الإنهاء غير النظامي",
+        "`Commit` في كلتا الحالتين",
+        "`Rollback` في كلتا الحالتين"
+      ],
+      "correctIndex": 0,
+      "explanation": "قاعدة هامة من ص13: إنهاء جلسة نظامي ← `Commit` ضمني (حفظ العمل). إنهاء جلسة غير نظامي (كانقطاع مفاجئ أو انهيار) ← `Rollback` ضمني (حماية القاعدة بالتراجع لآخر `Commit`)."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "تعليمات TCL (Commit & Rollback)",
+      "question": "تتبّع التعليمات التالية على جدول `Employee` الذي يحوي الأرقام `(1, 2, 5, 8)`:\n1) `DELETE FROM Employee WHERE id = 5;`\n2) `COMMIT;`\n3) `INSERT INTO Employee VALUES (10, 'Ali', '2020');`\n4) `DELETE FROM Employee WHERE id = 8;`\n5) `ROLLBACK;`\nما هي أرقام الموظفين الموجودة في الجدول بعد تنفيذ السطر (5)؟",
+      "options": [
+        "1 و 2 فقط",
+        "1 و 2 و 8 فقط",
+        "1 و 2 و 5 و 8",
+        "1 و 2 و 10 فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطوة بخطوة: حُذف الموظف `5` وثُبّت بـ `COMMIT` (الجدول الآن: `1, 2, 8`). بعدها أُضيف `10` وحُذف `8` «بدون `COMMIT`»، وعند تنفيذ `ROLLBACK` يتراجع عن الخطوتين 3 و4 ويعود لآخر `COMMIT` فتبقى الأرقام `(1, 2, 8)` فقط."
+    },
+    {
+      "id": 38,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "تعليمات TCL (Commit & Rollback)",
+      "question": "يمكن لتعليمة `Rollback` أن تتراجع عن تعديلات تم تثبيتها مسبقاً بواسطة تعليمة `Commit`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `Commit` تثبّت التعديلات «بشكل نهائي»، و`Rollback` تتراجع فقط إلى «آخر تعليمة `Commit`» ولا تستطيع إلغاء ما تم تثبيته قبلها."
+    },
+    {
+      "id": 39,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "تعليمات TCL (Commit & Rollback)",
+      "question": "في مثال الفصل الثامن (ص13)، إذا نُفّذت `DELETE FROM Employee;` متبوعة مباشرةً بـ `ROLLBACK;` (قبل استدعاء `COMMIT`)، فإن السجلات المحذوفة تستعاد كما كانت عند آخر `COMMIT`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ تماماً كما حصل في مثال ص13 حيث تم حذف كامل الجدول ثم استعادت `Rollback` السجلين (1 و2) اللذين كانا مثبّتين عند آخر `Commit`."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DQL وتحليل SELECT",
+      "question": "ما هو الترتيب النحوي الصحيح لبنود تعليمة `SELECT` الكاملة الواردة في الفقرة الثامنة من الفصل الثامن؟",
+      "options": [
+        "`SELECT` ← `FROM` ← `WHERE` ← `GROUP BY` ← `HAVING` ← `ORDER BY`",
+        "`SELECT` ← `FROM` ← `GROUP BY` ← `WHERE` ← `HAVING` ← `ORDER BY`",
+        "`SELECT` ← `WHERE` ← `FROM` ← `ORDER BY` ← `GROUP BY` ← `HAVING`",
+        "`SELECT` ← `FROM` ← `WHERE` ← `HAVING` ← `GROUP BY` ← `ORDER BY`"
+      ],
+      "correctIndex": 0,
+      "explanation": "ملاحظة حاسمة في نهاية تجميعة F21: احفظ الترتيب بالضبط: `SELECT [INTO] → FROM → WHERE → GROUP BY → HAVING → ORDER BY`."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DQL وتحليل SELECT",
+      "question": "في تعليمة `SELECT` المكوّنة من (1: `SELECT`، 2: `FROM`، 3: `WHERE`، 4: `ORDER BY`)، ما هما الجزءان اللذان «لا يمكن الاستغناء عنهما»؟",
+      "options": [
+        "الجزء الأول (`SELECT`) والجزء الثاني (`FROM`)",
+        "الجزء الأول (`SELECT`) والجزء الثالث (`WHERE`)",
+        "الجزء الثاني (`FROM`) والجزء الرابع (`ORDER BY`)",
+        "لا يمكن الاستغناء عن أي جزء من الأجزاء الأربعة"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق تحليل ص16: لا يمكن الاستغناء عن الجزء الأول (`SELECT`) والثاني (`FROM`)، أما `WHERE` و`ORDER BY` (و`GROUP BY` و`HAVING`) فيمكن حذفها إذا لم يكن هناك شرط أو ترتيب مطلوب."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DQL وتحليل SELECT",
+      "question": "في بند الترتيب `ORDER BY`، ماذا تعني `DESC` وما هي «القيمة الافتراضية» للترتيب إذا لم نكتب `ASC` أو `DESC`؟",
+      "options": [
+        "`DESC` تعني ترتيب تنازلي، والقيمة الافتراضية هي `ASC` أي ترتيب تصاعدي",
+        "`DESC` تعني ترتيب تصاعدي، والقيمة الافتراضية هي `ASC` أي تنازلي",
+        "`DESC` تعني وصف بنية الجدول، والقيمة الافتراضية هي الترتيب العشوائي",
+        "القيمة الافتراضية هي `DESC` دائماً"
+      ],
+      "correctIndex": 0,
+      "explanation": "`DESC` = تنازلي (من الأكبر للأصغر / من Z إلى A)، والقيمة الافتراضية هي `ASC` = تصاعدي (من الأصغر للأكبر / من A إلى Z)."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "تعليمات DQL وتحليل SELECT",
+      "question": "في مثال الفقرة الثامنة (ص15–16) على جدول `Employee` الذي يضم `(1, John Smith)`, `(2, Samer)`, `(5, Jamal)`, `(8, John Do)`، ما هي نتيجة تنفيذ الاستعلام التالي؟\n`SELECT Name, Id FROM Employee WHERE id < 5 ORDER BY Name DESC;`",
+      "options": [
+        "السطر الأول `(Samer, 2)` ثم السطر الثاني `(John Smith, 1)`",
+        "السطر الأول `(John Smith, 1)` ثم السطر الثاني `(Samer, 2)`",
+        "السطر الأول `(Samer, 2)` ثم `(John Smith, 1)` ثم `(Jamal, 5)`",
+        "جميع السجلات الأربعة مرتبة تنازلياً حسب الاسم"
+      ],
+      "correctIndex": 0,
+      "explanation": "الشرط `id < 5` (أصغر تماماً من 5) يختار `1` و`2` فقط (ويستبعد `5` و`8`)، ثم `ORDER BY Name DESC` يرتب تنازلياً أبجدياً فيأتي `Samer` قبل `John Smith`."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "تعليمات DQL وتحليل SELECT",
+      "question": "كيف يتم ربط أكثر من شرط داخل البند `WHERE` في تعليمة `SELECT` وفق ص16 من الفصل الثامن؟",
+      "options": [
+        "بالعمليات المنطقية `AND` و `OR` و `NOT`",
+        "بالتعليمات `GRANT` و `REVOKE`",
+        "بالتعليمات `COMMIT` و `ROLLBACK`",
+        "بالرمزين `ASC` و `DESC`"
+      ],
+      "correctIndex": 0,
+      "explanation": "يمكن إضافة أكثر من شرط في البند `WHERE` ويتم ربط الشروط بالعمليات المنطقية `AND` و`OR` و`NOT`."
+    },
+    {
+      "id": 45,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "تعليمات DQL وتحليل SELECT",
+      "question": "عند تنفيذ تعليمة `SELECT * FROM Employee;` بدون بند `ORDER BY`، فإن ترتيب استرجاع البيانات من الجدول يكون دائماً بالضرورة هو نفس ترتيب إدخالها.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ! نصت الملاحظة في ص15 صراحةً على أن «ترتيب استرجاع البيانات من الجدول ليس بالضرورة هو نفس ترتيب إدخالها»، ولضمان ترتيب معين لا بد من استخدام `ORDER BY`."
+    }
+  ]
+}
