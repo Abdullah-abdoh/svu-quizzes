@@ -1,0 +1,735 @@
+{
+  "course_code": "IIS202",
+  "course_name": "تصميم وبنيان قواعد البيانات (Database Architecture and Design)",
+  "chapter_number": 10,
+  "chapter_title": "الفصل العاشر: لغة الاستعلامات المهيكلة SQL (3) (مراجعة امتحانية شاملة)",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "ما هي الغاية من «شروط التكامل المرجعي» (`Integrity Constraints`) في لغة SQL، وما هي الشروط الأربعة التي عرضها الفصل العاشر تحت هذا العنوان؟",
+      "options": [
+        "ضمان صحة وتكامل البيانات عبر قواعد تطبق على نمط وقيم البيانات؛ وهي: `PRIMARY KEY`، `FOREIGN KEY`، `UNIQUE`، و `NOT NULL`",
+        "تسريع عملية النسخ الاحتياطي؛ وهي: `COMMIT`، `ROLLBACK`، `GRANT`، و `REVOKE`",
+        "ترتيب نتائج الاستعلام؛ وهي: `ASC`، `DESC`، `GROUP BY`، و `HAVING`",
+        "تجميع البيانات الرقمية؛ وهي: `SUM`، `AVG`، `MIN`، و `MAX`"
+      ],
+      "correctIndex": 0,
+      "explanation": "شروط التكامل المرجعي الأربعة في الفصل العاشر هي: المفتاح الأساسي (`Primary Key`)، المفتاح المستورد (`Foreign Key`)، الوحدانية (`Unique`)، والإلزامية (`Not Null`)، ويُضاف إليها لاحقاً `Default` و`Check`."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "عند تعريف جدول بالتعليمة:\n`CREATE TABLE Student (s_id int PRIMARY KEY, Name varchar(60), Age int);`\nأي عبارة مما يلي صحيحة بشأن الحقل `s_id`؟",
+      "options": [
+        "يمكن إدخال `NULL` فيه مرة واحدة فقط",
+        "لا يمكن إدخال قيم مكررة أو `NULL` في هذا الحقل، ومعرفة `s_id` تحدد حتماً قيم بقية حقول الجدول",
+        "يمكن تكرار قيم `s_id` بشرط اختلاف الاسم `Name`",
+        "يُعدّ مفتاحاً مستورداً من جدول آخر"
+      ],
+      "correctIndex": 1,
+      "explanation": "المفتاح الأساسي (`PRIMARY KEY`) يعرّف بشكل وحيد كل تسجيلة في الجدول، ويمنع التكرار ويمنع `NULL` معاً، ومعرفته تحدد حتماً قيم بقية الحقول."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "في مثال المفتاح المستورد (ص5–6): يحتوي الجدول الأب `Department(Id, Name)` على سجلين فقط هما `(1, HR)` و `(2, Sales)`، وأُنشئ جدول الابن بـ:\n`CREATE TABLE Emp (id number PRIMARY KEY, name varchar(30), dept FOREIGN KEY REFERENCES Department(id));`\nما هي جميع القيم المتاحة قانونياً للإدخال في الحقل `dept`؟",
+      "options": [
+        "`1` و `2` فقط ولا يُسمح بـ `NULL`",
+        "`1` و `2` و `NULL` فقط، وأي قيمة أخرى (مثل `3`) تفشل مع رسالة خطأ لخرق قيد التكامل المرجعي",
+        "أي رقم صحيح موجب بشرط ألا يتكرر",
+        "أسماء الأقسام `'HR'` و `'Sales'`"
+      ],
+      "correctIndex": 1,
+      "explanation": "شرط المفتاح المستورد (`FOREIGN KEY REFERENCES`): قيمته في الجدول الابن يجب أن تكون إما `NULL` أو قيمة موجودة فعلاً في المفتاح الأساسي للجدول الأب (`1` أو `2`). لذلك تفشل التعليمة `INSERT INTO Emp VALUES (5, 'E', 3);`."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "أي كلمة مفتاحية تُستخدم مع `FOREIGN KEY` عند إنشاء الجدول لتحديد الجدول الأب والعمود المرجعي الذي يتم الاستيراد منه؟",
+      "options": [
+        "`REFERENCES`",
+        "`CONTAINS`",
+        "`BELONGS TO`",
+        "`INHERITS`"
+      ],
+      "correctIndex": 0,
+      "explanation": "الصيغة الواردة في ص6: `dept FOREIGN KEY REFERENCES Department(id)`."
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "ما هو الفرق الجوهري بين قيد المفتاح الأساسي (`PRIMARY KEY`) وقيد الوحدانية (`UNIQUE`) وفق الفصل العاشر؟",
+      "options": [
+        "قيد `UNIQUE` يسمح بتكرار القيم ولا يسمح بـ `NULL`",
+        "كلاهما يمنع تكرار القيم في الحقل، لكن `PRIMARY KEY` يمنع `NULL` بينما قيد `UNIQUE` «يسمح بإدخال `NULL`» في الحقل",
+        "لا يوجد أي فرق بينهما نهائياً",
+        "قيد `UNIQUE` يُطبّق على الحقول الرقمية فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "فخ امتحاني ذهبي من ص6: في `CREATE TABLE Student (s_id int PRIMARY KEY, Name varchar(60) UNIQUE, Age int);` نصّت المحاضرة صراحةً: «لا يمكن إدخال قيم مكررة للحقل Name، **ويمكن إدخال Null في هذا الحقل**»."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "بفرض إنشاء الجدول:\n`CREATE TABLE Student (s_id int PRIMARY KEY, Name varchar(60) NOT NULL, Age int);`\nماذا يحدث عند تنفيذ التعليمتين التاليتين على التوالي:\n1) `INSERT INTO Student VALUES (6, NULL, 2);`\n2) `INSERT INTO Student (s_id, age) VALUES (6, 2);`",
+      "options": [
+        "تفشل الأولى فقط وتنجح الثانية",
+        "تنجح الأولى وتفشل الثانية",
+        "تفشل كلتا التعليمتين؛ الأولى لأنها تدخل `NULL` بشكل صريح، والثانية لأنها تدخل `NULL` بشكل ضمني",
+        "تنجح كلتا التعليمتين وتوضع قيمة افتراضية لـ `Name`"
+      ],
+      "correctIndex": 2,
+      "explanation": "مثال ص6 حرفياً! الحقل الإجباري (`NOT NULL`) يمنع إدخال القيمة `NULL` سواء «بشكل صريح» (`VALUES (6, NULL, 2)`) أو «بشكل ضمني» (بتجاهل اسم الحقل في جملة `INSERT`)."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "أي عبارة مما يلي «صحيحة» بخصوص الجمع بين قيود التكامل عند إنشاء جدول في SQL؟",
+      "options": [
+        "إذا وضعنا قيد `UNIQUE` مع قيد `NOT NULL` على حقل، فلن يقبل القيم المكررة ولن يقبل `NULL`",
+        "إذا وضعنا قيد `FOREIGN KEY` على حقل، فلا يمكن تكرار نفس القيمة لأكثر من سجل في الجدول الابن",
+        "إذا وضعنا قيد `NOT NULL` على حقل، فإنه يمنع تكرار القيم تلقائياً",
+        "المفتاح المستورد (`FOREIGN KEY`) يمنع إدخال `NULL` تلقائياً"
+      ],
+      "correctIndex": 0,
+      "explanation": "اربط القواعد ببعضها: `UNIQUE` يمنع التكرار فقط، و`NOT NULL` يمنع `NULL` فقط؛ فالجمع بينهما يمنع الاثنين معاً. أما `FOREIGN KEY` فيسمح بالتكرار (عدة موظفين في نفس القسم) ويسمح بـ `NULL` ما لم يُضف له `NOT NULL`."
+    },
+    {
+      "id": 8,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "يسمح قيد الوحدانية (`UNIQUE`) بإدخال القيمة `NULL` في الحقل، لكنه يمنع إدخال نفس القيمة أكثر من مرة.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد ذلك نصاً في فقرة الوحدانية (ص6 من الفصل العاشر)."
+    },
+    {
+      "id": 9,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "في جدول الابن `Emp` الذي يحوي مفتاحاً مستورداً `dept` يشير إلى `Department(id)`، يُمنع إدخال نفس رقم القسم (`1`) لموظفَين مختلفين في جدول `Emp`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ كما يظهر في جدول `Emp` (ص6)، الموظف `1 (A)` والموظف `4 (D)` كلاهما يحمل `dept = 1`؛ فالمفتاح المستورد يقبل التكرار (علاقة 1:M)."
+    },
+    {
+      "id": 10,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "شروط التكامل المرجعي (Integrity Constraints)",
+      "question": "إذا كان الحقل إجبارياً (`NOT NULL`)، يمكن تجاوز القيد بإغفال اسم الحقل في تعليمة `INSERT` ليأخذ `NULL` بشكل ضمني.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ قيد `NOT NULL` يمنع إدخال `NULL` صراحةً وضمناً معاً."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "القيم الافتراضية (Default) وشروط التحقق (Check)",
+      "question": "متى تُستخدم القيمة المعرّفة بقيد `DEFAULT` في حقل معين عند إضافة تسجيلة جديدة؟",
+      "options": [
+        "عند عدم إدخال قيمة صريحة لهذا الحقل، فتُدخل القيمة الافتراضية «بدلاً من `NULL`»",
+        "تُدخل دائماً حتى لو أدخل المستخدم قيمة صريحة مختلفة",
+        "تُدخل فقط عند حدوث خطأ في المفتاح الأساسي",
+        "تُستخدم لحذف السجلات التي تحوي `NULL`"
+      ],
+      "correctIndex": 0,
+      "explanation": "في مثال ص7 (`Age int default 30`): عند تنفيذ `Insert into student(s_id, name) values (1, 'x');` أُدخلت القيمة `30` بدلاً من `NULL`، وعند تمرير `45` صراحةً خُزّنت `45`."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "القيم الافتراضية (Default) وشروط التحقق (Check)",
+      "question": "ما هي الوظيفة الأساسية لقيد «شرط التحقق» (`CHECK`) عند إنشاء جدول في SQL؟",
+      "options": [
+        "وضع قيد على القيم المُدخلة لأحد الحقول، كأن يكون ضمن مجال معين أو أكبر من قيمة محددة (مثل `Age int CHECK (age > 18)`)",
+        "ربط الجدول بمفتاح أساسي في جدول آخر",
+        "إسناد قيمة افتراضية للحقل عند تركه فارغاً",
+        "التحقق من صلاحيات المستخدم `Scott`"
+      ],
+      "correctIndex": 0,
+      "explanation": "قيد `CHECK` يفرض شرطاً منطقياً على القيم المدخلة في الحقل، وأي محاولة لإدخال قيمة تخالف الشرط (مثل عمر `12` عندما يكون القيد `age > 18`) تفشل برسالة خطأ."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "القيم الافتراضية (Default) وشروط التحقق (Check)",
+      "question": "بفرض إنشاء الجدول:\n`CREATE TABLE Student (s_id int PRIMARY KEY, Name varchar(60), Age int DEFAULT 30 CHECK (Age > 18));`\nما هي القيمة المخزنة في حقل `Age` لكل من التعليمتين التاليتين على الترتيب:\n1) `INSERT INTO Student (s_id, Name) VALUES (1, 'Ali');`\n2) `INSERT INTO Student VALUES (2, 'Sami', 18);`",
+      "options": [
+        "الأولى تخزّن `30` بنجاح، والثانية «تفشل برسالة خطأ» لأن `18` ليست أكبر تماماً من `18`",
+        "الأولى تخزّن `NULL`، والثانية تخزّن `18` بنجاح",
+        "الأولى تخزّن `30`، والثانية تخزّن `18` بنجاح",
+        "كلتا التعليمتين تفشلان"
+      ],
+      "correctIndex": 0,
+      "explanation": "في الأولى أُغفل `Age` فتُطبّق القيمة الافتراضية `30` (وهي تحقق `30 > 18`) فتنجح؛ أما في الثانية فالقيمة `18` لا تحقق الشرط الصارم `Age > 18` فتفشل التعليمة."
+    },
+    {
+      "id": 14,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "القيم الافتراضية (Default) وشروط التحقق (Check)",
+      "question": "عند تعريف حقل بقيمة افتراضية (`DEFAULT 30`)، لا يعود بإمكان المستخدم إدخال أي قيمة صريحة أخرى (مثل `45`) في هذا الحقل.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ نصّ الفصل العاشر (ص7) على أنه «يمكن إدخال قيمة صريحة في هذا الحقل وإلا فإن القيمة الافتراضية بدلاً من Null ستدخل في الحقل»."
+    },
+    {
+      "id": 15,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "القيم الافتراضية (Default) وشروط التحقق (Check)",
+      "question": "في مثال ص7 (`Age int CHECK (age > 18)`), تنفيذ التعليمة `INSERT INTO student VALUES (1, 'x', 12);` يفشل مع رسالة خطأ.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ لأن القيمة `12` تخرق شرط التحقق `age > 18`."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "ما هو التعريف العام لـ «التابع» في SQL، وإلى أي صنفين تُصنّف توابع SQL وفق الفصل العاشر؟",
+      "options": [
+        "تعبير رياضي يأخذ مجموعة قيم دخل (مُعاملات) ويعيد قيمة خرج وحيدة؛ وتُصنّف إلى «توابع تجميعية» و«توابع درجية»",
+        "جدول مؤقت يعيد عدة صفوف؛ وتُصنّف إلى `DDL` و `DML`",
+        "قيد تكامل مرجعي؛ وتُصنّف إلى `PRIMARY` و `FOREIGN`",
+        "شرط مقارنة نصي؛ وتُصنّف إلى `%` و `_`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تُصنّف توابع SQL (ص8) إلى صنفين: (1) التوابع التجميعية (تأخذ مجموعة قيم وتعيد قيمة وحيدة)، و(2) التوابع الدرجية (تأخذ مُعاملاً وحيداً وتعيد قيمة وحيدة)."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "أي مجموعة مما يلي تضم «التوابع التجميعية الخمسة» الأكثر استخداماً كما وردت في جدول ص8 من الفصل العاشر؟",
+      "options": [
+        "`AVG`, `COUNT`, `MIN`, `MAX`, `SUM`",
+        "`Floor`, `Ceiling`, `Round`, `Abs`, `SQRT`",
+        "`Left`, `Right`, `Substr`, `Length`, `Trim`",
+        "`Str`, `To_Number`, `Cast`, `Convert`, `GetDate`"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورة مباشر (S22 ق9: التابع `MAX` هو تابع تجميعي = صح)! التوابع التجميعية الخمسة هي: `AVG` (المعدل)، `COUNT` (العدد)، `MIN` (الأصغر)، `MAX` (الأكبر)، `SUM` (المجموع)."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "ما هو الفرق بين `AVG(ALL col)` و `AVG(DISTINCT col)`، وأيهما هو «الخيار الافتراضي» عند كتابة `AVG(col)` فقط؟",
+      "options": [
+        "`ALL` (الافتراضي) لا يستبعد القيم المكررة عند حساب الوسطي، بينما `DISTINCT` يستبعد القيم المكررة",
+        "`DISTINCT` (الافتراضي) يستبعد القيم المكررة، بينما `ALL` يحسبها",
+        "`ALL` يحسب القيم `NULL` كأصفار، و `DISTINCT` يستبعدها",
+        "لا يوجد فرق بينهما في النتيجة الحسابية أبداً"
+      ],
+      "correctIndex": 0,
+      "explanation": "ملاحظة مهمة في ص9: `ALL` هو الخيار الافتراضي في `AVG` (يحسب المكرر)، أما `DISTINCT` فيستبعد القيم المكررة. (مثلاً للقيم `10, 10, 40`: `AVG(ALL)` = `60/3 = 20`، بينما `AVG(DISTINCT)` = `(10+40)/2 = 25`)."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "بفرض أن عمود `Salary` في جدول فيه 5 موظفين يحتوي القيم التالية: `(1000, 1000, 2000, NULL, NULL)`. ما هي نتائج التوابع الثلاثة: `COUNT(*)`, `COUNT(ALL Salary)`, `COUNT(DISTINCT Salary)` على الترتيب؟",
+      "options": [
+        "`5` ، ثم `3` ، ثم `2`",
+        "`5` ، ثم `5` ، ثم `3`",
+        "`3` ، ثم `3` ، ثم `2`",
+        "`5` ، ثم `2` ، ثم `2`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تمرين تطبيقي ذهبي لقاعدة ص9:\n- `COUNT(*)`: يحسب جميع التسجيلات بما فيها `NULL` ← `5`.\n- `COUNT(ALL Salary)`: يستبعد القيم `NULL` فقط ← `3` (`1000, 1000, 2000`).\n- `COUNT(DISTINCT Salary)`: يستبعد `NULL` والمكرر ← `2` (`1000, 2000`)."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "في مثال التوابع التجميعية (ص9 من الفصل العاشر)، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT Dept.name, Sum(Employee.salary) FROM Employee, Dept WHERE Employee.location = Dept.id GROUP BY Dept.name HAVING Count(Employee.id) > 10;`",
+      "options": [
+        "مجموع رواتب جميع الموظفين في الشركة",
+        "مجاميع رواتب الأقسام التي فيها «أكثر من عشرة موظفين»",
+        "معدل رواتب الموظفين الذين أرقامهم أكبر من 10",
+        "أسماء الأقسام التي راتبها أكبر من 10"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال ص9 حرفياً: التجميع حسب اسم القسم `GROUP BY Dept.name`، وحساب `Sum(Employee.salary)` مع شرط المجموعة `HAVING Count(Employee.id) > 10` يعيد مجاميع رواتب الأقسام التي تضم أكثر من 10 موظفين."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "في مثال ص9، ما هي نتيجة التعليمة:\n`SELECT avg(age) FROM Employee, Dept WHERE Employee.location = Dept.id AND Dept.name = 'Sales';`",
+      "options": [
+        "معدل أعمار جميع موظفي الشركة",
+        "معدل أعمار موظفي قسم المبيعات (`Sales`)",
+        "أكبر عمر في قسم المبيعات",
+        "عدد موظفي قسم المبيعات"
+      ],
+      "correctIndex": 1,
+      "explanation": "التابع `avg(age)` يحسب الوسطي الحسابي للأعمار، وشرط الربط مع `Dept.name = 'Sales'` يحصر الحساب بموظفي المبيعات فقط."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "بفرض وجود جدول `Marks(Val)` يحوي القيم `(10, 10, 40)`، ما هو ناتج `AVG(ALL Val)` مقارنةً بناتج `AVG(DISTINCT Val)` على الترتيب؟",
+      "options": [
+        "`20` ثم `25`",
+        "`25` ثم `20`",
+        "`20` في الحالتين",
+        "`30` ثم `20`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تطبيق حسابي مباشر لملاحظة ص9: في `ALL` نحسب `(10 + 10 + 40) / 3 = 60 / 3 = 20`. وفي `DISTINCT` نستبعد الـ `10` المكررة فيبقى `{10, 40}` ومعدلهما `(10 + 40) / 2 = 25`."
+    },
+    {
+      "id": 23,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "التابع `MAX` في SQL هو تابع تجميعي يقوم بإعادة القيمة العظمى من قيم حقل معين.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (سؤال دورة حرفي من S22 ق9)؛ وهو أحد التوابع التجميعية الخمسة (`AVG, COUNT, MIN, MAX, SUM`)."
+    },
+    {
+      "id": 24,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "التوابع في SQL (التجميعية)",
+      "question": "يستبعد التابع `COUNT(*)` التسجيلات التي تحتوي على القيمة `NULL` تلقائياً، بينما يحسب `COUNT(ALL col)` القيم `NULL`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (معكوسة — فخ مهم!)؛ `COUNT(*)` يحسب «جميع» التسجيلات بما فيها التي تحوي `NULL`، أما `COUNT(ALL col)` فيستبعد القيم `NULL`."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "ما هو التعريف الدقيق لـ «التوابع الدرجية» (`Scalar Functions`) في SQL، وكم نوعاً لها وفق الفصل العاشر؟",
+      "options": [
+        "توابع تأخذ مُعاملاً وحيداً وتُعيد قيمة وحيدة؛ ولها أربعة أنواع: الرقمية، سلاسل المحارف، التاريخ والوقت، والتحويل",
+        "توابع تأخذ مجموعة قيم وتعيد قيمة وحيدة؛ ولها نوعان فقط",
+        "توابع تأخذ جدولاً كاملاً وتعيد جدولين؛ ولها ثلاثة أنواع",
+        "توابع خاصة بـ `GROUP BY` فقط؛ ولها خمسة أنواع"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال دورة مباشر (F21: تعريف التوابع الدرجية)! التوابع الدرجية تأخذ مُعاملاً وحيداً وتعيد قيمة وحيدة (مثل القيمة المطلقة)، وأنواعها أربعة: رقمية، سلاسل محارف، تاريخ ووقت، وتحويل."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "ما هو الفرق بين التابعين الرقميين الدرجيين `Floor` و `Ceiling` عند تطبيقهما على العدد `4.3` على الترتيب؟",
+      "options": [
+        "`Floor(4.3) = 4` (أقرب عدد صحيح أصغر)، و `Ceiling(4.3) = 5` (أقرب عدد صحيح أكبر)",
+        "`Floor(4.3) = 5`، و `Ceiling(4.3) = 4`",
+        "كلاهما يُعيدان `4`",
+        "كلاهما يُعيدان `4.5`"
+      ],
+      "correctIndex": 0,
+      "explanation": "للربط السريع: `Floor` (الأرضية) يُقرّب لأقرب صحيح «أصغر»، و`Ceiling` (السقف) يُقرّب لأقرب صحيح «أكبر»، و`Round` يُقرّب لأقرب صحيح أو حقيقي بدقة محددة."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "أي مجموعة من التوابع التالية تتكون «بالكامل» من توابع «رقمية درجية» وفق جدول ص10 من الفصل العاشر؟",
+      "options": [
+        "`Floor`, `Ceiling`, `Round`, `Abs`, `Sin`, `SQRT`, `RAND`",
+        "`Floor`, `SUM`, `AVG`, `COUNT`, `MAX`",
+        "`Abs`, `Trim`, `Length`, `DateDiff`, `Cast`",
+        "`Round`, `Left`, `Right`, `Upper`, `Lower`"
+      ],
+      "correctIndex": 0,
+      "explanation": "التوابع الرقمية الدرجية المذكورة في ص10 هي: `Floor`, `Ceiling`, `Round`, `Abs` (القيمة المطلقة)، `Sin, Cos, Tan, Atan`، `SQRT` (الجذر التربيعي)، و`RAND` (عدد عشوائي بين 0 و1)."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "ما هي وظيفة التابع الرقمي `SQRT` والتابع `RAND` في SQL على الترتيب؟",
+      "options": [
+        "`SQRT` يعيد الجذر التربيعي لمُعامل الدخل، و `RAND` يعيد رقماً عشوائياً بين `0` و `1` مستخدماً مُعامل الدخل كأساس للتوليد",
+        "`SQRT` يحسب مربع العدد، و `RAND` يقرّب العدد لأقرب صحيح",
+        "`SQRT` يحسب القيمة المطلقة، و `RAND` يعيد رقماً بين 1 و 100",
+        "`SQRT` يحسب طول النص، و `RAND` يحسب الفرق بين تاريخين"
+      ],
+      "correctIndex": 0,
+      "explanation": "انتبه لمجال `RAND` في جدول ص10: يعيد رقماً عشوائياً بين **`0` و `1`** (وليس 1 و100)، ويستخدم معامل الدخل كأساس (Seed) للتوليد."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "في توابع سلاسل المحارف (ص11)، ما هو التابع الذي «يُستخدم لتحديد موقع سلسلة جزئية ضمن سلسلة رئيسية»، وما هو التابع الذي «يلغي الفراغات من بداية ونهاية السلسلة» على الترتيب؟",
+      "options": [
+        "`Instr()` ثم `Trim()`",
+        "`Substr()` ثم `Length()`",
+        "`Concat()` ثم `Left()`",
+        "`Right()` ثم `Lower()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "احفظ جدول توابع سلاسل المحارف الثمانية (ص11):\n- `Left()` / `Right()`: من البداية / النهاية.\n- `Substr()`: من موقع محدد وبطول محدد.\n- `Length()`: طول السلسلة.\n- `Concat()`: دمج سلاسل.\n- `Lower()` / `Upper()`: أحرف صغيرة / كبيرة.\n- `Trim()`: إلغاء الفراغات من البداية والنهاية.\n- `Instr()`: تحديد موقع سلسلة جزئية داخل رئيسية."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "في مثال ص12 على جدول `Employee` الذي يضم `(1, X, HR)` و `(2, Y, Sales)`، ما هي نتيجة التعليمتين:\n1) `SELECT Left(Name, 1) FROM Employee;`\n2) `SELECT Concat(name, location) FROM Employee;`",
+      "options": [
+        "الأولى تعيد الحرف الأول من اسم كل موظف، والثانية تعيد قائمة بأسماء الموظفين مدموجة مع أسماء الأقسام التي يعملون فيها",
+        "الأولى تعيد الحرف الأخير من الاسم، والثانية تفصل الاسم عن القسم",
+        "الأولى تعيد طول الاسم، والثانية تحذف الفراغات",
+        "كلتاهما تعيدان خطأ لعدم وجود `GROUP BY`"
+      ],
+      "correctIndex": 0,
+      "explanation": "المثالان واردان نصاً في ص12: `Left(Name, 1)` يعيد الحرف الأول، و`Concat(name, location)` يدمج الاسم مع القسم."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "أي تابع من توابع «التاريخ والوقت» في ص11 يُعيد «السنة، والتاريخ، واليوم، والساعة، والدقيقة، والثانية، وأجزاء الثانية»؟",
+      "options": [
+        "`DateDiff()`",
+        "`GetDate()`",
+        "`CURRENT_DATE`",
+        "`CURRENT_TIME`"
+      ],
+      "correctIndex": 1,
+      "explanation": "قارن بين توابع التاريخ والوقت الخمسة في جدول ص11:\n- `DateDiff()`: الفرق بين تاريخين.\n- `GetDate()`: السنة والتاريخ واليوم والساعة والدقيقة والثانية وأجزاء الثانية.\n- `CURRENT_DATE`: التاريخ الحالي للـ DBMS.\n- `CURRENT_TIME`: التوقيت الحالي للـ DBMS.\n- `CURRENT_TIMESTAMP`: التاريخ والتوقيت معاً."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "في جدول «توابع التحويل» (ص12 من الفصل العاشر)، ما وظيفة كل من `Str()` و `To_Number()` و `Cast()` / `Convert()` على الترتيب؟",
+      "options": [
+        "`Str()` يحوّل عدداً إلى سلسلة محرفية؛ `To_Number()` يحوّل سلسلة محارف إلى عدد؛ `Cast()` و `Convert()` يحوّلان قيمة الدخل إلى «أي نمط آخر» من البيانات",
+        "`Str()` يحوّل نصاً إلى عدد؛ و `To_Number()` يحوّل عدداً إلى نص",
+        "`Cast()` للأعداد فقط؛ و `Convert()` للنصوص فقط",
+        "جميعها توابع لتعديل بنية الجدول"
+      ],
+      "correctIndex": 0,
+      "explanation": "توابع التحويل الأربعة في ص12: `Str()` (عدد ← نص)، `To_Number()` (نص ← عدد)، و`Cast()` و`Convert()` (تحويل عام لأي نمط آخر)."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "أي تابع مما يلي يُستخدم لتحويل جميع محارف سلسلة نصية إلى أحرف كبيرة أو صغيرة، وما التابع الذي يعيد جزءاً يبتدئ من «نهاية» السلسلة؟",
+      "options": [
+        "`Upper() / Lower()`، و `Right()`",
+        "`Trim()`، و `Left()`",
+        "`Instr()`، و `Substr()`",
+        "`Length()`، و `Concat()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`Upper()` للأحرف الكبيرة و`Lower()` للصغيرة، و`Right()` يعيد جزءاً يبتدئ من نهاية السلسلة حتى عدد محدد من المحارف."
+    },
+    {
+      "id": 34,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "التابع `CURRENT_TIMESTAMP` يُعيد التاريخ والتوقيت الخاصّين بنظام إدارة قاعدة البيانات معاً.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ بخلاف `CURRENT_DATE` (التاريخ فقط) و`CURRENT_TIME` (التوقيت فقط)."
+    },
+    {
+      "id": 35,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "التابع `Round` يُقرّب دائماً مُعامل الدخل إلى أقرب عدد صحيح «أصغر» منه فقط.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ الذي يُقرّب لأقرب صحيح أصغر هو `Floor`، أما `Round` فيقرّب العدد العشري لأقرب عدد صحيح أو عدد حقيقي بدقة محددة."
+    },
+    {
+      "id": 36,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "التوابع الدرجية (Scalar Functions)",
+      "question": "يُصنّف التابع `Substr()` ضمن «توابع التحويل»، بينما يُصنّف `Convert()` ضمن «توابع سلاسل المحارف».",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (معكوسة)؛ `Substr()` من توابع سلاسل المحارف، و`Convert()` من توابع التحويل."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "الأسماء البديلة (Aliases) والارتباط الذاتي",
+      "question": "لماذا نستخدم «الأسماء البديلة» (`Aliases`) للأعمدة في عبارة `SELECT` عند الضم بين جدولين مثل `Employee` و `Dept` (كلاهما يحوي حقلاً باسم `Id` وحقلاً باسم `Name`)؟",
+      "options": [
+        "لتمييز حقلين متشابهين بالاسم من جدولين مختلفين في نفس عبارة `SELECT` (مثل `Employee.name AS e_name, Dept.name AS department`)",
+        "لتغيير أسماء الحقول بشكل دائم في بنية الجدول",
+        "لإلغاء الحاجة لشرط الربط في `WHERE`",
+        "لتطبيق قيد `NOT NULL` على الأعمدة"
+      ],
+      "correctIndex": 0,
+      "explanation": "مثال ص13: `SELECT Employee.id AS e_id, Employee.name AS e_name, Dept.name AS department ...` لتمييز الحقول المتشابهة الاسم في جدول النتيجة."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الأسماء البديلة (Aliases) والارتباط الذاتي",
+      "question": "ما هي «الحالات الثلاث» التي ذكر الفصل العاشر (ص13–14) أننا نضطر فيها لاستخدام أسماء بديلة «للجداول» لأن نفس الجدول يُستخدم أكثر من مرة في تعليمة `SELECT`؟",
+      "options": [
+        "الارتباط الذاتي (`Self-Join`)، تداخل `SELECT` (`Nested Select`)، و `SELECT` المترابطة (`Correlated Select`)",
+        "`INSERT` و `UPDATE` و `DELETE`",
+        "`INNER JOIN` و `LEFT JOIN` و `RIGHT JOIN`",
+        "`UNION` و `INTERSECT` و `EXCEPT`"
+      ],
+      "correctIndex": 0,
+      "explanation": "احفظ الحالات الثلاث المذكورة نصاً في ص13 وص14: (1) `Self-Join`، (2) `Nested Select`، (3) `Correlated Select`."
+    },
+    {
+      "id": 39,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "الأسماء البديلة (Aliases) والارتباط الذاتي",
+      "question": "في مثال الارتباط الذاتي (`Self-Join`) ص14 على جدول `Person(Id, Name, Gender, Age)` (حيث `Gender = 1` للذكور و `0` للإناث):\n`SELECT A.name AS m1, B.name AS m2 FROM Person A, Person B WHERE A.gender + B.Gender = 1 AND abs(A.age - B.age) < 5;`\nماذا يضمن الشرط `A.gender + B.Gender = 1`؟",
+      "options": [
+        "أن يكون الشخصان من نفس الجنس",
+        "أن يكون الشخصان من «جنسين مختلفين» (أحدهما ذكر `1` والآخر أنثى `0` فمجموعهما `1`)",
+        "أن يكون عمر الشخصين أقل من سنة واحدة",
+        "عدم تكرار الأزواج في النتيجة"
+      ],
+      "correctIndex": 1,
+      "explanation": "لأن الذكر `1` والأنثى `0`: (ذكر+ذكر=2)، (أنثى+أنثى=0)، والحالة الوحيدة التي يكون فيها المجموع `1` هي (ذكر + أنثى) أو (أنثى + ذكر)!"
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "الأسماء البديلة (Aliases) والارتباط الذاتي",
+      "question": "في نهاية مثال الارتباط الذاتي (ص14)، ظهرت الأزواج مكررة بشكل متعاكس (مثلاً `(X, A)` و `(A, X)`، و `(X, B)` و `(B, X)`) وطرح المؤلف السؤال: «ما الشرط الذي يجب أن نضيفه لإلغاء التكرار؟» — ما هو الشرط الصحيح؟",
+      "options": [
+        "إضافة `AND A.id < B.id` (أو `AND A.gender = 1` لحصر الذكور في العمود الأول والإناث في الثاني)",
+        "إضافة `AND A.id <> B.id` فقط",
+        "إضافة الكلمة المفتاحية `DISTINCT` فقط دون تعديل `WHERE`",
+        "إضافة `ORDER BY A.name`"
+      ],
+      "correctIndex": 0,
+      "explanation": "سؤال فهم عميق يجيب على تساؤل ص14! لاحظ أن `DISTINCT` وحدها لا تحذف `(A, X)` لأن `(X, A)` و`(A, X)` سطران مختلفان، وكذلك `A.id <> B.id` يُبقي كلا الترتيبين! أما `A.id < B.id` (أو `A.gender = 1` لأن الذكور=1 والإناث=0) فيُبقي كل زوج مرة واحدة فقط."
+    },
+    {
+      "id": 41,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "الأسماء البديلة (Aliases) والارتباط الذاتي",
+      "question": "يُدعى استخدام نفس الجدول مرتين في بند `FROM` (مثل `FROM Person A, Person B`) وربطه بنفسه باسم «الارتباط الذاتي» (`Self-Join`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد هذا التعريف نصاً في ص14 من الفصل العاشر."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "Select المتداخلة والمترابطة",
+      "question": "ما هي ميزة تعليمة `SELECT` المتداخلة (`Nested Select Statement`)، وما هو عيبها مقارنةً بتنفيذ نفس المطلوب بعبارة `SELECT` واحدة مع الضم والاختيار؟",
+      "options": [
+        "تساعد في «تسهيل فهم وقراءة» تعليمات `SELECT`، لكنها «ليست الخيار الأفضل لدواعي سرعة التنفيذ» إذا أمكن حل المسألة بعبارة `SELECT` واحدة مع الضم",
+        "هي دائماً أسرع في التنفيذ من الضم، لكنها أصعب في القراءة",
+        "لا يمكن أبداً استبدالها بتعليمة `SELECT` واحدة مع الضم",
+        "تُستخدم فقط مع تعليمات `DDL`"
+      ],
+      "correctIndex": 0,
+      "explanation": "معلومة نظرية محورية في ص14: الاستعلام المتداخل يسهّل الفهم والقراءة لكنه أبطأ أحياناً؛ ولهذا عرض المؤلف في ص15–16 نفس مسألة مدن شركات طلبات `John` مرة بـ `Nested Select` (مع `IN`) ومرة بعبارة `SELECT` واحدة مع الضم."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "Select المتداخلة والمترابطة",
+      "question": "في مثال `SELECT` المترابطة (`Correlated Select Statement`) ص16 على جدول `Product(Name, Price, Category, Producer, Year)`:\n`SELECT DISTINCT name, producer FROM Product AS x WHERE price > ALL (SELECT price FROM Product AS y WHERE x.producer = y.producer AND y.year < 2014);`\nما الذي يجعل هذا الاستعلام «مترابطاً» (`Correlated`) وما هي نتيجته؟",
+      "options": [
+        "لأن الاستعلام الداخلي يرتبط بالخارجي عبر الشرط `x.producer = y.producer`؛ ويعيد قائمة بالمنتجات الأغلى من أية منتجات أنتجها «نفس المصنّع» قبل عام `2014`",
+        "لأنه يستخدم الكلمة `DISTINCT`؛ ويعيد أرخص منتج في الجدول",
+        "لأنه يربط جدولين مختلفين؛ ويعيد كل المنتجات بعد عام 2014",
+        "لأنه لا يحتوي على أسماء بديلة؛ ويعيد معدل الأسعار"
+      ],
+      "correctIndex": 0,
+      "explanation": "في الاستعلام المترابط (`Correlated`) لا يمكن تنفيذ الاستعلام الداخلي مرة واحدة بمعزل عن الخارجي، لأنه يشير لحقل من الجدول الخارجي (`x.producer = y.producer`) فيُعاد تقييمه لكل سطر `x`."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "Select المتداخلة والمترابطة",
+      "question": "في مثال ص15–16 (`Company`, `Product`, `Order`) لإيجاد المدن التي فيها شركات تنتج مواد طلبها `John`:\n`SELECT City FROM Company WHERE Company.Id IN (SELECT Product.Producer FROM Product, Order WHERE Product.id = Order.product AND Order.Client = 'John');`\nأي عبارة مما يلي تُنتج نفس النتيجة بتعليمة `SELECT` واحدة دون تداخل؟",
+      "options": [
+        "`SELECT Company.City FROM Product, Order, Company WHERE Product.id = Order.product AND Product.Producer = Company.id AND Order.Client = 'John';`",
+        "`SELECT Company.City FROM Company WHERE Client = 'John';`",
+        "`SELECT Company.City FROM Product, Order, Company WHERE Order.Client = 'John';`",
+        "لا يمكن تحقيق نفس النتيجة بتعليمة `SELECT` واحدة"
+      ],
+      "correctIndex": 0,
+      "explanation": "الحل المكافئ الوارد نصاً في ص16 يربط الجداول الثلاثة (`Product`, `Order`, `Company`) بشرطَي الضم (`Product.id = Order.product` و`Product.Producer = Company.id`) مع شرط الزبون `Order.Client = 'John'`."
+    },
+    {
+      "id": 45,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التطبيق العملي وتدريبات الفصل العاشر",
+      "question": "في تطبيق ص18 (`Person`, `Nationality`)، أي استعلام مما يلي يحقق الطلب: «قائمة بالجنسيات التي يحملها على الأقل شخصان مسجلان في قاعدة البيانات»؟",
+      "options": [
+        "`SELECT Nationality.Name FROM Person, Nationality WHERE Person.Nationality = Nationality.Id GROUP BY Nationality.Name HAVING COUNT(Person.Id) >= 2;`",
+        "`SELECT Nationality.Name FROM Person, Nationality WHERE Person.Nationality = Nationality.Id AND COUNT(Person.Id) >= 2;`",
+        "`SELECT DISTINCT Nationality.Name FROM Person, Nationality WHERE Person.Id >= 2;`",
+        "`SELECT Nationality.Name FROM Nationality HAVING COUNT(*) >= 2;`"
+      ],
+      "correctIndex": 0,
+      "explanation": "التجميع حسب الجنسية (`GROUP BY Nationality.Name`) مع شرط المجموعة `HAVING COUNT(Person.Id) >= 2` (على الأقل شخصان = أكبر أو يساوي 2). تذكّر أن وضع `COUNT()` داخل `WHERE` خطأ نحوي!"
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التطبيق العملي وتدريبات الفصل العاشر",
+      "question": "في تطبيق ص18 (`Person`, `Nationality`)، أي استعلام مما يلي يحقق الطلب: «قائمة بفرق العمل المحتملة، علماً أن كل فريق يتألف من شخصين من جنسية واحدة وفارق العمر بينهما لا يتجاوز 5 سنوات» (بدون تكرار الأزواج وبدون ربط الشخص بنفسه)؟",
+      "options": [
+        "`SELECT A.FName, B.FName FROM Person A, Person B WHERE A.Nationality = B.Nationality AND abs(A.Age - B.Age) <= 5 AND A.Id < B.Id;`",
+        "`SELECT FName FROM Person WHERE Age <= 5 GROUP BY Nationality;`",
+        "`SELECT A.FName, B.FName FROM Person A, Person B WHERE A.Nationality <> B.Nationality AND A.Age - B.Age = 5;`",
+        "`SELECT A.FName, B.FName FROM Person A, Person B WHERE A.Id = B.Id;`"
+      ],
+      "correctIndex": 0,
+      "explanation": "ارتباط ذاتي (`Self-Join`) على `Person A, Person B`: نفس الجنسية (`A.Nationality = B.Nationality`)، فارق العمر لا يتجاوز 5 (`abs(A.Age - B.Age) <= 5`)، والشرط `A.Id < B.Id` يمنع ربط الشخص بنفسه ويمنع تكرار الزوج بشكل معكوس."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "التطبيق العملي وتدريبات الفصل العاشر",
+      "question": "من تدريبات الفصل العاشر (ص21) على جداول (`Material`, `Invoice`, `Invoice_Item`)، لاحظ التعليمة التالية:\n`SELECT Id, Name FROM Material WHERE Id NOT IN (SELECT material FROM invoice, invoice_item WHERE invoice.id = invoice_item.invoice AND invoice.date = '1-1-2015');`\nما هي النتيجة التي تعيدها هذه التعليمة؟",
+      "options": [
+        "المواد التي تم شراؤها في 1-1-2015",
+        "المواد التي لم يتم شراء أي كمية منها على الإطلاق",
+        "المواد التي لم يتم شراء أي كمية منها بتاريخ 1-1-2015",
+        "المواد المتضمنة في الفاتورة رقم 1 والفاتورة رقم 3"
+      ],
+      "correctIndex": 2,
+      "explanation": "الاستعلام الداخلي يجلب المواد التي تم شراؤها بتاريخ `1-1-2015`، والشرط `Id NOT IN (...)` يعيد المواد التي لم يتم شراء أي كمية منها بتاريخ `1-1-2015`. (تنبيه مهم للامتحان: في نص ص21 من المحاضرة ورد الرمز `<>` سهواً مكان `=` بينما الإجابة المعتمدة في التدريب هي الخيار 3 «المواد التي لم يتم شراء أي كمية منها بتاريخ 1-1-2015»، فاحفظ قصد التمرين وانتبه لصيغته بالمحاضرة!)."
+    },
+    {
+      "id": 48,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التطبيق العملي وتدريبات الفصل العاشر",
+      "question": "من تدريبات الفصل العاشر (ص21)، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT Id, Name FROM Material WHERE Price > (SELECT Max(price) FROM material, invoice_item WHERE invoice_item.material = material.id);`",
+      "options": [
+        "المادة الأغلى سعراً في جدول المواد",
+        "المواد التي سعرها أغلى من سعر أية مادة ظهرت في إحدى الفواتير",
+        "المادة المباعة والأعلى سعراً",
+        "جميع المواد التي لم يتم البيع منها"
+      ],
+      "correctIndex": 1,
+      "explanation": "تمرين ص21 حرفياً! الاستعلام الداخلي يحسب أعلى سعر بين المواد التي «ظهرت في جدول بنود الفواتير `invoice_item`»، والخارجي يعيد المواد التي سعرها أكبر تماماً من هذا الحد."
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "التطبيق العملي وتدريبات الفصل العاشر",
+      "question": "من تدريبات الفصل العاشر (ص22)، ما هي نتيجة تنفيذ التعليمة التالية؟\n`SELECT Name, Sum(price * qty) AS TotalSales FROM Material, Invoice, Invoice_item WHERE Material.id = Invoice_item.material AND invoice_item.invoice = invoice.id AND date > '1/1/2015' GROUP BY name;`",
+      "options": [
+        "إجمالي الفواتير بعد تاريخ 1-1-2015",
+        "إجمالي المبيعات حسب المادة بعد تاريخ 1-1-2015",
+        "مجموع أسعار المواد المباعة بتاريخ 1-1-2015",
+        "مبيعات المواد مجمّعة حسب التاريخ"
+      ],
+      "correctIndex": 1,
+      "explanation": "تمرين ص22 حرفياً! بفضل `GROUP BY name` (اسم المادة) و`Sum(price * qty) AS TotalSales` وشرط `date > '1/1/2015'`، تعطي التعليمة إجمالي المبيعات لكل مادة بعد ذلك التاريخ."
+    },
+    {
+      "id": 50,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "Select المتداخلة والمترابطة",
+      "question": "يمكن استخدام نتيجة تعليمة `SELECT` كمصدر للبيانات تُبنى عليه تعليمة `SELECT` أخرى (الاستعلام المتداخل `Nested Select`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد هذا التعريف حرفياً في بداية الفقرة السابعة (ص14 من الفصل العاشر)."
+    }
+  ]
+}
