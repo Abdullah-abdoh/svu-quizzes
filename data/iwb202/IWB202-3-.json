@@ -1,0 +1,758 @@
+{
+  "course_code": "IWB202",
+  "course_name": "تطوير وتصميم تطبيقات الويب (Web Application Development and Design)",
+  "chapter_number": 3,
+  "chapter_title": "النموذج الامتحاني الشامل (3): متوسط إلى قوي — المحددات وDOM وAJAX",
+  "title": "النموذج الامتحاني الشامل (3)",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "في أسماء النطاقات (`Domain Names`)، ماذا يُميّز النطاق `.edu` وماذا يُدعى الاسم الكامل مثل `movies.comedy.marxbros.com`؟",
+      "options": [
+        "المؤسسات التجارية؛ ويُدعى `IP Address`",
+        "المؤسسات التعليمية؛ ويُدعى اسم النطاق المحدد تماماً (`FQDN`)",
+        "المؤسسات الحكومية؛ ويُدعى `Name Server`",
+        "شركات الإنترنت؛ ويُدعى `Host Name`"
+      ],
+      "correctIndex": 1,
+      "explanation": "يُميز `.edu` المؤسسات التعليمية و`.com` التجارية، ويُدعى الاسم الكامل `Fully Qualified Domain Name (FQDN)`."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هو الفرق بين «النصوص الفائقة» (`Hypertext`) و«فائقة الوسائط» (`Hypermedia`)؟",
+      "options": [
+        "`Hypertext` نص يحوي ارتباطات لنصوص أخرى، أما `Hypermedia` فوثائق تحوي صوراً أو صوتاً أو وسائط أخرى",
+        "`Hypermedia` نصوص فقط بدون صور، و`Hypertext` تحوي فيديو",
+        "كلاهما مصطلحان لبروتوكول `FTP`",
+        "لا فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "`Hypertext` نص يحوي روابط لنصوص أخرى (استعراض غير تسلسلي)، وعند احتواء الوثائق على صور أو صوت أو وسائط أخرى تُدعى `Hypermedia`."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "من أي لغة معيارية اشتُقت لغة `HTML`؟",
+      "options": [
+        "`XML`",
+        "`SGML`",
+        "`CSS`",
+        "`C++`"
+      ],
+      "correctIndex": 1,
+      "explanation": "اشتُقت `HTML` من اللغة المعيارية `SGML` (Standard Generalized Markup Language) الموضوعة وفق معايير `ISO`."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "أي محرف خاص (`Entity`) يُستخدم لإدراج **مسافة فارغة** في `XHTML`؟",
+      "options": [
+        "`&amp;`",
+        "`&lt;`",
+        "`&nbsp;`",
+        "`&quot;`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`&nbsp;` تُستخدم للمسافة، و`&amp;` لـ `&`، و`&lt;` لـ `<`، و`&gt;` لـ `>`، و`&quot;` لـ `\"`."
+    },
+    {
+      "id": 5,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "يُحدد الأمر `DOCTYPE` المعيار المطلوب للوثيقة، وتوفر منظمة `W3C` الموقع `http://validator.w3.org` للتحقق من توافق وثائق `XHTML`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد ذلك نصاً في الفصل الأول (ص12)."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "ما الفرق بين الواصفتين `size` و `maxlength` في صندوق النص `<input type=\"text\" />`؟",
+      "options": [
+        "`size` تحدد العرض الظاهر لصندوق النص (بالمحارف)، بينما `maxlength` تحدد العدد الأعظمي للمحارف التي لا يمكن تجاوزها",
+        "`maxlength` تحدد العرض الظاهر، و`size` تحدد العدد الأعظمي",
+        "كلاهما تمنعان الكتابة في الصندوق",
+        "`maxlength` تُستخدم مع `checkbox` فقط"
+      ],
+      "correctIndex": 0,
+      "explanation": "إذا كتب المستخدم محارف أكثر من `size` يظهر شريط انزلاق، أما `maxlength` فتمنعه من تجاوز ذلك العدد الأعظمي."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "ما هي وظيفة زر الإعادة `<input type=\"reset\" />` في النموذج؟",
+      "options": [
+        "إرسال بيانات النموذج إلى المخدم",
+        "إعادة عناصر التحكم في النموذج إلى قيمها الابتدائية",
+        "إغلاق نافذة المتصفح",
+        "حذف الجدول من قاعدة البيانات"
+      ],
+      "correctIndex": 1,
+      "explanation": "زر `reset` يُعيد جميع عناصر التحكم في النموذج إلى قيمها الابتدائية."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "ما هما الواصفتان المستخدمتان لتحديد عدد الأسطر وعدد الأعمدة في صندوق النص متعدد الأسطر `<textarea>`؟",
+      "options": [
+        "`width` و `height`",
+        "`rows` و `cols`",
+        "`size` و `maxlength`",
+        "`x` و `y`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُحدد `rows` عدد الأسطر و`cols` عدد الأعمدة، وعند تجاوزهما تظهر أشرطة انزلاق تلقائياً."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH2: النماذج وHTML5",
+      "question": "في `HTML5`، أي نوع من أنواع `<input>` يُظهر تقويماً لمساعدة المستخدم في إدخال تاريخ صحيح؟",
+      "options": [
+        "`type=\"calendar\"`",
+        "`type=\"date\"`",
+        "`type=\"time\"`",
+        "`type=\"number\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "النوع `date` يُظهر تقويماً ولا يقبل إدخال تاريخ غير صحيح."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "أين يُوضع المؤثر `<link>` لربط ملف `CSS` خارجي بالوثيقة؟",
+      "options": [
+        "داخل `<head>`",
+        "داخل `<body>`",
+        "بعد إغلاق `</html>`",
+        "داخل `<title>`"
+      ],
+      "correctIndex": 0,
+      "explanation": "يُستخدم المؤثر `<link rel=\"stylesheet\" type=\"text/css\" href=\"...\" />` في رأس الوثيقة `<head>`."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "ماذا يحدد المحدد السياقي (`Contextual Selector`) التالي في `CSS`: `body b i { font-size: 30pt; }`؟",
+      "options": [
+        "جميع عناصر `body` و`b` و`i` بشكل مستقل",
+        "المحتوى المائل `<i>` الموجود داخل محتوى غامق `<b>` داخل `<body>`",
+        "فقط العنصر `<body>`",
+        "جميع الفقرات داخل `<body>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "التحديد السياقي يُخصص الأسلوب لعنصر في وضع معين داخل الوثيقة (غامق ومائل معاً)."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "ماذا يحدث عند وضع الرمز `*` كمحدد في قاعدة `CSS`؟",
+      "options": [
+        "تُطبق الخصائص على العناوين فقط",
+        "تُطبق قيم الخصائص على كامل الوثيقة",
+        "يتم تجاهل القاعدة كتعليق",
+        "تُطبق على أول عنصر فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "إذا وضعنا `*` في المحدد، تُطبق قيم الخصائص على جميع عناصر الوثيقة."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في وحدات القياس بـ `CSS`، ماذا تمثل كل من الوحدة `em` والوحدة `ex` على الترتيب؟",
+      "options": [
+        "ارتفاع الحرف `'m'`، ثم ارتفاع الحرف `'x'`",
+        "ارتفاع الحرف `'x'`، ثم ارتفاع الحرف `'m'`",
+        "بكسل واحد، ثم 12 نقطة",
+        "سنتيمتر واحد، ثم إنش واحد"
+      ],
+      "correctIndex": 0,
+      "explanation": "`em` هي ارتفاع الحرف `'m'`، و`ex` هي ارتفاع الحرف `'x'` (بينما `pc` = بيكا = 12 نقطة)."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "عند كتابة اسم خط في `font-family` يتكون من أكثر من كلمة (مثل `Times New Roman`)، ماذا يجب فعله؟",
+      "options": [
+        "كتابة شرطة سفلية بين الكلمات",
+        "إحاطته بعلامتي تنصيص مفردة (أو مزدوجة) مثل `'Times New Roman'`",
+        "حذف الفراغات بين الكلمات",
+        "كتابته بأحرف كبيرة فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "إذا كان اسم الخط أكثر من كلمة يجب استخدام علامات التنصيص `'Times New Roman'`."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "أي قيمة للخاصية `list-style-type` تُستخدم لترقيم قائمة مرتبة `<ol>` بأحرف رومانية كبيرة (`I, II, III, IV`)؟",
+      "options": [
+        "`lower-roman`",
+        "`upper-roman`",
+        "`upper-alpha`",
+        "`decimal`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`upper-roman` تعطي `I, II, III, IV`، و`lower-roman` تعطي `i, ii, iii, iv`، و`upper-alpha` تعطي `A, B, C, D`."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "ما هي الخاصية التي تسمح بوضع **صورة محددة** بدلاً من النقطة التي تسبق عناصر القائمة في `CSS`؟",
+      "options": [
+        "`list-style-type`",
+        "`list-style-image`",
+        "`background-image`",
+        "`list-icon`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُستخدم `list-style-image: url(bird.jpg)` لوضع صورة قبل عنصر القائمة."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هي الأجزاء الثلاثة الرئيسية التي تتألف منها لغة `JavaScript` وفق المقرر؟",
+      "options": [
+        "`HTML`، `CSS`، `XML`",
+        "قلب اللغة (`Core`)، جهة الزبون (`Client Side`)، جهة المخدم (`Server Side`)",
+        "المتغيرات، الحلقات، المصفوفات",
+        "`GET`، `POST`، `PUT`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تتألف JS من `Core` (التعليمات الأساسية)، و`Client Side` (الأكثر استخداماً للتحكم بالمتصفح)، و`Server Side`."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "أي مما يلي يُعدّ **معرفاً غير صالح** (`Invalid Identifier`) في `JavaScript`؟",
+      "options": [
+        "`_count`",
+        "`$price`",
+        "`2ndValue`",
+        "`myVar_1`"
+      ],
+      "correctIndex": 2,
+      "explanation": "يجب أن يبدأ المعرف في JS بحرف أو `_` أو `$`، ولا يجوز أن يبدأ برقم مثل `2ndValue`."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "لماذا قد يؤدي كتابة `return` في سطر والمتغير `x;` في السطر التالي إلى خطأ في `JavaScript`؟",
+      "options": [
+        "لأن `JavaScript` لا تدعم الأسطر الجديدة",
+        "لأن مفسر اللغة يضع فاصلة منقوطة تلقائياً بعد `return` عند نهاية السطر",
+        "لأن `x` كلمة مفتاحية محجوزة",
+        "لأن `return` لا تقبل متغيرات"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص5: يقوم المفسر بإدراج فاصلة منقوطة تلقائياً في نهاية السطر بعد `return` فيصبح وضع `x` غير قانوني."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "إذا كان `var str1 = \"33.33\";`، ما هو ناتج `parseInt(str1)` مقارنةً بـ `parseFloat(str1)` على الترتيب؟",
+      "options": [
+        "`33` ثم `33.33`",
+        "`33.33` ثم `33`",
+        "`\"33\"` ثم `\"33.33\"`",
+        "`NaN` ثم `33.33`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`parseInt` تحوّل إلى رقم صحيح (`33`)، و`parseFloat` تحوّل إلى رقم عشري (`33.33`)."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "إذا كانت المصفوفة `a = [\"a\", \"b\", \"c\", \"d\"];`، ما هو ناتج `a.slice(1, 3)`؟",
+      "options": [
+        "`[\"a\", \"b\", \"c\"]`",
+        "`[\"b\", \"c\"]`",
+        "`[\"b\", \"c\", \"d\"]`",
+        "`[\"c\", \"d\"]`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص20–21: `slice(1, 3)` تبدأ من الفهرس `1` (`\"b\"`) وتتوقف قبل الفهرس `3` (`\"c\"`)، فالناتج `[\"b\", \"c\"]`."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هي القيمة التي تعيدها الطريقة `search()` في `JavaScript` في حال **عدم وجود** النموذج في السلسلة النصية؟",
+      "options": [
+        "`0`",
+        "`-1`",
+        "`false`",
+        "`null`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تعيد `search()` موقع بداية النموذج (اعتباراً من `0`) عند وجوده، أو `-1` عند عدم وجوده."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في التعابير المنتظمة، ما هو الفرق بين محددات التكرار `*` و `+` و `?`؟",
+      "options": [
+        "`*` صفر أو أكثر، `+` واحد أو أكثر، `?` صفر أو واحد",
+        "`+` صفر أو أكثر، `*` واحد أو أكثر، `?` اثنان أو أكثر",
+        "`*` واحد أو أكثر، `?` صفر أو أكثر، `+` صفر أو واحد",
+        "جميعها تعني تكراراً واحداً بالضبط"
+      ],
+      "correctIndex": 0,
+      "explanation": "`*` (0 أو أكثر)، `+` (1 أو أكثر)، `?` (0 أو 1)."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "أي من المؤثرات التالية يتحسس الحدث `submit` (`onsubmit`)؟",
+      "options": [
+        "`<input>`",
+        "`<form>`",
+        "`<body>`",
+        "`<a>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH5 ص8، الحدث `submit` (`onsubmit`) خاص بالمؤثر `<form>`."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "عند تسجيل معالج حدث عبر إسناد اسم الوظيفة في `JavaScript` إلى خاصية الحدث، ما هي الصيغة الصحيحة؟",
+      "options": [
+        "`document.getElementById(\"myButton\").onclick = myHandler;`",
+        "`document.getElementById(\"myButton\").onclick = \"myHandler\";`",
+        "`document.getElementById(\"myButton\").click(myHandler);`",
+        "`myButton.register(myHandler);`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تُسند الوظيفة باسمها مباشرة بدون أقواس إلى خاصية الحدث `onclick` (CH5 ص9)."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "إذا وضعنا لعنصر `style=\"position: relative;\"` **دون** تحديد إحداثيات `top` و `left`، كيف يُعامل العنصر؟",
+      "options": [
+        "ينتقل تلقائياً إلى أعلى يسار الصفحة",
+        "يُعامل كأنه لم تُسند له قيمة (يبقى في مكانه الطبيعي) لكن يمكن تحريكه لاحقاً",
+        "يختفي من الصفحة",
+        "يتحول إلى `absolute`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH6 ص6، عند وضع `position: relative` بدون إحداثيات يبقى العنصر في مكانه المعتاد لكن يصبح قابلاً للتحريك."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "لتحريك عنصر بتغيير إحداثياته `top` و `left` عبر `JavaScript`، يجب أن تكون قيمة `position` له:",
+      "options": [
+        "`static` فقط",
+        "`absolute` أو `relative`",
+        "`none`",
+        "`hidden`"
+      ],
+      "correctIndex": 1,
+      "explanation": "لا يمكن تحريك العنصر وهو `static`؛ يجب أن يكون `absolute` أو `relative`."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ماذا يحدد المحدد `$('div, p')` في `jQuery`؟",
+      "options": [
+        "الفقرات الموجودة داخل `div` فقط",
+        "جميع العناصر من النوع `div` أو من النوع `p`",
+        "عناصر `div` الموجودة داخل `p` فقط",
+        "أول `div` وأول `p` فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "الفاصلة `,` تفصل بين محددين لتحديد كل منهما (`div` أو `p`)."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ماذا يحدد المحدد `$(\"p > *\")` في `jQuery`؟",
+      "options": [
+        "جميع الفقرات في الوثيقة",
+        "جميع العناصر الأبناء المباشرين لفقرة `<p>`",
+        "الفقرة التي تلي عنصراً آخر",
+        "جميع العناصر باستثناء الفقرات"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH7 ص9، `$(\"p > *\")` يحدد جميع العناصر أبناء فقرة."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ما هي العناصر التي يحددها المحدد `$(\"li:lt(2)\")` في قائمة `li`؟",
+      "options": [
+        "العنصر الثالث فقط",
+        "العناصر قبل العنصر الثالث (أي العنصرين الأول والثاني ذات الفهرسين `0` و `1`)",
+        "العناصر بعد العنصر الثاني",
+        "آخر عنصرين في القائمة"
+      ],
+      "correctIndex": 1,
+      "explanation": "`lt(2)` تعني less than 2، وبما أن الفهرسة تبدأ من `0` فهي تحدد العناصر قبل العنصر الثالث (`0` و`1`)."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ماذا يحدد المحدد `$(\"a#specialID.specialClass\")` في `jQuery`؟",
+      "options": [
+        "الروابط التي لها المعرف `specialID` **أو** الصف `specialClass`",
+        "الروابط التي لها المعرف `specialID` **و**الصف `specialClass` معاً",
+        "الروابط الموجودة داخل `specialID`",
+        "جميع الروابط في الصفحة"
+      ],
+      "correctIndex": 1,
+      "explanation": "عدم وجود مسافة أو فاصلة يعني تحقق الشرطين معاً على نفس الرابط `<a>`."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "أي محدد في `jQuery` (وفق جدول CH7 ص10) يحدد عناصر `input` التي **يبدأ** اسمها (`name`) بـ `myname`؟",
+      "options": [
+        "`$(\"input[@name=myname]\")`",
+        "`$(\"input[@name^=myname]\")`",
+        "`$(\"input[@name*=myname]\")`",
+        "`$(\"input[@name$=myname]\")`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`^=` تعني يبدأ بـ، `*=` تعني يحوي، `=` تعني يساوي."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "أي محدد في `jQuery` يُحدد جميع عناصر `li` ذات الفهرس **الزوجي**؟",
+      "options": [
+        "`$(\"li:odd\")`",
+        "`$(\"li:even\")`",
+        "`$(\"li:first\")`",
+        "`$(\"li:2n\")`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`:even` للعناصر ذات الفهرس الزوجي، و`:odd` للفردي."
+    },
+    {
+      "id": 34,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "أي طريقة في `jQuery` تُستخدم لحذف واصفة معينة (مثل `target`) من جميع العناصر المحددة؟",
+      "options": [
+        "`deleteAttr(\"target\")`",
+        "`removeAttr(\"target\")`",
+        "`clearAttr(\"target\")`",
+        "`remove(\"target\")`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثل `$(\"a\").removeAttr(\"target\")` لحذف الواصفة `target` من جميع الروابط."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "ماذا تفعل الطريقة `$(\"div\").width()` عند استدعائها **بدون معاملات**؟",
+      "options": [
+        "تعيد عرض **أول** عنصر `div` محدد",
+        "تصفر عرض جميع عناصر `div`",
+        "تعيد مجموع عرض جميع عناصر `div`",
+        "تعيد `true`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`width()` بدون معاملات تعيد قيمة العرض لأول عنصر محدد، بينما `width(val)` تسند العرض لجميع العناصر المحددة."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما الفرق بين `remove()` و `empty()` في `jQuery`؟",
+      "options": [
+        "`remove()` تحذف العناصر المحددة نفسها من `DOM`، بينما `empty()` تحذف **الأبناء** فقط وتُبقي العنصر نفسه",
+        "`empty()` تحذف العنصر نفسه، و`remove()` تحذف الأبناء فقط",
+        "كلاهما يقومان بنفس العمل تماماً",
+        "`empty()` تخفي العنصر بالخاصية `visibility`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق جدول CH9 ص9–10: `empty()` تزيل جميع العقد الأبناء (`child nodes`) من العنصر، أما `remove()` فتزيل العنصر نفسه."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي طريقة في `jQuery` تُدرج محتوى في **بداية** (داخل) كل عنصر محدد؟",
+      "options": [
+        "`before(content)`",
+        "`prepend(content)`",
+        "`append(content)`",
+        "`after(content)`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`prepend` تُدرج في بداية المحتوى الداخلي للعنصر، بينما `before` تُدرج قبل العنصر خارجه."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما وظيفة الطريقة `clone(bool)` في `jQuery` عند تمرير `true`؟",
+      "options": [
+        "حذف العنصر المحدد",
+        "استنساخ عناصر `DOM` المحددة **مع جميع معالجات الأحداث** المرتبطة بها",
+        "نقل العنصر إلى نهاية الصفحة",
+        "تغليف العنصر بعنصر `div`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`clone()` تستنسخ العناصر فقط، بينما `clone(bool)` تستنسخ العناصر مع معالجات الأحداث المرتبطة بها."
+    },
+    {
+      "id": 39,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما الفرق بين `wrap(elem)` و `wrapAll(elem)` في `jQuery`؟",
+      "options": [
+        "`wrap` تغلف **كل عنصر** محدد على حدة، بينما `wrapAll` تغلف **جميع العناصر** المحددة معاً بعنصر واحد",
+        "`wrapAll` تغلف كل عنصر على حدة، و`wrap` تغلفها معاً",
+        "`wrap` للمحتوى النصي فقط",
+        "لا فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "`wrap` تغلف كل عنصر منفرداً، و`wrapAll` تجمعها جميعاً داخل غلاف واحد، و`wrapInner` تغلف المحتوى الداخلي."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما الفرق بين `event.stopPropagation()` و `event.stopImmediatePropagation()`؟",
+      "options": [
+        "`stopPropagation()` توقف انتشار الحدث للعناصر الآباء، بينما `stopImmediatePropagation()` توقف تنفيذ **بقية معالجات الأحداث** على نفس العنصر أيضاً",
+        "`stopImmediatePropagation()` تمنع الفعل الافتراضي للمتصفح",
+        "كلاهما تحذفان الحدث نهائياً",
+        "لا فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق جدول CH9 ص20، `stopPropagation` تمنع `bubbling` للآباء، و`stopImmediatePropagation` توقف بقية المعالجات عن التنفيذ."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي طريقة في `jQuery` تربط معالج حدث بعنصر بحيث يُنفّذ **مرة واحدة فقط** لكل عنصر محدد؟",
+      "options": [
+        "`bind()`",
+        "`one()`",
+        "`live()`",
+        "`once()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`one(type, [data], fn)` تربط المعالج ليُنفذ مرة واحدة فقط لكل عنصر."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في `jQuery AJAX`، ما الفرق بين `serialize()` و `serializeArray()`؟",
+      "options": [
+        "`serialize()` تحوّل عناصر الإدخال إلى سلسلة نصية، بينما `serializeArray()` تعيد بنية بيانات `JSON`",
+        "`serializeArray()` تعيد سلسلة نصية، و`serialize()` تعيد `JSON`",
+        "`serialize()` ترسل طلب `POST`",
+        "كلاهما تعيدان ملف `XML`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق جدول CH9 ص29، `serialize()` تُنتج سلسلة نصية من البيانات، و`serializeArray()` تُنتج بنية `JSON`."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي حدث من أحداث `jQuery AJAX` يُنفّذ عند **فشل** طلب `AJAX`؟",
+      "options": [
+        "`ajaxStop`",
+        "`ajaxError`",
+        "`ajaxComplete`",
+        "`ajaxSend`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`ajaxError` للفشل، `ajaxSuccess` للنجاح، `ajaxComplete` عند الاكتمال أياً كانت النتيجة."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "ماذا تفعل الطريقة `fadeOut()` بعد أن تخفّض شفافية (`opacity`) العنصر إلى `0`؟",
+      "options": [
+        "تحذف العنصر من `DOM`",
+        "تسند القيمة `\"none\"` للخاصية `display`",
+        "تعيد الشفافية إلى `1`",
+        "تغير لون الخلفية"
+      ],
+      "correctIndex": 1,
+      "explanation": "تقوم `fadeOut` بتخفيض `opacity` إلى `0` ثم تعيين `display: \"none\"`."
+    },
+    {
+      "id": 45,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي من التأثيرات التالية ينتمي إلى **مكتبة واجهة المستخدم `jQuery UI`** (وليس `jQuery` الأساسية)؟",
+      "options": [
+        "`fadeIn`",
+        "`slideDown`",
+        "`Explode`",
+        "`toggle`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`Explode` (وكذلك `Bounce` و`Shake` و`Blind` و`Puff` و`Highlight`) من تأثيرات مكتبة `jQuery UI`."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي من الحدثين التاليين يمكن أن ترفعهما عناصر التحكم `HTML Controls` على المخدم؟",
+      "options": [
+        "`OnClick` أو `OnTextChanged`",
+        "`ServerClick` أو `ServerChange`",
+        "`MouseOver` أو `MouseOut`",
+        "`Load` أو `Unload`"
+      ],
+      "correctIndex": 1,
+      "explanation": "ترفع `HTML Controls` في أغلب الأحيان أحد الحدثين `ServerClick` أو `ServerChange`."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "لماذا يجب إعادة التحقق من صحة المدخلات على **المخدم** حتى بعد التحقق منها بـ `JavaScript` على الزبون؟",
+      "options": [
+        "لأن `JavaScript` لا تدعم النصوص",
+        "لأنه يمكن لمستخدم مراوغ تجنب عمليات التحقق من جهة الزبون",
+        "لأن المخدم أسرع من المتصفح دائماً",
+        "لأن `ViewState` لا تعمل بدونها"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH10 ص37، يمكن لمستخدم مراوغ تجاوز تحقق الزبون (مثل تعطيل JS)، لذا يجب إعادة التحقق على المخدم."
+    },
+    {
+      "id": 48,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH11: إدارة الحالة",
+      "question": "أين تُخزن متغيرات الجلسة (`Session Variables`) في `ASP.NET`؟",
+      "options": [
+        "في ذاكرة المخدم (`Server`)",
+        "في ملفات على جهاز المستخدم",
+        "في حقل مخفي داخل الصفحة",
+        "في عنوان `URL`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تُخزن متغيرات الجلسة في ذاكرة المخدم ولكل مستخدم جلسة (`Session`) خاصة به."
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "لماذا يُعدّ `Hashtable` مناسباً لربط عناصر القوائم مثل `DropDownList`؟",
+      "options": [
+        "لأنه لا يحتوي إلا على أرقام صحيحة",
+        "لأن لكل عنصر مفتاحاً (`key`) وقيمة (`value`)، وهو مناسب عندما يختلف النص الظاهر عن القيمة",
+        "لأنه يتصل بقاعدة البيانات مباشرة",
+        "لأنه يدعم القوالب تلقائياً"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH12 ص10، `Hashtable` يخزن أزواج `key/value` ما يجعله مناسباً للقوائم حيث يختلف النص المراد إظهاره عن القيمة."
+    },
+    {
+      "id": 50,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أي طريقة في `SqlCommand` تُستخدم عندما يعيد الاستعلام **قيمة وحيدة** فقط (مثل `COUNT(*)` أو `MAX`)؟",
+      "options": [
+        "`ExecuteReader()`",
+        "`ExecuteNonQuery()`",
+        "`ExecuteScalar()`",
+        "`Update()`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`ExecuteScalar()` تعيد قيمة وحيدة (سؤال دورة S23)."
+    }
+  ]
+}
