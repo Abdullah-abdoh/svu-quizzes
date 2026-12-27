@@ -1,0 +1,740 @@
+{
+  "course_code": "IWB202",
+  "course_name": "تطوير وتصميم تطبيقات الويب (Web Application Development and Design)",
+  "chapter_number": 10,
+  "chapter_title": "النموذج الامتحاني الشامل (10): الامتحان النهائي التجريبي الشامل",
+  "title": "النموذج الامتحاني الشامل (10) — النهائي",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ماذا يعني الاختصار `TCP/IP`؟",
+      "options": [
+        "Text Control Protocol / Internet Page",
+        "Transmission Control Protocol / Internet Protocol",
+        "Transfer Communication Process / Internal Protocol",
+        "Terminal Connection Protocol / IP"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH1 ص4: `Transmission Control Protocol/Internet Protocol` وهو المعيار الذي يسمح بتواصل التجهيزات المختلفة عبر الإنترنت."
+    },
+    {
+      "id": 2,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "يستخدم مخدم الويب `IIS` لتقديم الوثائق المطلوبة من قبل المتصفحات، وهو يعمل على نظام `Windows` فقط.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ `IIS` من Microsoft ويعمل على Windows فقط، بعكس `Apache` الذي يعمل على جميع الأنظمة."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "أي من الوسوم التالية يُستخدم لتعريف **خلية عنوان** (تظهر غامقة عادةً) داخل سطر في جدول؟",
+      "options": [
+        "`<tr>`",
+        "`<td>`",
+        "`<th>`",
+        "`<caption>`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`<tr>` سطر، `<td>` خلية بيانات، `<th>` خلية عنوان، `<caption>` عنوان الجدول."
+    },
+    {
+      "id": 4,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "يُفضل استخدام تنسيق الصور `JPEG` للصور الطبيعية، ويمكن أن تكون صور `JPEG` شفافة (`transparent`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ الجزء الأول صحيح لكن `JPEG` **لا يمكن** أن تكون شفافة."
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "أي عبارة مما يلي **صحيحة** بخصوص المؤثر `<form>`؟",
+      "options": [
+        "الواصفة `action` اختيارية و`method` الافتراضية هي `post`",
+        "الواصفة `action` مطلوبة وتحدد وجهة إرسال البيانات، و`method` الافتراضية هي `get`",
+        "يُرسل النموذج بياناته عند النقر على زر `reset`",
+        "لا يمكن وضع `<select>` داخل `<form>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH2 ص4: `action` مطلوبة، `method` الافتراضية `get`، وتُرسل البيانات عند النقر على `submit`."
+    },
+    {
+      "id": 6,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "الواصفة `controls` في المؤثرين `<video>` و `<audio>` تُمكّن المستخدم من التحكم بالتشغيل والإيقاف والصوت.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (CH2 ص13–14)."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH2: النماذج وHTML5",
+      "question": "في `HTML5`، إذا أردنا حقل إدخال يقبل أرقاماً فقط ويكون إجبارياً ويأخذ التركيز تلقائياً عند فتح الصفحة، نكتب:",
+      "options": [
+        "`<input type=\"text\" required />`",
+        "`<input type=\"number\" required autofocus />`",
+        "`<input type=\"number\" placeholder autofocus />`",
+        "`<input type=\"digit\" required focus />`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`type=\"number\"` للأرقام فقط، `required` للإلزام، و`autofocus` للتركيز التلقائي."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في `CSS`، أي مستوى من مستويات الأساليب يُكتب داخل المؤثر نفسه كقيمة للواصفة `style`؟",
+      "options": [
+        "الأسلوب الخارجي (`External`)",
+        "أسلوب الوثيقة (`Document-level`)",
+        "الأسلوب الفوري (`Inline`)",
+        "الأسلوب العام (`Generic`)"
+      ],
+      "correctIndex": 2,
+      "explanation": "الأسلوب الفوري `Inline` يُكتب داخل المؤثر نفسه وله الأولوية القصوى."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في `CSS`، أي قاعدة تحدد حجم الخط `20pt` للمؤثرين `h2` و `h3` معاً في قاعدة واحدة؟",
+      "options": [
+        "`h2 h3 { font-size: 20pt; }`",
+        "`h2, h3 { font-size: 20pt; }`",
+        "`h2.h3 { font-size: 20pt; }`",
+        "`h2 + h3 { font-size: 20pt; }`"
+      ],
+      "correctIndex": 1,
+      "explanation": "المحدد البسيط لمجموعة مؤثرات يُفصل بينها بفاصلة `h2, h3` (CH3 ص5)."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في `CSS`، ما هو الكود السداسي عشر للونين الأسود (`black`) والأبيض (`white`) على الترتيب؟",
+      "options": [
+        "`#FFFFFF` و `#000000`",
+        "`#000000` و `#FFFFFF`",
+        "`#FF0000` و `#00FF00`",
+        "`#808080` و `#C0C0C0`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الأسود `#000000` والأبيض `#FFFFFF` (CH3 ص19)."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في `CSS`، أي من الخاصيات التالية تُستخدم لجعل النص يتدفق حول صورة موجودة على اليمين؟",
+      "options": [
+        "`img { text-align: right; }`",
+        "`img { float: right; }`",
+        "`img { valign: right; }`",
+        "`img { margin: right; }`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH3 ص20: `img { float: right; }`."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هو ناتج الكود التالي في `JavaScript`؟\n```javascript\nvar x = \"4\" + 6;\nvar y = \"4\" + 6;\ndocument.write(x + y);\n```",
+      "options": [
+        "`20`",
+        "`4646`",
+        "`1010`",
+        "`46`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`x` تصبح `\"46\"` و`y` تصبح `\"46\"`، ودمجهما يعطي `4646` (فكرة دورة S22)."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هو ناتج التعبير الحسابي التالي: `2 + 3 * (12 / 4)`؟",
+      "options": [
+        "`15`",
+        "`11`",
+        "`9`",
+        "`20`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الأقواس أولاً `12 / 4 = 3`، ثم الضرب `3 * 3 = 9`، ثم الجمع `2 + 9 = 11`."
+    },
+    {
+      "id": 14,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في `JavaScript`، يُعامل المتغير المعرّف الذي لم تُسند له قيمة (`undefined`) كـ `0` عند استخدامه في عملية حسابية.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `undefined` يُعامل كـ `NaN` كرقم، بينما `null` يُعامل كـ `0`."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هو ناتج تنفيذ الكود التالي؟\n```javascript\nvar a = [1, 2, 3, 4];\ndocument.write(a.reverse().join(\"-\"));\n```",
+      "options": [
+        "`1-2-3-4`",
+        "`4-3-2-1`",
+        "`4,3,2,1`",
+        "`1,2,3,4`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`reverse()` تعكس المصفوفة إلى `[4, 3, 2, 1]` و`join(\"-\")` تفصلها بشرطة ← `4-3-2-1`."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "أي سلسلة مما يلي **يطابقها** التعبير المنتظم `/^\\d{2}-\\d{2}-\\d{3}$/`؟",
+      "options": [
+        "`\"99-9-999\"`",
+        "`\"00-00-000\"`",
+        "`\"000-00-00\"`",
+        "`\"aa-bb-ccc\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "فكرة دورة S23: `\\d{2}` (رقمان) ثم `-` ثم رقمان ثم `-` ثم 3 أرقام ← `\"00-00-000\"`."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في `JavaScript`، ما هو ناتج `\"Hello\".toUpperCase()` و `\"Hello\".length` على الترتيب؟",
+      "options": [
+        "`\"HELLO\"` و `5`",
+        "`\"hello\"` و `4`",
+        "`\"HELLO\"` و `4`",
+        "`\"Hello\"` و `5`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`toUpperCase()` تحوّل للأحرف الكبيرة، و`length` تعيد عدد الأحرف (`5`)."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هو الفرق بين حلقة `while` وحلقة `do ... while` في `JavaScript`؟",
+      "options": [
+        "`do ... while` تنفذ جسم الحلقة **مرة واحدة على الأقل** حتى لو كان الشرط خاطئاً من البداية",
+        "`while` تنفذ جسم الحلقة مرة واحدة على الأقل دائماً",
+        "لا فرق بينهما",
+        "`do ... while` لا تقبل شرطاً"
+      ],
+      "correctIndex": 0,
+      "explanation": "لأن `do ... while` تفحص الشرط في **نهاية** التكرار، بينما `while` تفحصه في البداية."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "ما هي الطريقة الأكثر شيوعاً وأماناً للوصول إلى عنصر وحيد له معرف فريد (`id`) في `JavaScript`؟",
+      "options": [
+        "`document.forms[0].elements[0]`",
+        "`document.getElementById(\"id\")`",
+        "`myForm.elementName`",
+        "`window.find(\"id\")`"
+      ],
+      "correctIndex": 1,
+      "explanation": "لا تتأثر `getElementById` بإضافة أو حذف عناصر أخرى، وتتوافق مع معيار `XHTML`."
+    },
+    {
+      "id": 20,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "في `JavaScript`، يُستخدم الحدث `onsubmit` على المؤثر `<form>`، بينما يُستخدم `onclick` على الأزرار والروابط.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (جدول CH5 ص8)."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "أي طريقة تُستخدم لتحديد (تظليل) النص الموجود داخل صندوق إدخال بعد اكتشاف خطأ فيه كي يكتبه المستخدم مباشرةً؟",
+      "options": [
+        "`focus()`",
+        "`select()`",
+        "`blur()`",
+        "`alert()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH5 ص15: `alert` ثم `focus()` ثم `select()`."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "عند وجود ثلاث صور متراكبة بقيم `zIndex` تساوي `0` و `5` و `10`، أي صورة تظهر في **الأمام**؟",
+      "options": [
+        "التي قيمتها `0`",
+        "التي قيمتها `5`",
+        "التي قيمتها `10`",
+        "أول صورة كُتبت في HTML دائماً"
+      ],
+      "correctIndex": 2,
+      "explanation": "صاحب القيمة الأكبر لـ `z-index` يكون في الأمام (CH6 ص15)."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "ماذا يفعل السطر `setTimeout(\"move()\", 1000);`؟",
+      "options": [
+        "ينفذ `move()` بعد 1000 ثانية",
+        "ينفذ `move()` بعد ثانية واحدة (1000 ميلي ثانية)",
+        "يوقف `move()`",
+        "ينفذ `move()` 1000 مرة فوراً"
+      ],
+      "correctIndex": 1,
+      "explanation": "المعامل الثاني بالميلي ثانية؛ 1000 ميلي ثانية = ثانية واحدة."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "مَن قام ببناء مكتبة `jQuery` وفي أي عام؟",
+      "options": [
+        "Bill Gates عام 2002",
+        "John Resig عام 2006",
+        "Tim Berners-Lee عام 1996",
+        "Brendan Eich عام 2010"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH7 ص4: John Resig عام 2006."
+    },
+    {
+      "id": 25,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "في `jQuery`، يحدد المحدد `$('*')` جميع عناصر الوثيقة.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (CH7 ص9 وص12)."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ما هو المحدد الصحيح في `jQuery` لتحديد **العنصر الأول فقط** من قائمة `ul`؟",
+      "options": [
+        "`$(\"ul li:first\")`",
+        "`$(\"ul li:1\")`",
+        "`$(\"ul:first-li\")`",
+        "`$(\"li.first\")`"
+      ],
+      "correctIndex": 0,
+      "explanation": "جدول CH7 ص9."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "أي طريقة في `jQuery` تُستخدم لقراءة قيمة واصفة (مثل `title`) من عنصر `<em>`؟",
+      "options": [
+        "`$(\"em\").attr(\"title\")`",
+        "`$(\"em\").css(\"title\")`",
+        "`$(\"em\").val(\"title\")`",
+        "`$(\"em\").addClass(\"title\")`"
+      ],
+      "correctIndex": 0,
+      "explanation": "مثال CH8 ص4: `var title = $(\"em\").attr(\"title\");`."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "في `jQuery`، ماذا يفعل السطر `$(\"div\").html(\"<b>Hi</b>\");`؟",
+      "options": [
+        "يعرض `<b>Hi</b>` كنص حرفي مع الوسوم",
+        "يُسند المحتوى HTML لجميع عناصر `div` فتظهر كلمة **Hi** بخط غامق",
+        "يعيد محتوى HTML لأول `div`",
+        "يحذف جميع عناصر `div`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`html(val)` تفسر الوسوم وتسند محتوى HTML لجميع العناصر المحددة."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي طريقة في `jQuery` تُدرج محتوى **قبل** كل عنصر محدد (خارجه)؟",
+      "options": [
+        "`prepend(content)`",
+        "`before(content)`",
+        "`after(content)`",
+        "`append(content)`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH9 ص7–8: `$(this).before('<div class=\"div\"></div>');`."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "في `jQuery AJAX`، ما هي الصيغة العامة للطريقة `load`؟",
+      "options": [
+        "`[selector].load(URL, [data], [callback]);`",
+        "`load(callback, URL);`",
+        "`$.load(data);`",
+        "`[selector].load(type, URL);`"
+      ],
+      "correctIndex": 0,
+      "explanation": "CH9 ص23: `[selector].load(URL, [data], [callback]);`."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي من الوظائف التالية في `jQuery AJAX` تُرسل طلباً من نوع **`HTTP POST`**؟",
+      "options": [
+        "`jQuery.get()`",
+        "`jQuery.post()`",
+        "`jQuery.getJSON()`",
+        "`jQuery.getScript()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "جدول CH9 ص29: `jQuery.post(url, [data], [callback], [type])`."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما هي الوظيفة التي تُستخدم لإنشاء حركات مخصصة (`custom animations`) في `jQuery`؟",
+      "options": [
+        "`fadeIn()`",
+        "`slideUp()`",
+        "`animate()`",
+        "`show()`"
+      ],
+      "correctIndex": 2,
+      "explanation": "جدول CH9 ص35: `animate(params, [duration, easing, callback])`."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هو المكون الأساسي في `.NET` الذي يؤمّن خدمات حيادية اللغة مثل `type checking` و `garbage collection`؟",
+      "options": [
+        "`SQL`",
+        "`CLR` (Common Language Runtime)",
+        "`HTML`",
+        "`DOM`"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH10 ص4."
+    },
+    {
+      "id": 34,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ماذا يعني الاختصار `ASP` في `ASP.NET`؟",
+      "options": [
+        "Application System Program",
+        "Active Server Pages",
+        "Advanced Script Protocol",
+        "Automated Style Pages"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH10 ص5: `Active Server Pages`."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي عبارة مما يلي تصف **الفرق بين الطلب الأول (`initial`) والطلب اللاحق (`postback`)** في دورة حياة `ASP.NET`؟",
+      "options": [
+        "في الطلب الأول تكون `ViewState` فارغة و`IsPostBack == false`، بينما في اللاحق تُستعاد `ViewState` و`IsPostBack == true`",
+        "في الطلب الأول تكون `IsPostBack == true`",
+        "لا يُنشأ صف الوثيقة في الطلب اللاحق",
+        "لا يُمسح المنتسخ في الطلب الأول"
+      ],
+      "correctIndex": 0,
+      "explanation": "CH10 ص14–16 (تكرر في S22 وS23)."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هي الوظيفة التي يؤديها الحدث `Page_PreRender`؟",
+      "options": [
+        "يُرفع مباشرة بعد إنشاء منتسخ صف الوثيقة",
+        "يُرفع قبل تنفيذ المنتسخ لبناء الوثيقة الجواب للزبون",
+        "يُرفع قبل مسح المنتسخ من المخدم",
+        "يُرفع عند إغلاق المتصفح"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH10 ص18: `Init` (بعد الإنشاء) ← `Load` (بعد إسناد الحالة) ← `PreRender` (قبل بناء الجواب) ← `Unload` (قبل المسح)."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "للتأكد من أن المستخدم **لم يترك** حقل «الاسم» فارغاً في `ASP.NET`، نستخدم:",
+      "options": [
+        "`RangeValidator`",
+        "`CompareValidator`",
+        "`RequiredFieldValidator`",
+        "`RegularExpressionValidator`"
+      ],
+      "correctIndex": 2,
+      "explanation": "CH10 ص37–38."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي خاصية في `RequiredFieldValidator` يُكتب فيها النص الذي سيظهر للمستخدم عند ترك الحقل فارغاً؟",
+      "options": [
+        "`ControlToValidate`",
+        "`ErrorMessage`",
+        "`ToolTip`",
+        "`ValidationExpression`"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH10 ص37."
+    },
+    {
+      "id": 39,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "عنصر التحكم `<asp:Button>` لا يملك الخاصية `AutoPostBack` لأنه يرسل `postback` تلقائياً عند النقر عليه.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (الملخص ص13)."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH11: إدارة الحالة",
+      "question": "ما هي أساليب إدارة الحالة الثلاثة التي دُرست في الفصل الحادي عشر؟",
+      "options": [
+        "`ViewState`، `Session Variables`، `Cookies`",
+        "`HTML`، `CSS`، `JavaScript`",
+        "`GET`، `POST`، `PUT`",
+        "`DataSet`، `DataReader`، `DataView`"
+      ],
+      "correctIndex": 0,
+      "explanation": "CH11 ص2."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "أي عبارة مما يلي **صحيحة** بشأن `ViewState`؟",
+      "options": [
+        "تُخزن في ذاكرة المخدم ويمكن مشاركتها بين جميع الصفحات",
+        "تُخزن كأزواج مفتاح/قيمة في حقل مخفي داخل الصفحة، وتُحفظ بين استدعاءات **نفس الصفحة فقط**",
+        "تُحفظ على القرص الصلب للزبون لمدة 20 دقيقة",
+        "لا تتأثر حركة الشبكة عند الإكثار منها"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH11 ص4 والملخص ص13."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH11: إدارة الحالة",
+      "question": "ما هي المدة الافتراضية لمتغيرات الجلسة (`Session.Timeout`) في `ASP.NET`؟",
+      "options": [
+        "10 دقائق",
+        "15 دقيقة",
+        "20 دقيقة",
+        "60 دقيقة"
+      ],
+      "correctIndex": 2,
+      "explanation": "CH11 ص6: 20 دقيقة."
+    },
+    {
+      "id": 43,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "يظهر الحدث `SelectedIndexChanged` في عناصر القوائم مثل `ListBox` و `CheckBoxList` بعد تغيير الصف المختار وإرسال بيانات الصفحة إلى المخدم.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (CH12 ص10 ودورة S23)."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "في ربط البيانات، أي خاصية تحدد عمود مصدر البيانات الذي سيُسند إلى **القيمة الداخلية (`Value`)** للعنصر؟",
+      "options": [
+        "`DataTextField`",
+        "`DataValueField`",
+        "`DataTextFormatString`",
+        "`DataMember`"
+      ],
+      "correctIndex": 1,
+      "explanation": "CH12 ص9."
+    },
+    {
+      "id": 45,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "أي عنصر من العناصر التالية يُستخدم لربط بيانات **قيمة وحيدة** فقط (وليس قيماً متعددة)؟",
+      "options": [
+        "`asp:TextBox`",
+        "`asp:ListBox`",
+        "`asp:CheckBoxList`",
+        "`asp:DataGrid`"
+      ],
+      "correctIndex": 0,
+      "explanation": "CH12 ص4: `TextBox` و`HyperLink` و`<input>` لقيمة وحيدة."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "في `ASP.NET`، ما هو عنصر التحكم الذي يعرض البيانات بشكل جدولي ويدعم التعديل والحذف (دون الإضافة المباشرة)؟",
+      "options": [
+        "`FormView`",
+        "`DetailsView`",
+        "`GridView`",
+        "`SqlDataSource`"
+      ],
+      "correctIndex": 2,
+      "explanation": "الملخص ص15."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أي عبارة تصف عمل `SqlCommand` بشكل صحيح؟",
+      "options": [
+        "يسمح بتنفيذ تعليمات SQL وإجرائيات مخزنة عبر `ExecuteReader` و`ExecuteNonQuery` و`ExecuteScalar`",
+        "يخزن قاعدة البيانات داخل `App_Data`",
+        "يعمل في بيئة غير متصلة فقط",
+        "يعرض البيانات للمستخدم مباشرة كجدول"
+      ],
+      "correctIndex": 0,
+      "explanation": "الملخص ص16."
+    },
+    {
+      "id": 48,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "يتم التعامل مع `DataSet` في بيئة غير متصلة، حيث نملؤه أولاً بـ `Fill()` ثم نعكس التغييرات لقاعدة البيانات بـ `Update()`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (الملخص ص17)."
+    },
+    {
+      "id": 49,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET) وGlobal.asax",
+      "question": "ملف `Global.asax` يمكن تكراره أكثر من مرة داخل نفس تطبيق `ASP.NET` (ملف لكل صفحة).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `Global.asax` هو **ملف وحيد للتطبيق** (دورة S23)."
+    },
+    {
+      "id": 50,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "مراجعة شاملة",
+      "question": "ما هي الوظيفة المشتركة بين `DataBind()` في `ASP.NET` و `$(document).ready()` في `jQuery`؟",
+      "options": [
+        "كلاهما تحذفان العناصر",
+        "الأولى تفعّل ربط البيانات على المخدم، والثانية تضمن جاهزية `DOM` قبل تنفيذ شيفرة `jQuery` على الزبون",
+        "كلاهما تُنفذان على قاعدة البيانات",
+        "كلاهما تُكتبان بلغة `CSS`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`DataBind()` تفعّل ربط البيانات (`<%# ... %>`) في ASP.NET، و`$(document).ready()` تضمن تحميل DOM في المتصفح."
+    }
+  ]
+}
