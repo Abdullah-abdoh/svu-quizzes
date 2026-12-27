@@ -1,0 +1,710 @@
+{
+  "course_code": "IWB202",
+  "course_name": "تطوير وتصميم تطبيقات الويب (Web Application Development and Design)",
+  "chapter_number": 6,
+  "chapter_title": "النموذج الامتحاني الشامل (6): نموذج الأفخاخ وتتبع الكود",
+  "title": "النموذج الامتحاني الشامل (6) — أفخاخ وتتبع كود",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج التعبير التالي في `JavaScript`: `\"August \" + 2007`؟",
+      "options": [
+        "`NaN`",
+        "`\"August 2007\"`",
+        "`2013`",
+        "خطأ برمجي"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص9: الجمع مع سلسلة نصية يحوّل الرقم إلى نص ويدمجهما."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج التعبير التالي في `JavaScript`: `2007 + \" August\"`؟",
+      "options": [
+        "`\"2007 August\"`",
+        "`NaN`",
+        "`2007`",
+        "خطأ برمجي"
+      ],
+      "correctIndex": 0,
+      "explanation": "مثال CH4 ص9: سواء كان النص أولاً أو ثانياً، وجود `+` مع نص يحوّل الرقم إلى نص."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج التعبير التالي في `JavaScript`: `3 + 4 + \"5\"`؟",
+      "options": [
+        "`\"345\"`",
+        "`\"75\"`",
+        "`12`",
+        "`NaN`"
+      ],
+      "correctIndex": 1,
+      "explanation": "التنفيذ من اليسار لليمين: أولاً `3 + 4 = 7` (جمع رقمين)، ثم `7 + \"5\" = \"75\"` (دمج رقم مع نص)."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج التعبير التالي في `JavaScript`: `\"5\" + 3 + 4`؟",
+      "options": [
+        "`\"57\"`",
+        "`\"534\"`",
+        "`12`",
+        "`NaN`"
+      ],
+      "correctIndex": 1,
+      "explanation": "من اليسار لليمين: أولاً `\"5\" + 3 = \"53\"`، ثم `\"53\" + 4 = \"534\"`."
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج التعبير الحسابي التالي (فكرة دورة S23): `9 / 3 * (8 / 8 * 3)`؟",
+      "options": [
+        "`1`",
+        "`9`",
+        "`3`",
+        "`27`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الأقواس أولاً: `(1 * 3) = 3`. ثم من اليسار لليمين لتساوي أولوية `/` و`*`: `9 / 3 = 3`، ثم `3 * 3 = 9`."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج التعبير: `10 - \"4\"`؟",
+      "options": [
+        "`\"104\"`",
+        "`6`",
+        "`NaN`",
+        "`\"6\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الطرح `-` عملية غير الجمع، فتُحوّل `\"4\"` ضمنياً إلى الرقم `4` ويصبح الناتج `6`."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج الكود التالي؟\n```javascript\nvar a;\nvar b = 10;\nb = b + a;\n```",
+      "options": [
+        "`10`",
+        "`NaN`",
+        "`undefined`",
+        "`0`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص6: `a` قيمتها `undefined` وتُعامل كـ `NaN` في العمليات الحسابية، فـ `10 + NaN = NaN`."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج `10 + null` في `JavaScript`؟",
+      "options": [
+        "`NaN`",
+        "`10`",
+        "`0`",
+        "`null`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُعامل `null` كـ `0` عند معاملتها كرقم، فـ `10 + 0 = 10`."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج `\"abc\" * 3` في `JavaScript`؟",
+      "options": [
+        "`\"abcabcabc\"`",
+        "`NaN`",
+        "`0`",
+        "`null`"
+      ],
+      "correctIndex": 1,
+      "explanation": "فشلت عملية تحويل `\"abc\"` إلى رقم، فتعيد `NaN`."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "إذا كان `var str = \"George\";`، ما هو ناتج `str.charAt(2)`؟",
+      "options": [
+        "`'e'`",
+        "`'o'`",
+        "`'r'`",
+        "`'G'`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الفهرسة تبدأ من `0`: `0='G'`, `1='e'`, `2='o'`."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "إذا كان `var str = \"George\";`، ما هو ناتج `str.indexOf('r')`؟",
+      "options": [
+        "`2`",
+        "`3`",
+        "`4`",
+        "`-1`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`0='G', 1='e', 2='o', 3='r'` ← الناتج `3`."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج الكود التالي؟\n```javascript\nvar x = 1;\nvar y = 0;\nswitch (x) {\n  case 1: y += 2;\n  case 2: y += 3; break;\n  default: y += 10;\n}\n```",
+      "options": [
+        "`2`",
+        "`5`",
+        "`15`",
+        "`3`"
+      ],
+      "correctIndex": 1,
+      "explanation": "فخ غياب `break` في `case 1`! ينفذ `y += 2` ثم يستمر إلى `case 2` وينفذ `y += 3` ثم يتوقف عند `break` ← `5`."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "ما هو ناتج `arguments.length` عند استدعاء الوظيفة `function f(a, b) { return arguments.length; }` بالشكل `f(10);`؟",
+      "options": [
+        "`0`",
+        "`1`",
+        "`2`",
+        "`undefined`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`arguments.length` تعيد عدد المعاملات **الممررة فعلياً** عند الاستدعاء (وهو `1`) وليس عدد المعاملات في التعريف (`2`)."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "في المصفوفة `a = [\"a\", \"b\", \"c\"];`، ما هو ناتج `a.concat([1, 2]).length`؟",
+      "options": [
+        "`3`",
+        "`4`",
+        "`5`",
+        "`2`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`concat` تصل المصفوفتين فتصبح `[\"a\", \"b\", \"c\", 1, 2]` وطولها `5`."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود JavaScript",
+      "question": "في مثال CH4 ص15 (التعابير المنطقية للقيم الأساسية)، وفق المقرر تعتبر القيمة النصية `\"0\"`:",
+      "options": [
+        "`true`",
+        "`false` (ورد ذلك في المقرر ص15 مع التنبيه أنها في الواقع الحديث لـ JS تُعتبر `true`)",
+        "`NaN`",
+        "`null`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تنبيه مهم للامتحان: نصّ CH4 ص15 والملخص ص7 على أن «القيمة النصية تُعتبر true ما لم تكن فارغة `\"\"` أو `\"0\"`» (في JS الفعلية `Boolean(\"0\") === true`)."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "أي سلسلة مما يلي **يطابقها** التعبير المنتظم `/^\\d{3}-\\d{4}$/`؟",
+      "options": [
+        "`\"444-5432\"`",
+        "`\"444-r432\"`",
+        "`\"44-1234\"`",
+        "`\"4444-543\"`"
+      ],
+      "correctIndex": 0,
+      "explanation": "مثال CH4 ص28: يطابق 3 أرقام ثم شرطة ثم 4 أرقام بالضبط."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "أي سلسلة مما يلي **يطابقها** النموذج `/3\\.4/` ولا يطابق غيرها؟",
+      "options": [
+        "`\"3.4\"` فقط",
+        "`\"374\"` فقط",
+        "`\"3.4\"` و `\"374\"`",
+        "`\"34\"`"
+      ],
+      "correctIndex": 0,
+      "explanation": "سبق النقطة بـ `\\` يجعلها تطابق نقطة حرفية فقط (بدونها تطابق أي محرف مثل `7`)."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "ما هو ناتج `\"Rabbits are furry\".search(/bits/)`؟",
+      "options": [
+        "`0`",
+        "`3`",
+        "`4`",
+        "`-1`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص26: `0='R', 1='a', 2='b', 3='b'` ← تبدأ `bits` عند الفهرس `3`."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "أي سلسلة مما يلي **لا يطابقها** النموذج `/gold$/`؟",
+      "options": [
+        "`\"I like gold\"`",
+        "`\"gold\"`",
+        "`\"golden\"`",
+        "`\"pure gold\"`"
+      ],
+      "correctIndex": 2,
+      "explanation": "الرمز `$` يشترط أن تنتهي السلسلة بـ `gold`، و`\"golden\"` تنتهي بـ `en`."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "ماذا تعني العلامة `^` عندما توضع **داخل** الأقواس المربعة مثل `/[^abc]/`؟",
+      "options": [
+        "بداية السلسلة بأحد الأحرف `a, b, c`",
+        "أي محرف **ما عدا** الأحرف `a, b, c` (عكس/نفي)",
+        "تكرار `a, b, c`",
+        "نهاية السلسلة"
+      ],
+      "correctIndex": 1,
+      "explanation": "خارج الأقواس `^` تعني بداية السلسلة، وداخلها `[^...]` تعني النفي (ما عدا)."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "ما هو ناتج `\"Some rabbits are rabid\".replace(/rab/g, \"tim\")`؟",
+      "options": [
+        "`\"Some timbits are rabid\"`",
+        "`\"Some timbits are timid\"`",
+        "`\"Some rabbits are timid\"`",
+        "`\"tim\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "بفضل الراية `g` يتم استبدال كل ظهور لـ `rab` بـ `tim` (مثال CH4 ص29)."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "في السؤال السابق، لو أزلنا الراية `g` وكتبنا `\"Some rabbits are rabid\".replace(/rab/, \"tim\")`، ماذا يكون الناتج؟",
+      "options": [
+        "`\"Some timbits are timid\"`",
+        "`\"Some timbits are rabid\"`",
+        "`\"Some rabbits are timid\"`",
+        "`\"Some rabbits are rabid\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "بدون `g` يتم استبدال **أول ظهور فقط**."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "أي سلسلة مما يلي يطابقها النموذج `/xy{4}z/`؟",
+      "options": [
+        "`\"xyz\"`",
+        "`\"xyyyyz\"`",
+        "`\"xxxxz\"`",
+        "`\"xyyyyyz\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`{4}` تعني تكرار الحرف `y` **أربع مرات بالضبط** (CH4 ص27)."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "أفخاخ وتتبع كود Regex",
+      "question": "ماذا يطابق النموذج `/\\d\\.\\d\\d/`؟",
+      "options": [
+        "رقمين ثم نقطة ثم رقم",
+        "أي رقم يليه نقطة يليها رقمان (مثل `3.14`)",
+        "ثلاثة أرقام متتالية",
+        "أي حرف ثم نقطة"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص27: `\\d` (رقم) + `\\.` (نقطة) + `\\d\\d` (رقمان)."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "أفخاخ Syntax في XHTML وCSS",
+      "question": "أي من عبارات التعليق التالية **صحيحة** في ملف `CSS`؟",
+      "options": [
+        "`<!-- comment -->`",
+        "`/* comment */`",
+        "`// comment`",
+        "`<%-- comment --%>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُستخدم `/* ... */` لوضع التعليقات ضمن قواعد `CSS` (CH3 ص4)."
+    },
+    {
+      "id": 26,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ Syntax في XHTML وCSS",
+      "question": "عند إرسال نموذج يحتوي على `<input type=\"password\" name=\"Salary\" />` باستخدام الطريقة `get`، يتم إخفاء وتشفير قيمة كلمة السر ولا تظهر في شريط العنوان `URL`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (فخ CH2 ص7)؛ قيمة حقل كلمة السر تظهر في العنوان واضحة عند استخدام `get` (مثل `Salary=15000`)."
+    },
+    {
+      "id": 27,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ Syntax في XHTML وCSS",
+      "question": "تتجاهل المتصفحات التعليقات، والمؤثرات غير المفهومة، والأسطر (`line breaks`)، والفراغات المتتالية في وثائق `XHTML`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (CH1 ص11)."
+    },
+    {
+      "id": 28,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ Syntax في XHTML وCSS",
+      "question": "في `CSS`، المحدد `.red` يطبق الأسلوب على العنصر الذي يحمل المعرف `id=\"red\"`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `.red` للصف `class=\"red\"`، أما المعرف `id=\"red\"` فيُستخدم له `#red`."
+    },
+    {
+      "id": 29,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ Syntax في XHTML وCSS",
+      "question": "في `CSS`، عند عدم تحديد `background-repeat` لصورة الخلفية، يقوم المتصفح بعرض الصورة مرة واحدة فقط دون تكرار.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ القيمة الافتراضية هي `repeat`، فيكرر المتصفح الصورة أفقياً وعمودياً لملء مساحة العنصر."
+    },
+    {
+      "id": 30,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ Syntax في XHTML وCSS",
+      "question": "يمكن استخدام صور `JPEG` كصور ذات خلفية شفافة (`transparent`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `JPEG` لا يمكن أن تكون شفافة (الشفافية في `GIF` و`PNG`)."
+    },
+    {
+      "id": 31,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ jQuery",
+      "question": "في `jQuery`، العبارة `('p')$` هي الصيغة الصحيحة لتحديد جميع الفقرات في الصفحة.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (سؤال دورة S23)؛ إشارة `$` يجب أن تكون **قبل** القوس: `$('p')`."
+    },
+    {
+      "id": 32,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ jQuery",
+      "question": "في `jQuery`، المحدد `$(\"li:eq(2)\")` يحدد العنصر **الثاني** في القائمة.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ الفهرسة تبدأ من `0`، لذا `eq(2)` يحدد العنصر **الثالث**."
+    },
+    {
+      "id": 33,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ jQuery",
+      "question": "في `jQuery`، الشعار الصحيح للمكتبة هو `Do more, write less`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (فخ دورة S23)؛ الصياغة الصحيحة في المقرر هي `Write less, do more` (الكتابة أقل، الفعل أكثر)."
+    },
+    {
+      "id": 34,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ jQuery",
+      "question": "الطريقة `empty()` في `jQuery` تحذف العنصر المحدد نفسه من شجرة `DOM`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `empty()` تحذف الأبناء فقط وتبقي العنصر نفسه، أما `remove()` فتحذف العنصر نفسه."
+    },
+    {
+      "id": 35,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ jQuery",
+      "question": "تستخدم الطريقة `$(\"p\").text(\"<i>Hello</i>\")` في `jQuery` لعرض كلمة `Hello` بخط مائل دون إظهار وسوم `<i>`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `text()` تعرض الوسوم كنص حرفي، ولعرضها كـ HTML مائل نستخدم `html(\"<i>Hello</i>\")`."
+    },
+    {
+      "id": 36,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ jQuery",
+      "question": "تُستخدم الطريقة `unbind()` لإزالة حدث تم ربطه باستخدام `live()`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ عكس `live()` هو `die()`، بينما عكس `bind()` هو `unbind()`."
+    },
+    {
+      "id": 37,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ JavaScript وDOM",
+      "question": "لغة `JavaScript` غير حساسة لحالة الأحرف (`case insensitive`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `JavaScript` حساسة لحالة الأحرف (`case sensitive`)."
+    },
+    {
+      "id": 38,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ JavaScript وDOM",
+      "question": "يسمح معيار `XHTML` بإعطاء الواصفة `name` للمؤثر `<form>`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (CH5 ص5)؛ لا يسمح بإعطائها لـ `<form>`، لكنه يسمح بإعطائها لعناصر النموذج بداخله."
+    },
+    {
+      "id": 39,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ JavaScript وDOM",
+      "question": "يمكن تحريك عنصر وتغيير إحداثياته `top` و `left` عندما تكون قيمة `position` له تساوي `static`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ لا يمكن تحريك العنصر وهو `static`، يجب أن يكون `absolute` أو `relative`."
+    },
+    {
+      "id": 40,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ ASP.NET",
+      "question": "يظهر الحدث `Page_Unload` في النص المعروض داخل حقل الإدخال `T` عند إرسال الصفحة إلى المتصفح في مثال تسلسل الأحداث (CH10 ص18).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ لأن الصفحة تكون قد أُرسلت بالفعل إلى الزبون بعد `PreRender`، فيظهر فقط `Init Load PreRender`."
+    },
+    {
+      "id": 41,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ ASP.NET",
+      "question": "عند أول طلب لصفحة `ASP.NET` (`initial request`)، تكون قيمة الخاصية `IsPostBack` تساوي `true`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ تكون `false` في الطلب الأول، و`true` في الطلبات اللاحقة (`postback`)."
+    },
+    {
+      "id": 42,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ ASP.NET",
+      "question": "يمكن وضع تعريف برامج فرعية (دوال) داخل «كتل الإعادة البرمجية» `<% ... %>` في وثيقة `ASP.NET`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (CH10 ص6)؛ تعريف البرامج الفرعية يوضع داخل كتل التعريف `<script runat=\"server\">` وليس داخل `<% ... %>`."
+    },
+    {
+      "id": 43,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ ASP.NET",
+      "question": "التعليقات `<!-- ... -->` في وثيقة `ASP.NET` هي تعليقات من جهة المخدم ولا تُرسل إلى المتصفح.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `<!-- ... -->` من جهة الزبون، أما تعليقات المخدم فهي `<%-- ... --%>`."
+    },
+    {
+      "id": 44,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ ASP.NET",
+      "question": "تُخزن قيم `ViewState` في ذاكرة المخدم (`Server RAM`)، لذا فإن الإكثار منها يستهلك ذاكرة المخدم فقط ولا يؤثر على الشبكة.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ تُخزن في حقل مخفي داخل الصفحة (`__VIEWSTATE`) والإكثار منها يزيد حجم الحركة على الشبكة (`traffic`)."
+    },
+    {
+      "id": 45,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ ASP.NET",
+      "question": "يسمح عنصر `GridView` بعرض البيانات جدولياً وتعديلها وحذفها **وإضافة** سجلات جديدة مباشرةً.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (وفق الملخص ص15)؛ `GridView` يدعم التعديل والحذف فقط ولا يسمح بالإضافة مباشرة (بخلاف `FormView` و`DetailsView`)."
+    },
+    {
+      "id": 46,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ ASP.NET",
+      "question": "إذا كتبنا تعبير ربط بيانات `<%# Test %>` في صفحة `ASP.NET` دون استدعاء الطريقة `DataBind()`، فسيُعرض النص تلقائياً.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ لا يتفعّل ربط البيانات إلا باستدعاء `DataBind()` على مستوى الصفحة أو عنصر التحكم."
+    },
+    {
+      "id": 47,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ ASP.NET",
+      "question": "الطريقة `ExecuteScalar()` في `SqlCommand` تعيد عدد التسجيلات المتأثرة بتعليمة `DELETE`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `ExecuteNonQuery()` تعيد عدد التسجيلات المتأثرة، بينما `ExecuteScalar()` تعيد قيمة وحيدة."
+    },
+    {
+      "id": 48,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ ASP.NET",
+      "question": "تُخزن سلسلة الاتصال (`Connection String`) التي ينشئها `SqlDataSource` في ملف `Global.asax`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ تُخزن في ملف `Web.config`."
+    },
+    {
+      "id": 49,
+      "type": "true_false",
+      "difficulty": "متوسط",
+      "section": "أفخاخ ASP.NET",
+      "question": "الصف `DataSet` يُستخدم للتعامل مع قاعدة البيانات في بيئة **متصلة** دائماً، بينما `DataReader` يعمل في بيئة **غير متصلة**.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (معكوسة)؛ `DataSet` للبيئة غير المتصلة (`Disconnected`)، بينما `DataReader` اتصال سريع متّصل للقراءة فقط وباتجاه واحد."
+    },
+    {
+      "id": 50,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "أفخاخ الإنترنت والويب",
+      "question": "تُعدّ «الإنترنت» و«الويب» مصطلحين مترادفين تماماً لنفس الشيء (مجموعة الحواسب المرتبطة مع بعضها).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ (CH1 ص7)؛ الإنترنت هي مجموعة الحواسب والتجهيزات المرتبطة، أما الويب فهي مجموعة البرمجيات والبروتوكولات (مثل HTTP) الموضوعة فوقها."
+    }
+  ]
+}
