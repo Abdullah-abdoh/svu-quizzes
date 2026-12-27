@@ -86,9 +86,10 @@
       <h2>➕ إضافة أو تحديث محاضرة</h2>
       <div class="form-grid">
         <div class="field">
-          <label for="subject-slug">مجلد المادة (اختر موجود أو اكتب جديد)</label>
-          <input id="subject-slug" list="existing-subjects" class="input" value="iis202-databases" placeholder="مثال: iis202-databases" dir="ltr" />
-          <datalist id="existing-subjects"></datalist>
+          <label for="subject-slug">مجلد المادة</label>
+          <select id="subject-slug" class="input" dir="ltr">
+            <option value="">-- اختر مجلد المادة --</option>
+          </select>
         </div>
         <div class="field">
           <label for="file-name">اسم ملف المحاضرة</label>

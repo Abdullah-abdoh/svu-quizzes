@@ -51,15 +51,15 @@ async function loadManifestOptions() {
     if (!res.ok) return;
     const manifest = await res.json();
 
-    const datalist = document.getElementById("existing-subjects");
+    const datalist = document.getElementById("subject-slug");
     const deleteSelect = document.getElementById("delete-file-select");
-    datalist.innerHTML = "";
+    datalist.innerHTML = `<option value="">-- اختر مجلد المادة --</option>`;
     deleteSelect.innerHTML = `<option value="">-- اختر محاضرة للحذف --</option>`;
 
     (manifest.subjects || []).forEach((subject) => {
       const optSub = document.createElement("option");
       optSub.value = subject.id;
-      optSub.textContent = subject.title;
+      optSub.textContent = `${subject.id} — ${subject.title}`;
       datalist.appendChild(optSub);
 
       const group = document.createElement("optgroup");
@@ -467,7 +467,7 @@ async function loadGitHubFolders() {
   const { owner, repo, branch, token } = getGhConfig();
   if (!owner || !repo) return;
 
-  const datalist = document.getElementById("existing-subjects");
+  const datalist = document.getElementById("subject-slug");
   const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data?ref=${branch}`;
   const headers = { Accept: "application/vnd.github+json" };
   if (token) headers.Authorization = `Bearer ${token}`;
@@ -557,7 +557,7 @@ document.getElementById("btn-create-subject").addEventListener("click", async ()
     }
 
     // إضافته فوراً للقائمة وتحديده جاهزاً لرفع المحاضرات
-    const datalist = document.getElementById("existing-subjects");
+    const datalist = document.getElementById("subject-slug");
     const opt = document.createElement("option");
     opt.value = rawSlug;
     opt.textContent = title;
