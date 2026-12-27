@@ -1,0 +1,758 @@
+{
+  "course_code": "IWB202",
+  "course_name": "تطوير وتصميم تطبيقات الويب (Web Application Development and Design)",
+  "chapter_number": 2,
+  "chapter_title": "النموذج الامتحاني الشامل (2): متوسط — تفاصيل الفصول والخصائص",
+  "title": "النموذج الامتحاني الشامل (2)",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هو الفرق بين مخدم الويب `Apache` ومخدم الويب `IIS`؟",
+      "options": [
+        "`Apache` يعمل على Windows فقط، بينما `IIS` يعمل على جميع الأنظمة",
+        "`Apache` مجاني مفتوح المصدر ويعمل على جميع الأنظمة، بينما `IIS` من Microsoft ويعمل على Windows فقط",
+        "كلاهما من إنتاج Microsoft",
+        "كلاهما يعملان على Linux فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "`Apache` مجاني مفتوح المصدر ومتعدد المنصات، أما `IIS` (Internet Information Services) فتابع لـ Microsoft ويعمل على Windows فقط."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "كم بتاً يتكون منه عنوان `IP` التقليدي (`IPv4`) مقارنةً بمعيار `IPv6` (الذي ظهر عام 1998)؟",
+      "options": [
+        "16 بت مقابل 64 بت",
+        "32 بت مقابل 128 بت",
+        "64 بت مقابل 256 بت",
+        "8 بت مقابل 32 بت"
+      ],
+      "correctIndex": 1,
+      "explanation": "`IPv4` يتكون من 32 بت (أربعة أرقام كل منها 8 بت)، أما `IPv6` فوسّع العنوان إلى 128 بت."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "أي تنسيق صور يجمع بين ميزة الشفافية في `GIF` وعدد الألوان (24 بت / 16 مليون لون) في `JPEG`، ويُعدّ مصدراً حراً؟",
+      "options": [
+        "`BMP`",
+        "`PNG`",
+        "`TIFF`",
+        "`GIF`"
+      ],
+      "correctIndex": 1,
+      "explanation": "ظهر تنسيق `PNG` عام 1996 ليجمع بين شفافية `GIF` وألوان `JPEG`، وهو مصدر حر."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هي الواصفة المطلوبة (`required`) في المؤثر `<img>` التي تعرض نصاً بديلاً في حال عدم تحميل الصورة؟",
+      "options": [
+        "`title`",
+        "`alt`",
+        "`src`",
+        "`desc`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الواصفة `alt` مطلوبة في XHTML وتعرض نص الصورة البديل عند فشل تحميلها أو تمرير المؤشر فوقها."
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "في الجداول (`<table>`)، ما هو الفرق بين `cellspacing` و `cellpadding`؟",
+      "options": [
+        "`cellspacing` تحدد تباعد الخلايا عن بعضها، و`cellpadding` تحدد بعد محتوى الخلية عن حدودها",
+        "`cellpadding` تحدد تباعد الخلايا عن بعضها، و`cellspacing` تحدد بعد محتوى الخلية عن حدودها",
+        "`cellspacing` لدمج الأعمدة، و`cellpadding` لدمج الأسطر",
+        "لا فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "`cellspacing` تتحكم بالمسافة بين خلايا الجدول، بينما `cellpadding` تتحكم بالمسافة الداخلية بين محتوى الخلية وحدودها."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "ما هو الحجم الافتراضي لصندوق النص `<input type=\"text\" />` عند عدم تحديد الواصفة `size`؟",
+      "options": [
+        "10 محارف",
+        "20 محرفاً",
+        "50 محرفاً",
+        "255 محرفاً"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH2 ص5، الحجم الافتراضي لصندوق النص هو 20 محرفاً."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "للسماح للمستخدم باختيار **أكثر من عنصر** في قائمة `<select>`، ما هي الواصفة التي يجب إضافتها؟",
+      "options": [
+        "`selected=\"selected\"`",
+        "`multiple=\"multiple\"`",
+        "`checked=\"checked\"`",
+        "`multi=\"true\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "السلوك الافتراضي لـ `<select>` هو اختيار عنصر وحيد؛ وبإضافة `multiple=\"multiple\"` تصبح كصناديق التحقق وتسمح بخيارات متعددة."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "ما وظيفة الواصفة `poster` في المؤثر `<video>` ضمن `HTML5`؟",
+      "options": [
+        "تشغيل الفيديو تلقائياً",
+        "تحديد صورة تُعرض لحين قيام المستخدم بتشغيل الفيديو",
+        "إعادة تشغيل الفيديو بشكل متواصل",
+        "إظهار أزرار التحكم بالصوت"
+      ],
+      "correctIndex": 1,
+      "explanation": "`poster` تحدد مصدر الصورة التمهيدية قبل تشغيل الفيديو، بينما `autoplay` للتشغيل التلقائي و`loop` للتكرار."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "أي واصفة جديدة في `HTML5` تُظهر نصاً باهتاً داخل حقل الإدخال لإرشاد المستخدم ويختفي حالما يبدأ بالكتابة؟",
+      "options": [
+        "`autofocus`",
+        "`placeholder`",
+        "`required`",
+        "`hint`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`placeholder` تُظهر نصاً إرشادياً باهتاً يختفي عند البدء بالكتابة."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في الخاصية المختصرة `font` في `CSS`، ما هو الترتيب الصحيح للخصائص؟",
+      "options": [
+        "الحجم، النمط، الوزن، أسماء الخطوط",
+        "النمط، الوزن، الحجم، أسماء الخطوط",
+        "أسماء الخطوط، الحجم، الوزن، النمط",
+        "الوزن، الحجم، النمط، أسماء الخطوط"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH3 ص11، الترتيب هو: النمط (`italic`)، الوزن (`bolder`)، الحجم (`14pt`)، أسماء الخطوط (`Arial, Helvetica`)."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "كم عدد الألوان في «لوحة ألوان الويب» (Web-safe palette) التي تظهرها معظم المتصفحات؟",
+      "options": [
+        "16 لوناً",
+        "216 لوناً",
+        "256 لوناً",
+        "1024 لوناً"
+      ],
+      "correctIndex": 1,
+      "explanation": "الألوان الأساسية 16 لوناً، ولوحة ألوان الويب 216 لوناً (تُولّد من `00, 33, 66, 99, CC, FF`)، وجميع الألوان 16 مليون لون."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "إذا كان لدينا وسم `<div>` له `background-color: red` وبداخله `<h1>مرحباً</h1>`، ماذا يحدث؟",
+      "options": [
+        "تتلون خلفية الـ `div` (ومعه العنوان بداخله) باللون الأحمر",
+        "يتلون نص العنوان فقط بالأحمر",
+        "لا يتأثر العنوان لأن `background-color` لا تعمل على `div`",
+        "يحدث خطأ في CSS"
+      ],
+      "correctIndex": 0,
+      "explanation": "المؤثر `<div>` يجمع العناصر، وبما أن خلفية `<h1>` شفافة افتراضياً فتظهر خلفية الـ `div` الحمراء وراء العبارة (فكرة من دورة S23)."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "ما هي القيمة التي تجعل صورة الخلفية (`background-image`) تتكرر **أفقياً فقط**؟",
+      "options": [
+        "`repeat`",
+        "`repeat-x`",
+        "`repeat-y`",
+        "`no-repeat`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`repeat-x` للتكرار الأفقي، `repeat-y` للعمودي، `repeat` الافتراضية لكليهما، و`no-repeat` لعدم التكرار."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "أي مؤثر يُستخدم لتخصيص نمط لـ **جزء من عنصر** (مثل كلمة واحدة داخل فقرة) دون كسر السطر؟",
+      "options": [
+        "`<div>`",
+        "`<span>`",
+        "`<p>`",
+        "`<blockquote>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`<span>` لتخصيص نمط جزء من عنصر، بينما `<div>` لتطبيق نفس الأسلوب على مجموعة من العناصر."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "كيف تُعامل القيمة `undefined` مقارنةً بالقيمة `null` عند تحويلهما إلى **رقم** في `JavaScript` على الترتيب؟",
+      "options": [
+        "`0` ثم `NaN`",
+        "`NaN` ثم `0`",
+        "كلاهما `0`",
+        "كلاهما `NaN`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُعامل `undefined` كـ `NaN` عند معاملتها كرقم، بينما تُعامل `null` كـ `0` (وكلاهما `false` منطقياً)."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "إذا كان `var str = \"George\";`، ما هو ناتج `str.substring(2, 4)`؟",
+      "options": [
+        "`\"eo\"`",
+        "`\"or\"`",
+        "`\"org\"`",
+        "`\"rg\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص10: الفهرس `2` هو `'o'` والفهرس `3` هو `'r'` (والفهرس `4` غير مشمول)، فالناتج `'or'`."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هو ناتج `typeof(b)` إذا كان المتغير `b` **غير معرّف** أصلاً في `JavaScript`؟",
+      "options": [
+        "`null`",
+        "`undefined`",
+        "`NaN`",
+        "خطأ `ReferenceError`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص10: `typeof(b)` تعيد `undefined` سواء كان المتغير معرّفاً بدون قيمة أو غير معرّف أصلاً."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هي القيمة المرجعة من الكود التالي؟\n```javascript\nvar marks = [40, 40, 50, 50];\nvar sum = 0;\nfor (var i = 0; i < marks.length; i++) {\n  sum += marks[i];\n}\nvar avg = sum / 4;\n```",
+      "options": [
+        "يطبع `45` على الصفحة",
+        "لا يطبع شيئاً على الصفحة (لعدم وجود تعليمة طباعة)",
+        "يطبع `180` على الصفحة",
+        "يطبع `NaN`"
+      ],
+      "correctIndex": 1,
+      "explanation": "فخ دورة S23 الشهير! الكود يحسب `avg = 45` في الذاكرة، لكنه لا يحتوي أي تعليمة `document.write` أو `alert` فلا يطبع شيئاً."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "عبر أي مصفوفة ضمنية يتم إرسال المعاملات إلى الوظيفة (`function`) في `JavaScript`؟",
+      "options": [
+        "`params`",
+        "`arguments`",
+        "`inputs`",
+        "`values`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُمرّر المعاملات عبر مصفوفة `arguments` ويمكن معرفة عددها من `arguments.length`."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ماذا يُطابق التعبير المنتظم `/^pearl/`؟",
+      "options": [
+        "أي سلسلة تنتهي بكلمة `pearl`",
+        "أي سلسلة تبدأ بكلمة `pearl` (مثل `\"pearls are pretty\"`)",
+        "أي سلسلة تحتوي `pearl` في وسطها فقط",
+        "أي سلسلة لا تحتوي `pearl`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الرمز `^` خارج الأقواس المربعة يحدد أن النموذج يجب أن يكون في **بداية** السلسلة، بينما `$` يحدد النهاية."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في الطريقة `replace(/rab/g, \"tim\")`، ما فائدة المحرف `g`؟",
+      "options": [
+        "تجاهل حالة الأحرف (كبيرة/صغيرة)",
+        "إجراء الاستبدال لكل ظهور للسلسلة الجزئية وليس لأول ظهور فقط",
+        "البحث من نهاية السلسلة",
+        "إرجاع مصفوفة بالمطابقات"
+      ],
+      "correctIndex": 1,
+      "explanation": "`g` (global) تطلب استبدال كل ظهور؛ وبدونها يُستبدل أول ظهور فقط. أما `i` فلتجاهل حالة الأحرف."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "ما هي مشكلة الوصول لعناصر النموذج عبر `document.forms[0].elements[0]`؟",
+      "options": [
+        "لا تعمل مع أزرار الإرسال",
+        "يتغير عنوان العنصر وتتعطل الشيفرة عند إضافة أو حذف عناصر جديدة قبله",
+        "ممنوعة في `HTML5`",
+        "تعيد دائماً القيمة `null`"
+      ],
+      "correctIndex": 1,
+      "explanation": "لأنها تعتمد على الفهرس الترتيبي، فإضافة أي عنصر جديد قبل الزر سيغير فهرسه ويُفسد العنونة."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "أي طريقة في `JavaScript` تُستخدم للوصول إلى **مجموعة** من العناصر التي تشترك بنفس قيمة الواصفة `name` (مثل صناديق التحقق)؟",
+      "options": [
+        "`getElementById()`",
+        "`getElementsByName()`",
+        "`getElementByTag()`",
+        "`getAllByName()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الطريقة `getElementsByName(\"vehicles\")` تعيد مجموعة العناصر التي تحمل نفس الاسم."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "ما هي الخطوات الثلاث المتبعة عادةً عند اكتشاف خطأ في إدخال المستخدم أثناء التحقق (`Validation`) على الزبون؟",
+      "options": [
+        "`alert` ← `focus()` ← `select()`",
+        "`confirm` ← `blur()` ← `reset()`",
+        "`prompt` ← `submit()` ← `close()`",
+        "`write` ← `hide()` ← `reload()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق CH5 ص15: إظهار رسالة `alert`، ثم وضع التركيز على العنصر بـ `focus()`، ثم تحديد محتواه بـ `select()` لتسهيل تعديله."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "ما هي الفائدة الأساسية من إجراء التحقق من الإدخالات على **الزبون** باستخدام `JavaScript`؟",
+      "options": [
+        "إلغاء الحاجة للتحقق على المخدم نهائياً",
+        "توفير زمن المعالجة على المخدم وزمن التراسل على الشبكة",
+        "منع المستخدمين من إرسال النماذج تماماً",
+        "تشفير قاعدة البيانات"
+      ],
+      "correctIndex": 1,
+      "explanation": "يوفر التحقق على الزبون زمن المعالجة على المخدم وزمن التراسل على الشبكة (مع بقاء الحاجة لإعادة التحقق على المخدم أمنياً كما في CH10)."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "عندما يكون عنصر متوضعاً بشكل مطلق (`absolute`) **داخل عنصر آخر** متوضع بشكل مطلق، بالنسبة لماذا تُحسب إحداثياته `top` و `left`؟",
+      "options": [
+        "بالنسبة لزاوية الشاشة الكلية",
+        "بالنسبة للعنصر المحتوي له (الأب)",
+        "بالنسبة لآخر فقرة في الصفحة",
+        "بالنسبة لمركز الصفحة"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH6 ص5، عندما يكون العنصر المطلق داخل عنصر آخر متوضع مطلقاً، تُحسب `top` و`left` بالنسبة للعنصر المحتوي له."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "ما هما القيمتان اللتان تأخذهما الخاصية `visibility` لإظهار أو إخفاء عنصر؟",
+      "options": [
+        "`show` و `hide`",
+        "`visible` و `hidden`",
+        "`block` و `none`",
+        "`true` و `false`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تأخذ الخاصية `visibility` إحدى القيمتين `visible` (مرئي) أو `hidden` (مخفي)."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "ما الفرق بين `event.clientX` و `event.screenX`؟",
+      "options": [
+        "`clientX` بالنسبة للزاوية اليسرى العليا لنافذة العرض للمتصفح، و`screenX` بالنسبة للشاشة (أصل نظام إحداثيات الشاشة)",
+        "`screenX` لنافذة العرض، و`clientX` للشاشة",
+        "`clientX` للإحداثي العمودي، و`screenX` للأفقي",
+        "لا فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "`clientX/clientY` بالنسبة لمنطقة العرض داخل المتصفح، أما `screenX/screenY` فبالنسبة للشاشة ككل."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ما اسم محرك التحديد مفتوح المصدر الذي تستخدمه مكتبة `jQuery` للوصول إلى عناصر `DOM`؟",
+      "options": [
+        "`V8`",
+        "`Sizzle`",
+        "`Gecko`",
+        "`Razor`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH7 ص4، تستخدم `jQuery` محرك تحديد مفتوح المصدر يُدعى `Sizzle`."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "داخل أي حدث يجب وضع تعليمات `jQuery` لضمان تنفيذها حال جاهزية نموذج كائن الوثيقة (`DOM`)؟",
+      "options": [
+        "`$(window).close()`",
+        "`$(document).ready()`",
+        "`$('body').unload()`",
+        "`$(document).click()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُوضع داخل `$(document).ready(function () { ... });` لضمان تحميل عناصر DOM قبل ربط الأحداث."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ماذا يحدد المحدد `$(\"li:not(.myclass)\")` في `jQuery`؟",
+      "options": [
+        "جميع عناصر `li` التي تحمل الصف `myclass`",
+        "جميع عناصر `li` التي **ليست** من الصف `myclass`",
+        "أول عنصر `li` فقط",
+        "العناصر المخفية من النوع `li`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الفلتر `:not()` يستثني العناصر المطابقة، فيحدد كل `li` لا تملك الصف `myclass`."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "أي طريقة في `jQuery` تُعيد `true` إذا كان لأحد العناصر المحددة الصف `class`؟",
+      "options": [
+        "`addClass()`",
+        "`hasClass()`",
+        "`isClass()`",
+        "`checkClass()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`hasClass(class)` تُعيد `true` إذا امتلك أحد العناصر المحددة الصف المطلوب."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "ما وظيفة الطريقة `val()` في `jQuery`؟",
+      "options": [
+        "التحقق من صحة النموذج",
+        "إعادة أو إسناد قيمة الخاصية `value` لعناصر الإدخال (مثل `input` و`select`)",
+        "حذف قيمة واصفة",
+        "قراءة محتوى HTML فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "`val()` تعيد قيمة أول عنصر محدد، و`val(v)` تسند قيمة `value` للعناصر المحددة (أو تحدد الخيار الموافق في `select`/`radio`/`checkbox`)."
+    },
+    {
+      "id": 34,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "كيف تُسند أكثر من خاصية `CSS` معاً في `jQuery` باستخدام استدعاء واحد لـ `css()`؟",
+      "options": [
+        "`css(\"color:red; background:green\")`",
+        "`css({\"color\": \"red\", \"background-color\": \"green\"})`",
+        "`css([\"color\", \"red\"])`",
+        "`css(\"color\"=\"red\")`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُمرّر الخصائص ككائن (أزواج مفتاح/قيمة) داخل أقواس معقوصة `{}`."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما الفرق بين `append(content)` و `after(content)` في `jQuery`؟",
+      "options": [
+        "`append` تُدرج المحتوى **داخل** نهاية كل عنصر محدد، بينما `after` تُدرجه **بعد** العنصر (خارجه)",
+        "`after` تُدرجه داخل العنصر، و`append` خارجه",
+        "كلاهما يقومان بحذف العنصر",
+        "`append` لبداية العنصر، و`after` لنهايته"
+      ],
+      "correctIndex": 0,
+      "explanation": "`append`/`prepend` تعملان داخل العنصر، بينما `after`/`before` تعملان خارجه."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي طريقة في `jQuery` تُزيل معالج حدث تم ربطه سابقاً باستخدام `bind()`؟",
+      "options": [
+        "`remove()`",
+        "`unbind()`",
+        "`die()`",
+        "`empty()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`unbind()` هي عكس `bind()`، بينما `die()` هي عكس `live()`."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي وظيفة في `jQuery AJAX` تُستخدم لتحميل بيانات `JSON` من المخدم باستخدام طلب `HTTP GET`؟",
+      "options": [
+        "`jQuery.getScript()`",
+        "`jQuery.getJSON()`",
+        "`serialize()`",
+        "`load()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`jQuery.getJSON(url, [data], [callback])` تجلب بيانات JSON عبر HTTP GET."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي خاصية في `jQuery` تُستخدم لتعطيل **جميع** حركات الإحياء (`animations`) بشكل عام؟",
+      "options": [
+        "`jQuery.stop.all`",
+        "`jQuery.fx.off`",
+        "`jQuery.animate = false`",
+        "`jQuery.effects.disable`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH9 ص36، الخاصية `jQuery.fx.off` تعطل جميع الحركات بشكل شامل (Globally disable all animations)."
+    },
+    {
+      "id": 39,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما اسم اللغة الوسيطة المشتركة التي يترجم إليها أي مترجم لغة `.NET` البرنامج المصدر قبل تحويله للغة الآلة؟",
+      "options": [
+        "`XML`",
+        "`IL` (Intermediate Language)",
+        "`SQL`",
+        "`CLR`"
+      ],
+      "correctIndex": 1,
+      "explanation": "يُترجم البرنامج المصدر إلى `IL`، ثم يقوم مترجم `JIT` (جزء من `CLR`) بترجمة الطريقة إلى لغة الآلة عند استدعائها."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "كيف تُكتب **التعليقات من جهة المخدم** في وثيقة `ASP.NET`؟",
+      "options": [
+        "`<!-- comment -->`",
+        "`<%-- comment --%>`",
+        "`// comment`",
+        "`/* comment */`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`<!-- -->` تعليقات من جهة الزبون (تظهر في المتصفح)، أما `<%-- --%>` فتعليقات من جهة المخدم ولا تُرسل للزبون."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "من أي صف أساسي تُشتق كل وثيقة `ASP.NET` عند ترجمتها؟",
+      "options": [
+        "`System.Object.Page`",
+        "`System.Web.UI.Page`",
+        "`System.Data.Page`",
+        "`System.Web.HttpPage`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُترجم كل وثيقة ASP.NET إلى صف مشتق من `System.Web.UI.Page` ويُخزن في مجمع (`Assembly`)."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي عنصر تحقق من الصحة (`Validator`) يُستخدم للتأكد من أن العمر المدخل محصور بين `10` و `110`؟",
+      "options": [
+        "`RequiredFieldValidator`",
+        "`CompareValidator`",
+        "`RangeValidator`",
+        "`RegularExpressionValidator`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`RangeValidator` يتحقق من وقوع القيمة ضمن مجال محدد باستخدام `MinimumValue` و`MaximumValue` و`Type`."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هي الوظيفة التي يؤديها إسناد القيمة `true` للخاصية `AutoPostBack` في عنصر تحكم مثل `DropDownList`؟",
+      "options": [
+        "حذف جميع عناصر القائمة",
+        "إرسال الصفحة تلقائياً إلى المخدم (`postback`) فور تغيير قيمة العنصر",
+        "منع المستخدم من تغيير القيمة",
+        "حفظ القيمة في ملف Cookie"
+      ],
+      "correctIndex": 1,
+      "explanation": "يؤدي `AutoPostBack=\"true\"` إلى تنفيذ طلب إرجاع `postback` تلقائياً عند تغيير قيمة العنصر دون الحاجة للنقر على زر Submit."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "أين تُخزن متحولات الحالة `ViewState`، وما الذي يتأثر عند الإكثار من استخدامها؟",
+      "options": [
+        "في ذاكرة المخدم؛ وتتأثر سرعة المعالج فقط",
+        "في حقل مخفي داخل الصفحة (`__VIEWSTATE`)؛ ويتأثر حجم الحركة على الشبكة (`traffic`)",
+        "على القرص الصلب للزبون؛ وتتأثر مساحة التخزين",
+        "في قاعدة البيانات؛ وتتأثر سرعة الاستعلام"
+      ],
+      "correctIndex": 1,
+      "explanation": "`ViewState` لا تُخزن على المخدم أو الزبون بل كحقل مخفي مشفر يُرسل ويعود مع الصفحة، لذا الإكثار منها يزيد حجم التبادل على الشبكة (`traffic`)."
+    },
+    {
+      "id": 45,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH11: إدارة الحالة",
+      "question": "يمكن الوصول إلى القيم المخزنة في `ViewState` من صفحات أخرى مختلفة داخل نفس الموقع.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 1,
+      "explanation": "خطأ؛ `ViewState` تحفظ القيم بين الاستدعاءات المتتالية **لنفس الصفحة فقط**، وتذهب عند مغادرتها."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "أي خاصية في ربط البيانات المتعددة تحدد حقل مصدر البيانات الذي **سيتم إظهاره** للمستخدم داخل القائمة؟",
+      "options": [
+        "`DataValueField`",
+        "`DataTextField`",
+        "`DataMember`",
+        "`DataSourceID`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`DataTextField` تحدد الحقل الظاهر (النص)، بينما `DataValueField` تحدد القيمة الداخلية (`Value`)."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "أي من عناصر التحكم التالية **يدعم القوالب (`Templates`)** عند الربط مع قيم متعددة؟",
+      "options": [
+        "`DropDownList` و `ListBox`",
+        "`Repeater` و `DataList`",
+        "`CheckBoxList` و `RadioButtonList`",
+        "`<select>` و `TextBox`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH12 ص9، العنصران `Repeater` و`DataList` يدعمان القوالب (`<ItemTemplate>`)."
+    },
+    {
+      "id": 48,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أين تُخزن سلسلة الاتصال (`Connection String`) التي ينشئها معالج `SqlDataSource` تلقائياً؟",
+      "options": [
+        "في ملف `Global.asax`",
+        "في ملف `Web.config`",
+        "في مجلد `App_Data`",
+        "داخل `ViewState`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُخزن سلسلة الاتصال في ملف `Web.config` ليصل إليها أي عنصر تحكم أو كود في المشروع بسهولة."
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أي عنصر من عناصر عرض البيانات التالية يدعم التعديل والحذف، لكنه **لا يسمح بالإضافة** مباشرةً؟",
+      "options": [
+        "`FormView`",
+        "`GridView`",
+        "`DetailsView`",
+        "جميعها تسمح بالإضافة"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق الملخص (ص15): `GridView` يعرض البيانات جدولياً ويدعم التعديل والحذف فقط (لا يسمح بالإضافة)، بينما `FormView` و`DetailsView` يسمحان بالإضافة والتعديل والحذف."
+    },
+    {
+      "id": 50,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أي طريقة من طرق `SqlCommand` تعيد **عدد التسجيلات التي تأثرت** بالاستعلام (مثل `INSERT` أو `UPDATE` أو `DELETE`)؟",
+      "options": [
+        "`ExecuteReader()`",
+        "`ExecuteNonQuery()`",
+        "`ExecuteScalar()`",
+        "`Fill()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "سؤال دورة S23: `ExecuteNonQuery` تعيد عدد الصفوف المتأثرة، `ExecuteScalar` تعيد قيمة وحيدة، و`ExecuteReader` تعيد مجموعة تسجيلات."
+    }
+  ]
+}
