@@ -1,0 +1,758 @@
+{
+  "course_code": "IWB202",
+  "course_name": "تطوير وتصميم تطبيقات الويب (Web Application Development and Design)",
+  "chapter_number": 7,
+  "chapter_title": "النموذج الامتحاني الشامل (7): تطبيقي — أمثلة المقرر وسيناريوهات عملية",
+  "title": "النموذج الامتحاني الشامل (7)",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "عند كتابة الفقرة التالية في `XHTML`:\n`<p>Mary had     a\n\n little lamb</p>`\nكيف يعرضها المتصفح؟",
+      "options": [
+        "يحافظ على جميع الفراغات والأسطر الفارغة كما هي",
+        "يعرضها مع استبدال كل سطر فارغ بشرطة",
+        "يتجاهل الفراغات المتتالية والأسطر ويعرضها كنص متصل بمسافات مفردة",
+        "يعرض خطأ `Syntax Error`"
+      ],
+      "correctIndex": 2,
+      "explanation": "مثال CH1 ص11–12: تتجاهل المتصفحات الأسطر (`line breaks`) والفراغات المتتالية والمسافات (`tabs`) وتعرض الفقرة بما يلائم عرض السطر."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "كيف نجعل **صورة** تعمل كرابط تشعبي ينقل المستخدم إلى `6.images.html` عند النقر عليها؟",
+      "options": [
+        "`<img src=\"plane.png\" href=\"6.images.html\" />`",
+        "`<a href=\"6.images.html\"><img src=\"plane.png\" alt=\"plane\" /></a>`",
+        "`<link href=\"6.images.html\" src=\"plane.png\" />`",
+        "`<a src=\"plane.png\">6.images.html</a>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH1 ص21: يُوضع وسم `<img>` كمحتوى داخل وسم الرابط `<a>...</a>`."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "أي وسم يُستخدم لوضع **عنوان** يسبق الجدول (مثل `Fruit Juice Drinks`) في `XHTML`؟",
+      "options": [
+        "`<title>`",
+        "`<thead>`",
+        "`<caption>`",
+        "`<label>`"
+      ],
+      "correctIndex": 2,
+      "explanation": "مثال CH1 ص25: يُسبق الجدول عادةً بعنوان باستخدام المؤثر `<caption>`."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "في مثال القوائم المتداخلة (CH1 ص22)، عند وضع `<ol>` داخل `<ol>`، كيف يرقّم المتصفح القائمة الداخلية افتراضياً؟",
+      "options": [
+        "يبدأ ترقيمها من `1.1` و`1.2`",
+        "يبدأ ترقيمها من جديد `1.` و`2.`",
+        "يرقمها بالأحرف `A.` و`B.` تلقائياً",
+        "يحولها إلى نقاط سوداء"
+      ],
+      "correctIndex": 1,
+      "explanation": "في مثال CH1 ص22: تحت `1. Syria` ظهرت `1. Damascus` و`2. Aleppo` بترقيم تسلسلي جديد يبدأ من 1."
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هو ناتج عرض العبارة التالية في `XHTML`: `x<sub>2</sub><sup>3</sup>`؟",
+      "options": [
+        "الرقم 2 في الأعلى والرقم 3 في الأسفل",
+        "الرقم 2 في الأسفل (دليل سفلي) والرقم 3 في الأعلى (أس)",
+        "الرقم 23 بنفس مستوى السطر",
+        "الرقم 2 بخط غامق والرقم 3 بخط مائل"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH1 ص15: `<sub>` خط أدنى و`<sup>` خط أعلى."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH2: النماذج وHTML5",
+      "question": "في مثال `popcorn.html` (CH2 ص8–10)، كيف تم تنظيم حقول الإدخال (الاسم، العنوان، المدينة) ومنتجات الفشار بشكل مرتب؟",
+      "options": [
+        "باستخدام `<div>` فقط مع `float`",
+        "باستخدام جدولين: الأول بلا حدود لبيانات المشتري، والثاني بحدود (`border=\"border\"`) لجدول الطلبات",
+        "باستخدام قوائم `<ol>`",
+        "باستخدام `<pre>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "في `popcorn.html` استُخدم جدول بلا حدود لبيانات المشتري وجدول بحدود لعرض المنتجات والأسعار والكميات."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH2: النماذج وHTML5",
+      "question": "في مثال `<form action=\"Server.html\">` (CH2 ص6–7)، عندما يحدد المستخدم `House` من `checkbox` (اسمه `CO1`) ولا يحدد `Car` أو `Gold`، ماذا يُرسل في عنوان `URL`؟",
+      "options": [
+        "يُرسل `CO1=House&CO2=false&CO3=false`",
+        "يُرسل `CO1=House` فقط (لا تُرسل الصناديق غير المحددة)",
+        "يُرسل `Own=House`",
+        "لا يُرسل أي صندوق تحقق"
+      ],
+      "correctIndex": 1,
+      "explanation": "الرابط الناتج في CH2 ص7 هو: `Server.html?Fiance=Bassel&Salary=15000&CO1=House&age=36-50`."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "في مثال `<svg>` (CH2 ص14)، أي وسمين استُخدما لرسم مستطيل ودائرة على الترتيب؟",
+      "options": [
+        "`<box>` و `<round>`",
+        "`<rect>` و `<circle>`",
+        "`<square>` و `<oval>`",
+        "`<polygon>` و `<arc>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "استُخدم `<rect>` مع `width, height, fill` و`<circle>` مع `cx, cy, r, fill`."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH2: النماذج وHTML5",
+      "question": "في مثال `<output>` (CH2 ص17)، كيف وصلت دالة `showResult()` إلى قيمة حقل `newinput` داخل النموذج `myform`؟",
+      "options": [
+        "`document.forms[\"myform\"][\"newinput\"].value`",
+        "`window.myform.newinput.text`",
+        "`document.getElementById(\"myform\").value`",
+        "`document.input[\"newinput\"]`"
+      ],
+      "correctIndex": 0,
+      "explanation": "مثال CH2 ص17: `x = document.forms[\"myform\"][\"newinput\"].value;` ثم إسنادها إلى `result`."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في مثال القوائم المتداخلة بـ `CSS` (CH3 ص16):\n`ol {list-style-type: upper-roman;}`\n`ol ol {list-style-type: upper-alpha;}`\n`ol ol ol {list-style-type: decimal;}`\nكيف يُرقّم المستوى الثالث من القائمة؟",
+      "options": [
+        "`I, II, III`",
+        "`A, B, C`",
+        "`1, 2, 3`",
+        "`i, ii, iii`"
+      ],
+      "correctIndex": 2,
+      "explanation": "المستوى الأول `upper-roman` (`I, II`)، الثاني `upper-alpha` (`A, B`)، الثالث `decimal` (`1, 2, 3`)."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في مثال الألوان (CH3 ص19)، إذا كان `p.redback { color: blue; background-color: red; }`، كيف تظهر الفقرة؟",
+      "options": [
+        "نص أحمر على خلفية زرقاء",
+        "نص أزرق على خلفية حمراء",
+        "نص أسود مع إطار أحمر وأزرق",
+        "نص أزرق فقط بدون خلفية"
+      ],
+      "correctIndex": 1,
+      "explanation": "`color` للون النص (أزرق) و`background-color` للون الخلفية (أحمر)."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في مثال `The Box Model` (CH3 ص24)، ما الفرق بين `p.four { margin: 0.4in; }` و `p.five { padding: 0.4in; }` عند إعطائهما نفس لون الخلفية الرمادي؟",
+      "options": [
+        "`p.four` يتسع لونها الرمادي حول النص، بينما `p.five` يبتعد صندوقها عن الحواف",
+        "`p.four` يبتعد صندوقها الرمادي عن الحواف ويكون ضيقاً حول النص، بينما `p.five` يمتد لونها الرمادي بمساحة داخلية كبيرة حول النص",
+        "كلاهما يظهران بنفس الشكل تماماً",
+        "لا يظهر اللون الرمادي في `p.five`"
+      ],
+      "correctIndex": 1,
+      "explanation": "لأن `background-color` تشمل `padding` ولا تشمل `margin`؛ فـ `padding` تكبّر المساحة الرمادية حول النص."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في مثال حل المعادلة التربيعية `roots.html` (CH4 ص13)، متى يعرض البرنامج رسالة `\"No real roots!\"`؟",
+      "options": [
+        "عندما يكون `a == 0`",
+        "عندما يكون `isNaN(root1)` صحيحاً (بسبب أخذ الجذر التربيعي لعدد سالب)",
+        "عندما يكون `b > 0`",
+        "عندما ينقر المستخدم على `Cancel`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الجذر التربيعي لعدد سالب في JS يعيد `NaN`، فيفحص الكود `if (isNaN(root1))` لعرض الرسالة."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في مثال `Name list` (CH4 ص19)، كيف يتم إدراج اسم جديد (مثل `Mozart`) في المصفوفة المرتبة أبجدياً `name_list`؟",
+      "options": [
+        "يُضاف في النهاية ثم تُستدعى `sort()`",
+        "تُزاح العناصر الأكبر منه بمقدار خانة واحدة لليمين ثم يُوضع في مكانه الصحيح",
+        "يُضاف دائماً في الفهرس `0`",
+        "تُعكس المصفوفة بـ `reverse()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تبدأ الحلقة من `last = name_list.length - 1` وتزيح كل عنصر أكبر من `new_name` للخلف ثم تضع `new_name` في `last + 1`."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في مثال `tst_phone_num(num)` (CH4 ص28)، ما هو الشرط الذي فُحص عليه متغير `ok = num.search(/\\d{3}-\\d{4}/)`؟",
+      "options": [
+        "`if (ok == 0)`",
+        "`if (ok == true)`",
+        "`if (ok == 1)`",
+        "`if (ok != null)`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`search()` تعيد فهرس بداية المطابقة، فإذا كان `ok == 0` يعني أن الرقم يبدأ من أول السلسلة."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في مثال `switch` (CH4 ص16)، لماذا كُتبت الحالات بالشكل `case \"0\":` و `case \"1\":` داخل علامات تنصيص بدلاً من أرقام؟",
+      "options": [
+        "لأن `switch` لا تقبل أرقاماً في JS",
+        "لأن الدالة `prompt()` تعيد القيمة المدخلة دائماً كسلسلة نصية (`String`)",
+        "لأن عرض الإطار يجب أن يكون حرفاً",
+        "بسبب خطأ مطبعي"
+      ],
+      "correctIndex": 1,
+      "explanation": "`prompt()` ترجع دائماً `String` (أو `null` عند الإلغاء)، لذا تُقارن بـ `\"0\"` و`\"1\"`."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "في مثال `planeChoice(plane)` (CH5 ص10–11)، أي حدث استُخدم على أزرار الراديو لعرض وصف الطائرة المختارة؟",
+      "options": [
+        "`onfocus`",
+        "`onclick`",
+        "`onblur`",
+        "`onsubmit`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH5 ص10: `<input type=\"radio\" ... onclick=\"planeChoice(152)\" />`."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "في مثال التحقق من كلمة السر `chkPasswords()` (CH5 ص15–16)، ما الذي تعيده الدالة عند عدم تطابق كلمتي السر لمنع إرسال النموذج؟",
+      "options": [
+        "`return null;`",
+        "`return 0;`",
+        "`return false;`",
+        "`return stop;`"
+      ],
+      "correctIndex": 2,
+      "explanation": "إرجاع `false` من معالج `onsubmit` يمنع إرسال النموذج، بينما `return true;` يسمح بالإرسال."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "في مثال `Hotel Club` على الزبون (CH5 ص21–22)، ماذا تفعل الدالة `ChangeFlag()`؟",
+      "options": [
+        "تحسب سعر الليلة في الفندق",
+        "تسند قيمة الخيار المحدد من قائمة البلدان (مسار الصورة) إلى الخاصية `src` لعنصر الصورة `imgFlag`",
+        "تغير لون خلفية الصفحة",
+        "تخفي قائمة البلدان"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُستدعى على `onchange` لقائمة `SelectFlag` لتحديث `document.getElementById(\"imgFlag\").src`."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "في مثال `Hotel Club` (CH5 ص21–23)، إذا اختار المستخدم 3 نجوم (`300`)، إطلالة بحر (`* 1.5`)، عشاء (`200`)، تلفزيون (`50`) ومطبخ (`100`)، كم يصبح السعر؟",
+      "options": [
+        "`650`",
+        "`800`",
+        "`900`",
+        "`750`"
+      ],
+      "correctIndex": 1,
+      "explanation": "الحساب: `300 * 1.5 = 450`، ثم `+ 200 (عشاء) = 650`، ثم `+ 50 (TV) + 100 (مطبخ) = 800` (مطابق للصورة في CH5 ص23)."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "في مثال `flipImag()` (CH6 ص10)، عند إخفاء الصورة (`dom.visibility = \"hidden\"`)، ماذا يغيّر الكود أيضاً؟",
+      "options": [
+        "يغيّر نص الزر `MyButton` من `\"Hide\"` إلى `\"Show\"`",
+        "يحذف الزر من الصفحة",
+        "يغيّر حجم الصورة إلى صفر",
+        "يغلق النافذة"
+      ],
+      "correctIndex": 0,
+      "explanation": "`document.getElementById(\"MyButton\").value = \"Show\";` ليصبح الزر جاهزاً لإعادة إظهار الصورة."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "في مثال `Dynamic stacking of images` (CH6 ص15–16)، ماذا تفعل الدالة `toTop(newTop)` عند النقر على صورة الطائرة؟",
+      "options": [
+        "تضع `zIndex = \"0\"` للصورة الأمامية السابقة و`zIndex = \"10\"` للصورة المنقورة وتحدّث المتغير `top`",
+        "تحذف الصورتين الأخريين",
+        "تغيّر `position` إلى `static`",
+        "تصغّر حجم الصورتين الأخريين"
+      ],
+      "correctIndex": 0,
+      "explanation": "مثال CH6 ص16: تُخفض `zIndex` للقديمة إلى `0` وترفع الجديدة إلى `10` فتظهر في المقدمة."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "في مثال `Dynamic values` (CH6 ص14–15)، كيف تم عرض نص المساعدة في الصندوق `adviceBox`؟",
+      "options": [
+        "عبر إسناد عنصر من المصفوفة `helpers` إلى الخاصية `value` عند الحدث `onmouseover`",
+        "عبر فتح نافذة `alert`",
+        "عبر `document.write`",
+        "عبر طلب `AJAX`"
+      ],
+      "correctIndex": 0,
+      "explanation": "`document.getElementById(\"adviceBox\").value = helpers[adviceNumber];` وعند `onmouseout` يُعرض `helpers[4]`."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "في مثال `moveTextfuns.js` (CH6 ص21–22)، لماذا أُضيف النص `+ \"px\"` عند إسناد `dom.left` و `dom.top`؟",
+      "options": [
+        "لأن خصائص التوضع في `style` تتطلب وحدة قياس (بكسل) لكي يتحرك العنصر",
+        "لتحويل الرقم إلى نص فقط دون فائدة",
+        "لأن `setTimeout` تطلب `px`",
+        "لمنع تحرك العنصر"
+      ],
+      "correctIndex": 0,
+      "explanation": "المتصفح يتطلب وجود الوحدة (`px`) في `dom.left = x + \"px\";` لتنفيذ الإزاحة."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "في مثال محدد المؤثر (CH7 ص10)، إذا كانت الصفحة تحوي 3 فقرات `<p>` وتم تنفيذ:\n`var pars = $(\"p\"); for (i=0; i<pars.length; i++) alert(pars[i].innerHTML);`\nكم رسالة تنبيه ستظهر؟",
+      "options": [
+        "رسالة واحدة فقط",
+        "3 رسائل على التوالي",
+        "لا تظهر أي رسالة",
+        "رسالتان"
+      ],
+      "correctIndex": 1,
+      "explanation": "ستظهر 3 رسائل متتالية تعرض محتوى `innerHTML` لكل فقرة."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "في مثال تغيير خصائص `<img>` (CH8 ص8)، كيف تم تغيير `src` و `title` و `alt` معاً؟",
+      "options": [
+        "`$(\"img\").attr({ src: \"...\", title: \"...\", alt: \"...\" });`",
+        "`$(\"img\").css({ src: \"...\" });`",
+        "`$(\"img\").val({ src: \"...\" });`",
+        "`$(\"img\").text(\"...\");`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تقبل `attr()` كائناً من أزواج مفتاح/قيمة لتعديل عدة واصفات دفعة واحدة."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "في مثال CH8 ص11، ماذا يفعل السطر `$(\"li\").eq(2).css(\"color\", \"red\");`؟",
+      "options": [
+        "يلوّن العنصرين الأول والثاني بالأحمر",
+        "يلوّن العنصر الثالث في القائمة بالأحمر",
+        "يلوّن آخر عنصرين بالأحمر",
+        "يلوّن جميع العناصر بالأحمر"
+      ],
+      "correctIndex": 1,
+      "explanation": "`eq(2)` تحدد العنصر ذو الفهرس 2 (أي العنصر الثالث `list item 3`)."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "في مثال CH8 ص13، ماذا يفعل السطر `$(\"div:first\").width(100);`؟",
+      "options": [
+        "يغيّر عرض جميع عناصر `div` إلى 100 بكسل",
+        "يغيّر عرض **أول** عنصر `div` فقط إلى 100 بكسل",
+        "يغيّر ارتفاع أول `div` إلى 100",
+        "يعيد عرض أول `div`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`:first` تحدد أول `div` فقط، و`width(100)` تسند له العرض 100 بكسل."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في مثال CH9 ص5، عند النقر على المربع الأزرق وتنفيذ `$(this).replaceWith(\"<h1>JQuery is Great</h1>\");`، ماذا يحدث؟",
+      "options": [
+        "يُضاف العنوان داخل المربع الأزرق",
+        "يُستبدل المربع الأزرق (`div`) بالكامل بالعنوان `<h1>JQuery is Great</h1>`",
+        "يُضاف العنوان قبل المربع",
+        "يتحول نص المربع إلى مائل فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "`replaceWith` تستبدل العنصر نفسه بالمحتوى الجديد."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في مثال `AJAX` (CH9 ص24–25)، كيف قرأت صفحة المخدم `result.aspx` القيمة المرسلة عبر `$(\"#stage\").load('result.aspx', { \"name\": name });`؟",
+      "options": [
+        "`Request.Cookies[\"name\"]`",
+        "`Request.Params[\"name\"]`",
+        "`Session[\"name\"]`",
+        "`ViewState[\"name\"]`"
+      ],
+      "correctIndex": 1,
+      "explanation": "في كود `result.aspx`: `v = Request.Params[\"name\"];` ثم `Response.Write(\"Welcome \" + v);`."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في مثال `toggle` (CH9 ص33)، متى يُنفّذ السطر `$(\".log\").text('Transition Complete');` داخل دالة الـ `callback`؟",
+      "options": [
+        "قبل بدء الإخفاء/الإظهار",
+        "بعد انتهاء تأثير التحريك (`slow`) بالكامل",
+        "فقط عند الإخفاء ولا يعمل عند الإظهار",
+        "عند تحميل الصفحة"
+      ],
+      "correctIndex": 1,
+      "explanation": "معامل الـ `callback` في `toggle(speed, callback)` يُنفّذ بعد انتهاء كل عملية تحريك."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في مثال CH9 ص17، ماذا يفعل السطر `$(this).wrapInner(\"<b></b>\");` عند النقر على `div`؟",
+      "options": [
+        "يغلف النص الداخلي للـ `div` بوسم `<b>` فيصبح غامقاً",
+        "يضع وسم `<b>` حول الـ `div` من الخارج",
+        "يحذف النص الداخلي",
+        "يضيف كلمة `b` للنص"
+      ],
+      "correctIndex": 0,
+      "explanation": "`wrapInner` تغلف المحتوى الداخلي (بما فيه العقد النصية) لكل عنصر محدد."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال `ex1.aspx` (CH10 ص7)، كيف تم توليد أرقام عشوائية بين 0 و 100 وتخزينها في `myArray`؟",
+      "options": [
+        "باستخدام `Math.random()`",
+        "باستخدام الغرض `Random` والطريقة `randomGen.Next(0, 100)`",
+        "باستخدام `RAND()`",
+        "باستخدام `Number.Random()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "في C#: `Random randomGen = new Random();` ثم `randomGen.Next(0, 100);`."
+    },
+    {
+      "id": 34,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال `ex3.aspx` (CH10 ص16–17)، ما هي الاختلافات الثلاثة للوثيقة المولّدة عن النسخة الأصلية؟",
+      "options": [
+        "وجود `__VIEWSTATE`، إعطاء النموذج اسماً ومعرفاً (`ctl00`)، واستبدال كتلة الإعادة البرمجية بخرجها",
+        "حذف وسم `<html>` وإضافة `jQuery`",
+        "تحويل `method` إلى `get` وحذف `id`",
+        "لا يوجد أي اختلاف"
+      ],
+      "correctIndex": 0,
+      "explanation": "الاختلافات الثلاثة مذكورة نصاً في CH10 ص17."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال `ex4.aspx.cs` (CH10 ص28–29)، كيف أُضيف العنصر `\"blue\"` إلى القائمة المنسدلة `color`؟",
+      "options": [
+        "`color.Add(\"blue\");`",
+        "`color.Items.Add(new ListItem(\"blue\"));`",
+        "`color.Options.Push(\"blue\");`",
+        "`color.Text = \"blue\";`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تتم الإضافة باستخدام `Items.Add(new ListItem(\"...\"))`."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال `Hotel Club` باستخدام `Web Controls` (CH10 ص33)، لماذا أُضيفت `AutoPostBack=\"True\"` إلى `DropDownList` الخاصة بالبلد `lstCty`؟",
+      "options": [
+        "لحفظ العلم في `Cookies`",
+        "ليتم تحديث صورة العلم تلقائياً على المخدم فور تغيير البلد دون النقر على زر `How Much`",
+        "لمنع تغيير البلد",
+        "لترتيب البلدان أبجدياً"
+      ],
+      "correctIndex": 1,
+      "explanation": "بدون `AutoPostBack=\"True\"` لن يُرسل حدث `OnSelectedIndexChanged` للمخدم فوراً عند اختيار بلد جديد."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال `Hotel Club` بـ `Web Controls` (CH10 ص34)، كيف نسمح باختيار عدة خدمات إضافية في `asp:ListBox`؟",
+      "options": [
+        "`multiple=\"multiple\"`",
+        "`SelectionMode=\"Multiple\"`",
+        "`MultiSelect=\"True\"`",
+        "`AllowMultiple=\"True\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "في `<asp:ListBox>` تُستخدم الخاصية `SelectionMode=\"Multiple\"` (بخلاف HTML `<select>` الذي يستخدم `multiple`)."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال `ex5.aspx` (CH10 ص38)، ما هي العناصر الثلاثة التي استُخدمت للتحقق من (الاسم، رقم الهاتف، العمر) على الترتيب؟",
+      "options": [
+        "`RequiredFieldValidator`، `RegularExpressionValidator`، `RangeValidator`",
+        "`CompareValidator`، `RangeValidator`، `RequiredFieldValidator`",
+        "`RangeValidator`، `RequiredFieldValidator`، `CompareValidator`",
+        "`RequiredFieldValidator` للجميع"
+      ],
+      "correctIndex": 0,
+      "explanation": "الاسم (`RequiredFieldValidator`)، الهاتف (`RegularExpressionValidator`)، العمر (`RangeValidator`)."
+    },
+    {
+      "id": 39,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "في مثال `ViewState` (CH11 ص4)، لماذا استُخدمت `.ToString()` عند الاسترجاع `Name.Text = ViewState[\"Name\"].ToString();`؟",
+      "options": [
+        "لأن `ViewState` تخزن القيم ككائن عام (`object`) وتحتاج تحويلها لنص",
+        "لحذف القيمة بعد قراءتها",
+        "لتشفير الاسم",
+        "لتحويل النص إلى أحرف كبيرة"
+      ],
+      "correctIndex": 0,
+      "explanation": "`ViewState` عبارة عن مجموعة تخزن كائنات من نوع `object`، فيجب تحويلها لـ `string` عبر `.ToString()` عند إسنادها لـ `Text`."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "في مثال `Recommendations.aspx.cs` الخاص بالجلسات (CH11 ص10)، في أي حدث تم فحص `Session.Count` وتعبئة `booksListBox`؟",
+      "options": [
+        "`Page_Unload`",
+        "`Page_Init`",
+        "`Page_PreRender`",
+        "`Button_Click`"
+      ],
+      "correctIndex": 1,
+      "explanation": "في كل من مثال الجلسات ومثال الكعكات (CH11 ص10 و17)، تمت القراءة داخل `Page_Init`."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "في مثال `Options.aspx.cs` للكعكات (CH11 ص15)، كم مدة صلاحية الكعكة المحددة بـ `cookie.Expires = DateTime.Now.AddHours(2);`؟",
+      "options": [
+        "20 دقيقة",
+        "ساعتان",
+        "يومان",
+        "حتى إغلاق المتصفح فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "`AddHours(2)` تضيف ساعتين للوقت الحالي."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "في مثال `Recommendations.aspx.cs` للكعكات (CH11 ص17)، كيف يتم الوصول لاسم وقيمة الكعكة رقم `i`؟",
+      "options": [
+        "`cookies[i].Key` و `cookies[i].Data`",
+        "`cookies[i].Name` و `cookies[i].Value`",
+        "`cookies[i].ID` و `cookies[i].Text`",
+        "`cookies.Keys[i]` و `cookies[i]`"
+      ],
+      "correctIndex": 1,
+      "explanation": "بعد `HttpCookieCollection cookies = Request.Cookies;` نستخدم `cookies[i].Name` و`cookies[i].Value`."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "في مثال `SimpleBind.aspx.cs` (CH12 ص6)، لماذا استُدعيت `lblGCD.DataBind(); imgCty.DataBind();` فقط عند النقر على الزر بدلاً من `Page.DataBind()`؟",
+      "options": [
+        "لأن `Page.DataBind()` لا تعمل داخل الأزرار",
+        "لتحديث العنصرين اللذين قد تتغير قيمهما فقط دون إعادة ربط بقية الصفحة (كفاءة أعلى)",
+        "لأن `Label` لا تدعم `Page.DataBind()`",
+        "لأن `imgCty` من نوع `HTML Control`"
+      ],
+      "correctIndex": 1,
+      "explanation": "ورد نصاً في CH12 ص6: لتفعيل الربط فقط على العنصرين اللذين قد تتغير قيمهما نتيجة تفاعل المستخدم."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "في مثال `RepeatBind2.aspx` (CH12 ص13)، عند ربط `asp:DataGrid` مع `Hashtable`، ما هي وظيفة الخاصية `AutoGenerateColumns=\"false\"`؟",
+      "options": [
+        "إخفاء جميع الأعمدة",
+        "منع توليد الأعمدة تلقائياً حتى نحدد الأعمدة وتنسيقها يدوياً داخل `<Columns>`",
+        "حذف الجدول",
+        "توليد عمود واحد فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "تسمح بتخصيص الأعمدة مثل `<asp:BoundColumn HeaderText=\"value\" DataField=\"value\" DataFormatString=\"{0:C}\" />`."
+    },
+    {
+      "id": 45,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "في مثال `SimpleBind` (CH12 ص7)، عند إدخال `36` و `24` في `T1` و `T2`، ما هي النتيجة التي تعرضها دالة `GCD`؟",
+      "options": [
+        "`6`",
+        "`12`",
+        "`24`",
+        "`60`"
+      ],
+      "correctIndex": 1,
+      "explanation": "القاسم المشترك الأعظم للعددين 36 و24 هو `12`."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "عند استخدام `GridView` بجانب `DetailsView` في نفس الصفحة، كيف نجعل `GridView` يُحدّث بياناته تلقائياً بعد إضافة أو تعديل أو حذف سجل في `DetailsView`؟",
+      "options": [
+        "باستدعاء `GridView.DataBind()` بعد كل عملية إضافة أو تعديل أو حذف في `DetailsView`",
+        "بإغلاق المتصفح وإعادة فتحه",
+        "بحذف `SqlDataSource`",
+        "باستدعاء `Session.Clear()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق الملخص (ص16): يُعاد ربط `GridView` باستدعاء `DataBind()` بعد كل إضافة/تعديل/حذف في `DetailsView`."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "ما هو الصف الذي يربط غرضاً من `SqlCommand` مع قاعدة البيانات، وما هما طريقتاه الأساسيتان؟",
+      "options": [
+        "`SqlConnection`؛ والـطريقتان `Open()` و `Close()`",
+        "`SqlDataAdapter`؛ والـطريقتان `Fill()` و `Update()`",
+        "`DataSet`؛ والـطريقتان `Read()` و `Write()`",
+        "`SqlDataReader`؛ والـطريقتان `Start()` و `Stop()`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق الملخص (ص16): `SqlConnection` يصل `SqlCommand` مع قاعدة البيانات وله `Open()` و`Close()`."
+    },
+    {
+      "id": 48,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "ما هي الخصائص الأربع لأوامر SQL في الصف `SqlDataAdapter`؟",
+      "options": [
+        "`SelectCommand`, `InsertCommand`, `UpdateCommand`, `DeleteCommand`",
+        "`OpenCommand`, `CloseCommand`, `ReadCommand`, `WriteCommand`",
+        "`FillCommand`, `BindCommand`, `LoadCommand`, `SaveCommand`",
+        "`GetCommand`, `PostCommand`, `PutCommand`, `DropCommand`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق الملخص (ص16–17): يملك `SqlDataAdapter` الأوامر الأربعة لعمليات CRUD."
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "في أي خاصية من خصائص `SqlCommand` تُكتب تعليمة الـ SQL المراد تنفيذها؟",
+      "options": [
+        "`ConnectionString`",
+        "`CommandText`",
+        "`SelectQuery`",
+        "`DataField`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُكتب تعليمة SQL في الخاصية `CommandText` ثم تُنفذ بـ `ExecuteReader` أو `ExecuteNonQuery` أو `ExecuteScalar`."
+    },
+    {
+      "id": 50,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "تستطيع جميع اتصالات المشروع استخدام نفس سلسلة الاتصال المخزنة في `Web.config`، وعند تعديل مسار قاعدة البيانات يكفي تعديلها في مكان واحد.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (الملخص ص15)."
+    }
+  ]
+}
