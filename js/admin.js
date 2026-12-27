@@ -462,5 +462,124 @@ document
     }
   });
 
-loadManifestOptions();
+// === جلب المجلدات مباشرة من GitHub ودمجها مع القائمة ===
+async function loadGitHubFolders() {
+  const { owner, repo, branch, token } = getGhConfig();
+  if (!owner || !repo) return;
+
+  const datalist = document.getElementById("existing-subjects");
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data?ref=${branch}`;
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  try {
+    const res = await fetch(apiUrl, { headers, cache: "no-store" });
+    if (!res.ok) return;
+    const items = await res.json();
+    if (!Array.isArray(items)) return;
+
+    const existingValues = new Set([...datalist.options].map((o) => o.value));
+
+    items
+      .filter((item) => item.type === "dir" && !item.name.startsWith("."))
+      .forEach((dir) => {
+        if (!existingValues.has(dir.name)) {
+          const opt = document.createElement("option");
+          opt.value = dir.name;
+          opt.textContent = `${dir.name} (من GitHub)`;
+          datalist.appendChild(opt);
+        }
+      });
+  } catch (err) {
+    console.warn("تعذر جلب المجلدات من GitHub:", err);
+  }
+}
+
+// === إنشاء مجلد مادة جديدة (عبر إنشاء meta.json بداخله) ===
+document.getElementById("btn-create-subject").addEventListener("click", async () => {
+  try {
+    const { owner, repo, branch, token } = getGhConfig();
+    if (!owner || !repo || !token) {
+      throw new Error("أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.");
+    }
+
+    const rawSlug = document.getElementById("new-sub-slug").value.trim().toLowerCase();
+    const title = document.getElementById("new-sub-title").value.trim();
+    const icon = document.getElementById("new-sub-icon").value.trim() || "📘";
+    const subtitle =
+      document.getElementById("new-sub-subtitle").value.trim() ||
+      "اختبارات أتمتة حسب المحاضرات مع نماذج امتحانية";
+
+    if (!rawSlug || !title) {
+      throw new Error("الرجاء كتابة اسم المجلد واسم المادة.");
+    }
+    if (!/^[a-z0-9-_]+$/.test(rawSlug)) {
+      throw new Error("اسم المجلد يجب أن يحتوي فقط على أحرف إنكليزية وأرقام وشرطة (- أو _) بدون مسافات.");
+    }
+
+    const metaPayload = {
+      title,
+      subtitle,
+      icon,
+      randomExamCount: 50,
+      examDurationMinutes: 60,
+    };
+
+    const filePath = `data/${rawSlug}/meta.json`;
+    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
+    const headers = {
+      Authorization: `Bearer ${token}`,
+      Accept: "application/vnd.github+json",
+      "Content-Type": "application/json",
+    };
+
+    showStatus("create-sub-status", "⏳ جاري إنشاء المجلد على GitHub...", true);
+
+    // التحقق من عدم وجود المجلد مسبقاً
+    const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+    if (checkRes.ok) {
+      throw new Error(`المجلد data/${rawSlug} موجود مسبقاً!`);
+    }
+
+    const putRes = await fetch(apiUrl, {
+      method: "PUT",
+      headers,
+      body: JSON.stringify({
+        message: `Create subject folder ${rawSlug} via Admin Panel`,
+        content: utf8ToBase64(JSON.stringify(metaPayload, null, 2)),
+        branch,
+      }),
+    });
+
+    if (!putRes.ok) {
+      const errData = await putRes.json();
+      throw new Error(errData.message || `HTTP ${putRes.status}`);
+    }
+
+    // إضافته فوراً للقائمة وتحديده جاهزاً لرفع المحاضرات
+    const datalist = document.getElementById("existing-subjects");
+    const opt = document.createElement("option");
+    opt.value = rawSlug;
+    opt.textContent = title;
+    datalist.appendChild(opt);
+    document.getElementById("subject-slug").value = rawSlug;
+
+    document.getElementById("new-sub-slug").value = "";
+    document.getElementById("new-sub-title").value = "";
+
+    showStatus(
+      "create-sub-status",
+      `✅ تم إنشاء المجلد ${rawSlug} بنجاح وتم تحديده بالأسفل! سيظهر بالموقع خلال ~30 ثانية.`,
+      true
+    );
+  } catch (err) {
+    showStatus("create-sub-status", `❌ ${err.message}`, false);
+  }
+});
+
+// تحديث المجلدات تلقائياً عند حفظ إعدادات GitHub أيضاً
+document.getElementById("btn-save-gh").addEventListener("click", loadGitHubFolders);
+
+// تحميل القوائم عند فتح الصفحة
+loadManifestOptions().then(loadGitHubFolders);
 

@@ -51,7 +51,36 @@
         <div id="gh-save-status" class="status-banner"></div>
       </details>
     </section>
-
+    <!-- 1.5 إنشاء مجلد مادة جديدة -->
+    <section class="admin-panel">
+      <details>
+        <summary style="cursor: pointer; font-weight: 800; font-size: 1.05rem;">
+          📁 إنشاء مجلد مادة جديدة على GitHub
+        </summary>
+        <div class="form-grid" style="margin-top: 14px;">
+          <div class="field">
+            <label for="new-sub-slug">اسم المجلد (إنكليزي بدون مسافات)</label>
+            <input id="new-sub-slug" class="input" placeholder="مثال: bwd301-web" dir="ltr" />
+          </div>
+          <div class="field">
+            <label for="new-sub-title">اسم المادة (يظهر للطلاب)</label>
+            <input id="new-sub-title" class="input" placeholder="مثال: تطوير الويب (BWD301)" />
+          </div>
+          <div class="field">
+            <label for="new-sub-icon">أيقونة (إيموجي اختياري)</label>
+            <input id="new-sub-icon" class="input" value="📘" placeholder="📘" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="new-sub-subtitle">وصف مختصر للمادة</label>
+          <input id="new-sub-subtitle" class="input" value="اختبارات أتمتة حسب المحاضرات مع نماذج امتحانية" />
+        </div>
+        <button id="btn-create-subject" class="btn btn-primary" type="button">
+          📁 إنشاء المجلد الآن
+        </button>
+        <div id="create-sub-status" class="status-banner"></div>
+      </details>
+    </section>
     <!-- 2. إضافة أو تعديل محاضرة -->
     <section class="admin-panel">
       <h2>➕ إضافة أو تحديث محاضرة</h2>
