@@ -1,0 +1,754 @@
+{
+  "course_code": "IWB202",
+  "course_name": "تطوير وتصميم تطبيقات الويب (Web Application Development and Design)",
+  "chapter_number": 4,
+  "chapter_title": "النموذج الامتحاني الشامل (4): قوي — ASP.NET وإدارة الحالة وربط البيانات",
+  "title": "النموذج الامتحاني الشامل (4)",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هي المؤثرات الثلاثة المستخدمة لإنشاء **قائمة تعريف** (`Definition List`) في `XHTML`؟",
+      "options": [
+        "`<ul>`، `<li>`، `<dt>`",
+        "`<dl>`، `<dt>`، `<dd>`",
+        "`<ol>`، `<li>`، `<dd>`",
+        "`<def>`، `<title>`، `<desc>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`<dl>` للقائمة، `<dt>` لعنوان التعريف، و`<dd>` لمحتوى التعريف."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "للانتقال عبر رابط `<a>` إلى ترويسة تحمل المعرف `id=\"baskets\"` موجودة داخل وثيقة أخرى اسمها `myAd.html`، نكتب:",
+      "options": [
+        "`<a href=\"myAd.html/baskets\">`",
+        "`<a href=\"myAd.html#baskets\">`",
+        "`<a href=\"#baskets/myAd.html\">`",
+        "`<a href=\"myAd.html?baskets\">`"
+      ],
+      "correctIndex": 1,
+      "explanation": "يُسبق المعرف بالمحرف `#`، وعند وجوده في وثيقة أخرى نضع اسم الوثيقة قبله: `myAd.html#baskets`."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "في الجداول، أي واصفة تحدد عدد **الأعمدة** التي تمتد عليها الخلية، وأي واصفة تحدد عدد **الأسطر**؟",
+      "options": [
+        "`rowspan` للأعمدة، و`colspan` للأسطر",
+        "`colspan` للأعمدة، و`rowspan` للأسطر",
+        "`cellspacing` للأعمدة، و`cellpadding` للأسطر",
+        "`width` للأعمدة، و`height` للأسطر"
+      ],
+      "correctIndex": 1,
+      "explanation": "`colspan` لامتداد الأعمدة، و`rowspan` لامتداد الأسطر."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "في الجداول، ما هي المؤثرات التي تدعم الواصفة `valign` (المحاذاة العمودية) وفق المقرر؟",
+      "options": [
+        "`<table>` و `<tr>` فقط",
+        "`<th>` و `<td>` فقط",
+        "`<tr>` و `<td>` و `<th>`",
+        "`<caption>` فقط"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH1 ص27: `align` تعمل مع `<tr>` و`<td>` و`<th>`، أما `valign` فتعمل مع `<th>` و`<td>`."
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "أي من المؤثرات التالية يُستخدم لجعل النص **أسفل السطر** (`Subscript`) كما في `x₂`؟",
+      "options": [
+        "`<sup>`",
+        "`<sub>`",
+        "`<small>`",
+        "`<tt>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`<sub>` للخط الأدنى (`Subscript`)، و`<sup>` للخط الأعلى (`Superscript`)."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "لجعل خيار معين محدداً افتراضياً داخل قائمة `<select>`، نضع الواصفة التالية في المؤثر `<option>`:",
+      "options": [
+        "`checked=\"checked\"`",
+        "`selected=\"selected\"`",
+        "`default=\"true\"`",
+        "`active=\"active\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`selected=\"selected\"` مع `<option>`، بينما `checked=\"checked\"` مع `checkbox` و`radio`."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "أي واصفة جديدة في `HTML5` تجعل قيمة حقل الإدخال واجبة الإدخال قبل إرسال النموذج؟",
+      "options": [
+        "`autofocus`",
+        "`placeholder`",
+        "`required`",
+        "`validate`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`required` تجعل الحقل إلزامياً، و`autofocus` تضع التركيز عليه تلقائياً."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "ما هي القيمة الافتراضية للخاصية `border-width` في `CSS`؟",
+      "options": [
+        "`thin`",
+        "`medium`",
+        "`thick`",
+        "`0px`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تأخذ `border-width` القيم `thin` أو `medium` (افتراضية) أو `thick` أو قيمة رقمية بالبكسل."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "أي خاصية في `CSS` تُستخدم لتحديد **المسافة البادئة للسطر الأول** في فقرة؟",
+      "options": [
+        "`text-align`",
+        "`text-indent`",
+        "`padding-left`",
+        "`margin-top`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`text-indent` تحدد المسافة البادئة للسطر الأول لفقرة (رقمية أو نسبة مئوية)."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هو ناتج تنفيذ الكود التالي؟\n```javascript\nvar str = \"My 3 kings beat your 2 aces\";\nvar matches = str.match(/[ab]/g);\n```",
+      "options": [
+        "`a,b`",
+        "`b,a,a`",
+        "`3,2`",
+        "`-1`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص29: `match` تعيد مصفوفة بكل المطابقات بالترتيب: `b` في `beat`، ثم `a` في `beat`، ثم `a` في `aces` ← `b,a,a`."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "أي دالة في `JavaScript` تُستخدم لاختبار ما إذا كان متغير يحمل القيمة `NaN`؟",
+      "options": [
+        "`isNull()`",
+        "`isNaN()`",
+        "`typeof()`",
+        "`isNumber()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُستخدم `isNaN()` لاختبار أن متغيراً له القيمة `NaN` (مثل ناتج جذر عدد سالب)."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ماذا تفعل الطريقة `split(\",\")` على السلسلة `\"red,green,blue\"`؟",
+      "options": [
+        "تحذف الفواصل وتعيد `\"redgreenblue\"`",
+        "تجزئ السلسلة إلى مصفوفة `[\"red\", \"green\", \"blue\"]`",
+        "تعيد أول كلمة فقط `\"red\"`",
+        "تعكس ترتيب الكلمات"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH4 ص30: `split(\",\")` تجزئ السلسلة إلى سلاسل جزئية بناءً على الفاصلة."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "كيف نغيّر لون خلفية جسم الوثيقة (`body`) برمجياً عبر `JavaScript`؟",
+      "options": [
+        "`document.body.background = \"yellow\";`",
+        "`document.body.style.backgroundColor = \"yellow\";`",
+        "`document.style.bgcolor = \"yellow\";`",
+        "`window.color = \"yellow\";`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH6 ص11: `document.body.style.backgroundColor = newColor;`."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ما هو الحد الأقصى التقريبي لحجم مكتبة `jQuery` المذكور في الفصل السابع (ص4)؟",
+      "options": [
+        "`20K`",
+        "`200K`",
+        "`2MB`",
+        "`10MB`"
+      ],
+      "correctIndex": 1,
+      "explanation": "ميزة الخفة (`Lightweight`) في CH7 ص4: لا يتجاوز حجم المكتبة `200K`."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي خاصية يتم تعديلها في طرق التأثيرات `slideDown()` و `slideUp()` و `slideToggle()`؟",
+      "options": [
+        "الشفافية (`opacity`)",
+        "الارتفاع (`height`)",
+        "العرض (`width`)",
+        "اللون (`color`)"
+      ],
+      "correctIndex": 1,
+      "explanation": "تعمل طرق `slide` عن طريق تعديل الارتفاع `height`، بينما تعمل طرق `fade` عن طريق تعديل الشفافية `opacity`."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في أي عام أطلقت شركة `Microsoft` إطار العمل `.NET`؟",
+      "options": [
+        "1996",
+        "2000",
+        "2002",
+        "2010"
+      ],
+      "correctIndex": 2,
+      "explanation": "أطلقت Microsoft إطار `.NET` في عام 2002 (CH10 ص4)."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي مما يلي **ليس** من الخدمات الأربع الأساسية التي تؤمنها لغة التنفيذ المشتركة `CLR`؟",
+      "options": [
+        "التحقق من أنماط البيانات (`type checking`)",
+        "التنظيف (`garbage collection`)",
+        "معالجة الاستثناءات (`exception handling`)",
+        "تصميم قواعد البيانات (`database modeling`)"
+      ],
+      "correctIndex": 3,
+      "explanation": "خدمات CLR الأربع في CH10 ص4: `type checking`، `debugging`، `garbage collection`، `exception handling`."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "متى يقوم مترجم `JIT` (Just-In-Time Compiler) بترجمة طريقة (`method`) إلى لغة الآلة؟",
+      "options": [
+        "عند حفظ الملف في Visual Studio",
+        "عند استدعاء هذه الطريقة",
+        "عند إغلاق المخدم",
+        "قبل تحميل صفحة المتصفح بأسبوع"
+      ],
+      "correctIndex": 1,
+      "explanation": "يقوم مترجم `JIT` (جزء من `CLR`) بترجمة الطريقة من `IL` إلى لغة الآلة **عند استدعائها**."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "كم لغة برمجة حوى إطار `.NET` **في البداية**؟",
+      "options": [
+        "لغتان فقط",
+        "خمس لغات (`VB.NET`, `C++.NET`, `JScript.NET`, `J#.NET`, `C#`)",
+        "عشر لغات",
+        "عشرون لغة"
+      ],
+      "correctIndex": 1,
+      "explanation": "حوى في البداية 5 لغات، واليوم يوجد أكثر من 20 لغة لكل منها مترجم إلى `IL`."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما الفرق بين «كتل التعريف» (`Declaration blocks`) و«كتل الإعادة البرمجية» (`Render blocks`) في وثيقة `ASP.NET`؟",
+      "options": [
+        "`Declaration` تُكتب ضمن `<script runat=\"server\">` وتحوي تعاريف البرامج الفرعية، بينما `Render` تُكتب ضمن `<% ... %>` ولا يمكن أن تحوي تعريف برامج فرعية",
+        "`Render` تحوي تعاريف الدوال، و`Declaration` لا تحويها",
+        "كلاهما تُنفذان على المتصفح",
+        "`Declaration` تُكتب ضمن `<%-- --%>`"
+      ],
+      "correctIndex": 0,
+      "explanation": "كتل التعريف توضع ضمن صف الوثيقة مباشرة ولا تُنفذ تلقائياً، أما كتل الإعادة البرمجية `<% ... %>` فتوضع داخل وظيفة وتُنفذ لتوليد خرج XHTML."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في ملف `.aspx` الذي يستخدم ملف كود خلفي (`code-behind`)، أي واصفتين تُستخدمان في التعليمة `<%@ Page ... %>` لتحديد الصف الموروث واسم الملف؟",
+      "options": [
+        "`Class` و `File`",
+        "`Inherits` و (`Src` أو `CodeFile`)",
+        "`Extends` و `Include`",
+        "`Name` و `Path`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُستخدم `Inherits` لتحديد الصف الموروث، و`Src` أو `CodeFile` لتحديد اسم ملف الكود الخلفي (CH10 ص8)."
+    },
+    {
+      "id": 22,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "عند استخدام ملف كود خلفي (`code-behind`)، يُتيح ذلك الفصل بين مصمم الصفحات وبين المبرمج.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ ورد ذلك نصاً في CH10 ص5."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "لماذا لا يحتاج المؤثر `<form runat=\"server\">` في `ASP.NET` إلى الواصفة `action`؟",
+      "options": [
+        "لأن النماذج في `ASP.NET` لا ترسل بيانات",
+        "لأن جميع الأحداث البرمجية الناتجة عن تفاعل المستخدم تُعرّف في الوثيقة نفسها أو في ملف الكود الخلفي",
+        "لأنها تُرسل تلقائياً إلى `google.com`",
+        "لأن `action` ممنوعة في `C#`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH10 ص11، تُعرّف جميع الأحداث في الوثيقة نفسها أو الكود الخلفي (وعند التوليد يُضيف ASP.NET `action` لاسم الصفحة نفسها تلقائياً)."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في دورة حياة وثيقة `ASP.NET`، ماذا يحدث لصف الوثيقة والمنتسخ (`instance`) على المخدم بعد إرسال النتيجة إلى الزبون؟",
+      "options": [
+        "يبقى محفوظاً في الذاكرة إلى الأبد",
+        "يُمسح كل من صف الوثيقة والمنتسخ من المخدم",
+        "يُحفظ في ملف Cookie على جهاز المستخدم",
+        "يُرسل إلى قاعدة البيانات"
+      ],
+      "correctIndex": 1,
+      "explanation": "في الخطوة 7 و14 من دورة الحياة (CH10 ص15–16)، يُمسح صف الوثيقة والمنتسخ من المخدم بعد إعادة النتيجة."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "صعب",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال تسلسل الأحداث (CH10 ص21) بعد فتح الصفحة لأول مرة ثم تغيير قيمتي `T1` و `T2` والنقر على `submit`، أي نص يظهر في الحقل `T`؟",
+      "options": [
+        "`Init Load PreRender`",
+        "`Init Load PreRender Load T1 Handler T2 Handler PreRender`",
+        "`T1 Handler T2 Handler Init Load`",
+        "`Load Unload Init`"
+      ],
+      "correctIndex": 1,
+      "explanation": "في الطلب الأول يُخزن `Init Load PreRender` في الحقل، وفي الطلب الثاني (`postback`) يُستعاد النص من `ViewState` (متجاوزاً ما كُتب في `Init` الثاني) ثم يُضاف `Load` ثم معالجا `T1` و`T2` ثم `PreRender` (لاحظ أن `Unload` لا يظهر لأن الصفحة أُرسلت قبله)."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هو البروتوكول القياسي للتفويض (`delegate EventHandler`) لمعالج الحدث في `CLR`؟",
+      "options": [
+        "يعيد `int` وله معامل واحد `string`",
+        "يعيد `void` وله معاملان: `object` و `System.EventArgs`",
+        "يعيد `bool` وبدون معاملات",
+        "يعيد `string` وله معامل `Event`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH10 ص19: `void Handler(object sender, EventArgs e)`."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هو عنصر `XHTML` المقابل لعنصر تحكم الويب `<asp:Panel>` والعنصر `<asp:Label>` على الترتيب؟",
+      "options": [
+        "`<span>` ثم `<div>`",
+        "`<div>` ثم `<span>`",
+        "`<p>` ثم `<a>`",
+        "`<table>` ثم `<tr>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH10 ص23: `Panel` يقابل `<div>`، و`Label` يقابل `<span>`."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي عنصر من عناصر `Web Controls` التالية **لا يوجد** له مقابل مباشر في `XHTML`؟",
+      "options": [
+        "`<asp:HyperLink>`",
+        "`<asp:Image>`",
+        "`AdRotator` و `Calendar`",
+        "`<asp:CheckBox>`"
+      ],
+      "correctIndex": 2,
+      "explanation": "وفق جدول CH10 ص23: `AdRotator` و`Calendar` و`CheckBoxList` و`RadioButtonList` ليس لها مقابل مباشر في XHTML."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هو عنصر التحكم الذي يُستخدم لتحديد **مكان توضع** عناصر الويب التي يتم إنشاؤها **برمجياً** داخل كود `C#`؟",
+      "options": [
+        "`Literal`",
+        "`PlaceHolder`",
+        "`Label`",
+        "`HiddenField`"
+      ],
+      "correctIndex": 1,
+      "explanation": "يُستخدم `<asp:PlaceHolder>` لتحديد الموضع، ثم يُضاف العنصر إليه عبر `buttonPlace.Controls.Add(helpButton);`."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هي وظيفة الطريقة `FindControl` الموروثة من الصف `WebControls`؟",
+      "options": [
+        "تفعيل الربط بمصدر البيانات",
+        "البحث ضمن الكائن الحالي عن عنصر تحكم معين",
+        "إرجاع قيمة منطقية إذا كان للعنصر أبناء",
+        "حذف عنصر التحكم"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH10 ص25: `FindControl` تبحث عن عنصر تحكم، `HasControls` تفحص وجود أبناء، و`DataBind` تفعّل الربط."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي عنصر تحقق من الصحة يُستخدم لمقارنة قيمة حقل «كلمة السر» مع حقل «تأكيد كلمة السر»؟",
+      "options": [
+        "`RequiredFieldValidator`",
+        "`CompareValidator`",
+        "`RangeValidator`",
+        "`RegularExpressionValidator`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`CompareValidator` يقارن مع قيمة ثابتة (`ValueToCompare`) أو مع عنصر تحكم آخر (`ControlToCompare`) باستخدام `Operator`."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "كم عدد عناصر تحكم الويب للتحقق من الصحة في `ASP.NET` وفق المقرر؟",
+      "options": [
+        "ثلاثة عناصر",
+        "أربعة عناصر فقط",
+        "ستة عناصر (الأربعة الأكثر استخداماً: Required, Compare, Range, RegularExpression)",
+        "عشرة عناصر"
+      ],
+      "correctIndex": 2,
+      "explanation": "وفق CH10 ص37: يوجد ستة عناصر تحقق من الصحة، والأربعة الأكثر استخداماً هي المذكورة في الجدول."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هو الحدث الافتراضي لعنصر `TextBox` و`CheckBox` في `Web Controls` على الترتيب؟",
+      "options": [
+        "`OnClick` ثم `OnCommand`",
+        "`OnTextChanged` ثم `OnCheckChanged`",
+        "`OnServerClick` ثم `OnServerChange`",
+        "`OnLoad` ثم `OnInit`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH10 ص26: `TextBox` يرفع `OnTextChanged`، و`CheckBox` و`RadioButton` يرفعان `OnCheckChanged`."
+    },
+    {
+      "id": 34,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "في مثال تعبئة `DropDownList` داخل `OnLoad` (CH10 ص29)، نضع تعبئة العناصر داخل شرط `if (!IsPostBack)` كي لا تتكرر العناصر عند كل `postback`.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح؛ لأن `ViewState` تحفظ العناصر تلقائياً بعد أول تحميل، فتعبئتها بدون `if (!IsPostBack)` ستكررها."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "ما هو العنصر الذي **لا يملك** الخاصية `AutoPostBack` وفق الملخص النظري (ص13)؟",
+      "options": [
+        "`DropDownList`",
+        "`CheckBox`",
+        "الزر (`Button`)",
+        "`TextBox`"
+      ],
+      "correctIndex": 2,
+      "explanation": "الزر (`Button`) يقوم بإرسال `postback` تلقائياً عند النقر عليه ولا يملك الخاصية `AutoPostBack`."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "في مثال الكعكات (`Cookies`) في CH11 ص15، كيف يتم إرسال الكعكة إلى جهاز المستخدم وحفظها، وكيف تُقرأ لاحقاً على الترتيب؟",
+      "options": [
+        "`Request.Cookies.Add(cookie)` ثم `Response.Cookies`",
+        "`Response.Cookies.Add(cookie)` ثم `Request.Cookies`",
+        "`Session.Add(cookie)` ثم `Session.Keys`",
+        "`ViewState.Add(cookie)` ثم `ViewState`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُضاف الكعكة إلى الاستجابة `Response.Cookies.Add(cookie)` لوضعها على جهاز المستخدم، وتُقرأ في الطلبات اللاحقة من `Request.Cookies`."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH11: إدارة الحالة",
+      "question": "أي خاصية في `HttpCookie` تُحدد تاريخ ووقت انتهاء صلاحية الكعكة؟",
+      "options": [
+        "`Timeout`",
+        "`Expires`",
+        "`Duration`",
+        "`EndDate`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثل: `cookie.Expires = DateTime.Now.AddHours(2);` (CH11 ص15)."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH11: إدارة الحالة",
+      "question": "أي خاصية في الكائن `Session` تعيد المعرف الفريد للجلسة؟",
+      "options": [
+        "`Session.ID`",
+        "`Session.SessionID`",
+        "`Session.Key`",
+        "`Session.Count`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`Session.SessionID` تعيد المعرف الفريد للجلسة، و`Session.Timeout` تعيد المدة بالدقائق، و`Session.Count` تعيد عدد العناصر."
+    },
+    {
+      "id": 39,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "كم عدد عناصر التحكم التي توفرها `.NET` للتعامل مع **القيم المتعددة** وفق الفصل الثاني عشر (ص9)؟",
+      "options": [
+        "أربعة عناصر",
+        "ستة عناصر",
+        "ثمانية عناصر (`<select>`, `ListBox`, `DropDown`, `CheckBoxList`, `RadioButtonList`, `Repeater`, `DataList`, `DataGrid`)",
+        "اثنا عشر عنصراً"
+      ],
+      "correctIndex": 2,
+      "explanation": "ذكر CH12 ص9 ثمانية عناصر تحكم للتعامل مع القيم المتعددة."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "في الخاصية `DataTextFormatString`، ماذا يعني كل من التنسيق `{0:C}` و `{0:E}` على الترتيب؟",
+      "options": [
+        "عملة (`Currency`)، ثم ترميز علمي (`Scientific`)",
+        "تاريخ (`Date`)، ثم عملة (`Currency`)",
+        "عدد صحيح، ثم نسبة مئوية",
+        "نص كبير، ثم نص صغير"
+      ],
+      "correctIndex": 0,
+      "explanation": "`{0:C}` للعملة (مثل `€20.74`)، و`{0:F}` للرقم العشري الثابت، و`{0:E}` للترميز العلمي (مثل `2.074000E+001`)."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "ما هي وظيفة الخاصية `DataMember` عند ربط عنصر تحكم بمصدر بيانات مثل `DataSet`؟",
+      "options": [
+        "تحديد العمود الذي سيظهر للمستخدم",
+        "تحديد مجموعة الصفوف (مثل اسم الجدول) عندما يحوي مصدر البيانات أكثر من مجموعة صفوف",
+        "تحديد تنسيق العملة",
+        "تفعيل الربط برمجياً"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُستخدم `DataMember` لتحديد اسم الجدول المعني داخل `DataSet` يحوي عدة جداول."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "متى يظهر الحدث `DataBinding` في عناصر ربط البيانات؟",
+      "options": [
+        "عند إغلاق المتصفح",
+        "من أجل كل صف في مصدر البيانات أثناء ملء عنصر التحكم (لفحص أو تعديل البيانات)",
+        "عند حذف قاعدة البيانات",
+        "فقط عند حدوث خطأ في الاتصال"
+      ],
+      "correctIndex": 1,
+      "explanation": "يظهر `DataBinding` لكل صف في مصدر البيانات، بينما `SelectedIndexChanged` يظهر بعد تغيير الصف المختار وإرسال الصفحة للمخدم."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "ما هو ناتج ربط الخاصية `value=\"<%# 3 + 4 * 5 %>\"` بعد استدعاء `DataBind()`؟",
+      "options": [
+        "`35`",
+        "`23`",
+        "`\"3 + 4 * 5\"`",
+        "`12`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثال CH12 ص6–7: الضرب قبل الجمع (`4 * 5 = 20` ثم `+ 3 = 23`)."
+    },
+    {
+      "id": 44,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET) وGlobal.asax",
+      "question": "ملف `Global.asax` هو ملف وحيد للتطبيق يُستخدم لمعالجة أحداث التطبيق والجلسات.",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (سؤال دورة S23 مباشر)."
+    },
+    {
+      "id": 45,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أي فضاء أسماء يُعتمد للتعامل برمجياً مع قواعد بيانات `SQL Server` عبر `SqlConnection` و `SqlCommand`؟",
+      "options": [
+        "`System.Web.UI`",
+        "`System.Data` و `System.Data.SqlClient`",
+        "`System.IO`",
+        "`System.Collections`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق الملخص (ص16)، نعتمد `System.Data` و`System.Data.SqlClient`."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "ما هو الصف الذي يُقدم مجموعة طرق للتعامل مع قاعدة البيانات في **بيئة غير متصلة** (`Disconnected`)؟",
+      "options": [
+        "`SqlDataReader`",
+        "`DataSet`",
+        "`SqlConnection`",
+        "`SqlCommand`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق الملخص (ص17)، نملأ `DataSet` من قاعدة البيانات عبر `SqlDataAdapter.Fill()` ثم نتعامل معه في بيئة غير متصلة، ثم نعيد الاتصال ونستدعي `Update()` لعكس التغييرات."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "ماذا تعيد الطريقة `Read()` في `SqlDataReader` عند الانتهاء من قراءة جميع التسجيلات؟",
+      "options": [
+        "`null`",
+        "`-1`",
+        "`false`",
+        "`0`"
+      ],
+      "correctIndex": 2,
+      "explanation": "تحرك `Read()` مؤشر التسجيلة للتالية وتعيد `false` عند الانتهاء."
+    },
+    {
+      "id": 48,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "ما هي وظيفة الطريقة `GetOrdinal(\"ColName\")` في `SqlDataReader`؟",
+      "options": [
+        "تعيد قيمة العمود كسلسلة نصية",
+        "تعيد **فهرس** (رقم ترتيب) العمود الذي اسمه `ColName`",
+        "تحذف العمود من الجدول",
+        "تغلق الاتصال"
+      ],
+      "correctIndex": 1,
+      "explanation": "`GetOrdinal(\"ColName\")` تعيد فهرس العمود، بينما `GetString(index)` تعيد قيمته كسلسلة نصية."
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أي خاصية تُستخدم لربط قائمة (مثل `DropDownList`) مع عنصر مصدر البيانات `SqlDataSource`؟",
+      "options": [
+        "`ConnectionString`",
+        "`DataSourceID`",
+        "`ControlToValidate`",
+        "`DataMember`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق الملخص (ص15)، يتم الربط بين القائمة و`SqlDataSource` عبر الخاصية `DataSourceID`."
+    },
+    {
+      "id": 50,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "أي من عناصر عرض البيانات التالية يسمح **بالإضافة والتعديل والحذف** معاً؟",
+      "options": [
+        "`GridView` فقط",
+        "`FormView` و `DetailsView`",
+        "`Repeater` فقط",
+        "`Label` و `Literal`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`FormView` و`DetailsView` يسمحان بالإضافة والتعديل والحذف، بينما `GridView` يعرض جدولياً ويسمح بالتعديل والحذف فقط (لا يسمح بالإضافة)."
+    }
+  ]
+}
