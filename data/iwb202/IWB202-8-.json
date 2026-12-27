@@ -1,0 +1,758 @@
+{
+  "course_code": "IWB202",
+  "course_name": "تطوير وتصميم تطبيقات الويب (Web Application Development and Design)",
+  "chapter_number": 8,
+  "chapter_title": "النموذج الامتحاني الشامل (8): مقارنات دقيقة وجداول المقرر",
+  "title": "النموذج الامتحاني الشامل (8)",
+  "total_questions": 50,
+  "questions": [
+    {
+      "id": 1,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هي وظيفة المنظمة `W3C` (World Wide Web Consortium)؟",
+      "options": [
+        "إنتاج متصفح Internet Explorer",
+        "مراقبة تطور لغات الويب ووضع معاييرها وتوفير أدوات التحقق",
+        "توزيع عناوين IP على المنظمات",
+        "تطوير نظام التشغيل Windows"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH1 ص10: دور `W3C` مراقبة تطور لغات الويب وتوفير أدوات التحقق من توافق الوثائق."
+    },
+    {
+      "id": 2,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "في `XHTML`، أي ترويسة من الترويسات الست (`h1`–`h6`) تستخدم **حجم الخط الافتراضي**؟",
+      "options": [
+        "`<h1>`",
+        "`<h3>`",
+        "`<h4>`",
+        "`<h6>`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`h1, h2, h3` أكبر من الافتراضي، `h4` تساوي الافتراضي، و`h5, h6` أصغر من الافتراضي (CH1 ص13)."
+    },
+    {
+      "id": 3,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هو المؤثر الذي يُستخدم في `XHTML` لإظهار نص **بخط أحادي العرض** (`Monospace`)؟",
+      "options": [
+        "`<em>`",
+        "`<tt>`",
+        "`<big>`",
+        "`<blockquote>`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH1 ص15: `<tt>` للخط واحد العرض (`Monospace`)."
+    },
+    {
+      "id": 4,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "في `XHTML`، ما هو عدد العناوين في المجال `12.0.0.0` إلى `12.255.255.255` (مثال وزارة الدفاع الأمريكية في CH1 ص5)؟",
+      "options": [
+        "65 ألف عنوان",
+        "مليون عنوان",
+        "16 مليون عنوان",
+        "256 مليون عنوان"
+      ],
+      "correctIndex": 2,
+      "explanation": "ذكر CH1 ص5: «أي 16 مليون عنوان»."
+    },
+    {
+      "id": 5,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH1: أساسيات الإنترنت والويب وXHTML",
+      "question": "ما هي القيم الثلاث للواصفة `align` (المحاذاة الأفقية) في خلايا الجداول؟",
+      "options": [
+        "`top`, `bottom`, `center`",
+        "`left`, `right`, `center`",
+        "`start`, `end`, `middle`",
+        "`justify`, `left`, `right`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`align` تأخذ `left, right, center`، بينما `valign` تأخذ `top, bottom, center` (CH1 ص27)."
+    },
+    {
+      "id": 6,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "ما هي الواصفة التي تُوضع في `<input type=\"checkbox\" />` أو `<input type=\"radio\" />` لجعله محدداً افتراضياً في `XHTML`؟",
+      "options": [
+        "`selected=\"selected\"`",
+        "`checked=\"checked\"`",
+        "`value=\"true\"`",
+        "`default=\"on\"`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُستخدم `checked=\"checked\"` مع `checkbox` و`radio` (CH2 ص5)."
+    },
+    {
+      "id": 7,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "في قائمة `<select>`، ما وظيفة الواصفة `size`؟",
+      "options": [
+        "تحديد عرض القائمة بالبكسل",
+        "تحديد عدد العناصر الظاهرة في القائمة في آن واحد",
+        "السماح بالاختيار المتعدد",
+        "تحديد طول النص داخل كل خيار"
+      ],
+      "correctIndex": 1,
+      "explanation": "تُحدد `size` عدد العناصر الظاهرة في القائمة (CH2 ص7)."
+    },
+    {
+      "id": 8,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "أي واصفة جديدة في `HTML5` تقوم بوضع التركيز (`focus`) تلقائياً على عنصر الإدخال فور فتح الصفحة؟",
+      "options": [
+        "`placeholder`",
+        "`required`",
+        "`autofocus`",
+        "`selected`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`autofocus` تضع التركيز على العنصر تلقائياً (CH2 ص18)."
+    },
+    {
+      "id": 9,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH2: النماذج وHTML5",
+      "question": "كيف تُرسل البيانات عند استخدام `method=\"post\"` في `<form>` وفق المقرر؟",
+      "options": [
+        "في سلسلة محرفية تُضاف إلى عنوان `URL`",
+        "عبر أغراض خاصة إلى المخدم (لا تظهر في `URL`)",
+        "عبر البريد الإلكتروني",
+        "لا تُرسل إلا إذا كانت أرقاماً"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH2 ص4: `post` ترسل البيانات عبر أغراض خاصة إلى المخدم (بعكس `get`)."
+    },
+    {
+      "id": 10,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في `CSS`، على كم فئة تتوزع الخصائص الـ 60 تقريباً المذكورة في CH3 ص8؟",
+      "options": [
+        "3 فئات",
+        "5 فئات",
+        "7 فئات (`Fonts`, `Lists`, `Text Alignment`, `Margins`, `Colors`, `Backgrounds`, `Borders`)",
+        "10 فئات"
+      ],
+      "correctIndex": 2,
+      "explanation": "تتوزع على 7 فئات مذكورة في CH3 ص8."
+    },
+    {
+      "id": 11,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "ما هي القيم الأربع للخاصية `text-align` في `CSS`؟",
+      "options": [
+        "`left`, `center`, `right`, `justify`",
+        "`left`, `right`, `none`, `auto`",
+        "`top`, `bottom`, `center`, `middle`",
+        "`underline`, `overline`, `none`, `justify`"
+      ],
+      "correctIndex": 0,
+      "explanation": "تأخذ `text-align` القيم `left, center, right, justify` (CH3 ص20)."
+    },
+    {
+      "id": 12,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "في `CSS`، ما هو المجال الرقمي لكل معامل من معاملات الوظيفة `rgb(r, g, b)`؟",
+      "options": [
+        "بين `0` و `100`",
+        "بين `0` و `255`",
+        "بين `1` و `256`",
+        "بين `0` و `16`"
+      ],
+      "correctIndex": 1,
+      "explanation": "تأخذ المعاملات الثلاثة (أحمر، أخضر، أزرق) قيماً بين `0` و`255` (CH3 ص9)."
+    },
+    {
+      "id": 13,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "أي قيمة مما يلي **ليست** من قيم `border-style` الخمس في CH3 ص22؟",
+      "options": [
+        "`solid` و `dotted`",
+        "`dashed` و `double`",
+        "`none`",
+        "`thick`"
+      ],
+      "correctIndex": 3,
+      "explanation": "`thick` من قيم `border-width` وليست من `border-style`."
+    },
+    {
+      "id": 14,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH3: أسلوب الصفحات المتتالي (CSS)",
+      "question": "ما هي قيمة `font-size` النسبية إذا كانت القيمة السابقة للخط `20pt` وكتبنا `font-size: 75%`؟",
+      "options": [
+        "`75pt`",
+        "`15pt`",
+        "`25pt`",
+        "`5pt`"
+      ],
+      "correctIndex": 1,
+      "explanation": "75% من 20 تساوي `15pt` (تُحدد النسبة المئوية كنسبة من القيمة السابقة)."
+    },
+    {
+      "id": 15,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "في أي عام ظهرت لغة `JavaScript` ونتيجة تعاون أي شركتين؟",
+      "options": [
+        "1990 — Microsoft و IBM",
+        "1996 — Netscape و Sun",
+        "2000 — Google و Apple",
+        "2002 — Microsoft و Sun"
+      ],
+      "correctIndex": 1,
+      "explanation": "ظهرت JS عام 1996 نتيجة تعاون Netscape وSun وأصبحت معياراً عالمياً `ISO-16262` (CH4 ص4)."
+    },
+    {
+      "id": 16,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هي الخاصية الوحيدة للغرض `String` في `JavaScript` (CH4 ص10)؟",
+      "options": [
+        "`size`",
+        "`length`",
+        "`count`",
+        "`chars`"
+      ],
+      "correctIndex": 1,
+      "explanation": "للغرض `String` خاصية واحدة هي `length` وتعطي عدد الأحرف في السلسلة."
+    },
+    {
+      "id": 17,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هو ناتج الكود `var today = new Date();`؟",
+      "options": [
+        "متغير تاريخ يأخذ التاريخ والوقت الحالي",
+        "سلسلة نصية فارغة",
+        "الرقم `0`",
+        "خطأ لأنه يجب تمرير السنة"
+      ],
+      "correctIndex": 0,
+      "explanation": "`new Date()` تنشئ كائناً يحمل التاريخ والوقت الحالي (CH4 ص11)."
+    },
+    {
+      "id": 18,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ما هي الأنماط الأساسية الخمسة للقيم في `JavaScript`؟",
+      "options": [
+        "`Number`, `String`, `Boolean`, `Undefined`, `Null`",
+        "`int`, `float`, `char`, `bool`, `void`",
+        "`Array`, `Object`, `Date`, `Math`, `RegExp`",
+        "`text`, `number`, `date`, `email`, `url`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق CH4 ص6: `Number, String, Boolean, Undefined, Null`."
+    },
+    {
+      "id": 19,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "لماذا نضع `\\` قبل الإشارة `'` داخل السلسلة `'You\\'re great'`؟",
+      "options": [
+        "لإظهار الشرطة المائلة في النص",
+        "لإلغاء المعنى الخاص لعلامة التنصيص (Escape) كي لا تُنهي السلسلة",
+        "لتحويل النص إلى تعليق",
+        "لإضافة سطر جديد"
+      ],
+      "correctIndex": 1,
+      "explanation": "يُستخدم المحرف `\\` لإلغاء المعنى الخاص للمحارف مثل `'` و`\\` نفسه (CH4 ص6)."
+    },
+    {
+      "id": 20,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "أي طريقة في الغرض `Number` تُعيد الرقم كسلسلة نصية؟",
+      "options": [
+        "`toText()`",
+        "`toString()`",
+        "`parseString()`",
+        "`asString()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "مثل: `Str_price = price.toString();` (CH4 ص8)."
+    },
+    {
+      "id": 21,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH4: أساسيات لغة JavaScript",
+      "question": "ماذا يعني محدد التكرار `{m, n}` في التعابير المنتظمة (`Regex`)؟",
+      "options": [
+        "تكرار `m` مرة فقط",
+        "على الأقل `m` تكرارات ولا يزيد عن `n` تكرارات",
+        "تكرار `m + n` مرة",
+        "أقل من `m` وأكثر من `n`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH4 ص27: `{n}` بالضبط `n`، `{m,}` على الأقل `m`، `{m, n}` بين `m` و`n`."
+    },
+    {
+      "id": 22,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "في نموذج كائن الوثيقة (`DOM`)، إلى ماذا تتحول العناصر (`elements`) والواصفات (`attributes`) على الترتيب؟",
+      "options": [
+        "خصائص (`properties`) ثم أغراض (`objects`)",
+        "أغراض (`objects`) ثم خصائص (`properties`)",
+        "مصفوفات ثم دوال",
+        "نصوص ثم أرقام"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH5 ص4: تكون العناصر أغراضاً (`objects`) وتكون واصفاتها خصائص (`properties`)."
+    },
+    {
+      "id": 23,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH5: التفاعل بين JavaScript وHTML",
+      "question": "أي حدث يُطلق عند **ترك** (فقدان التركيز عن) عنصر مثل `<input>` أو `<select>`؟",
+      "options": [
+        "`focus`",
+        "`blur`",
+        "`select`",
+        "`mouseout`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`blur` (`onblur`) عند ترك العنصر، و`focus` (`onfocus`) عند الانتقال إليه."
+    },
+    {
+      "id": 24,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH6: الوثائق الديناميكية مع JavaScript",
+      "question": "ما هي الخصائص الثلاث للواصفة `style` التي تحدد توضع العنصر في الوثيقة؟",
+      "options": [
+        "`width`, `height`, `color`",
+        "`position`, `left`, `top`",
+        "`margin`, `padding`, `border`",
+        "`visibility`, `display`, `float`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH6 ص4: يُحدد التوضع بالخصائص `position`, `left`, `top`."
+    },
+    {
+      "id": 25,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "أي محدد في `jQuery` يُحدد جميع **أزرار الراديو** وجميع **صناديق النص** في نموذج على الترتيب؟",
+      "options": [
+        "`$(\":radio\")` و `$(\":text\")`",
+        "`$(\"radio\")` و `$(\"text\")`",
+        "`$(\".radio\")` و `$(\".text\")`",
+        "`$(\"#radio\")` و `$(\"#text\")`"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق جدول CH7 ص10: `$(\":radio\")`، `$(\":checked\")`، `$(\":text\")`."
+    },
+    {
+      "id": 26,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH7: أساسيات jQuery",
+      "question": "ما الفرق بين `$(\"#container p\")` و `$(\"li > ul\")` في `jQuery`؟",
+      "options": [
+        "`#container p` يحدد الفقرات الموجودة تحت `#container` (بأي عمق)، و`li > ul` يحدد `ul` الموجودة تحت `li` (ابن مباشر)",
+        "`li > ul` يحدد كل `li`",
+        "لا فرق بين المسافة وعلامة `>`",
+        "كلاهما يحددان أول عنصر فقط"
+      ],
+      "correctIndex": 0,
+      "explanation": "جدول CH7 ص9: `#container p` للفقرات تحت `#container`، و`li > ul` للعناصر `ul` الأبناء المباشرين لـ `li`."
+    },
+    {
+      "id": 27,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "أي طريقة في `jQuery` تُستخدم لحذف صف (`class`) من العناصر المحددة؟",
+      "options": [
+        "`deleteClass()`",
+        "`removeClass()`",
+        "`clearClass()`",
+        "`dropClass()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`addClass` للإضافة، `removeClass` للحذف، `hasClass` للفحص، `toggleClass` للقلب."
+    },
+    {
+      "id": 28,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH8: الواصفات والأساليب في jQuery",
+      "question": "عند استدعاء `val(v)` على عنصر `<select>` في `jQuery`، ماذا يحدث؟",
+      "options": [
+        "يتم حذف القائمة",
+        "يتم تحديد الخيار `<option>` الموافق للقيمة `v`",
+        "يتم تغيير اسم القائمة إلى `v`",
+        "تُضاف قيمة جديدة للقائمة"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH8 ص6: مع `select` يُحدد الخيار الموافق، ومع `checkbox`/`radio` يُحدد العنصر الموافق."
+    },
+    {
+      "id": 29,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما الفرق بين `keydown` و `keypress` و `keyup` في جدول أحداث `jQuery` (CH9 ص14)؟",
+      "options": [
+        "`keydown` عند ضغط المفتاح، `keypress` عند ضغطه ورفعه، `keyup` عند رفعه",
+        "`keyup` عند ضغط المفتاح، `keydown` عند رفعه",
+        "جميعها تحدث عند رفع المفتاح فقط",
+        "`keypress` لأزرار الفأرة فقط"
+      ],
+      "correctIndex": 0,
+      "explanation": "جدول CH9 ص14."
+    },
+    {
+      "id": 30,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في `jQuery`، ما هي وظيفة الخاصية `event.timeStamp`؟",
+      "options": [
+        "نوع الحدث",
+        "الطابع الزمني (بالميلي ثانية) لحظة إنشاء الحدث",
+        "إحداثي الفأرة الأفقي",
+        "رمز المفتاح المضغوط"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH9 ص19: `timeStamp` هو الطابع الزمني بالميلي ثانية عند إنشاء الحدث."
+    },
+    {
+      "id": 31,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما الفرق بين `trigger(event)` و `triggerHandler(event)` في `jQuery` (CH9 ص21)؟",
+      "options": [
+        "`trigger` تطلق الحدث على كل عنصر مطابق، بينما `triggerHandler` تطلق جميع معالجات الأحداث المرتبطة على عنصر",
+        "`triggerHandler` تحذف الحدث",
+        "`trigger` تعمل مع `click` فقط",
+        "لا فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق جدول CH9 ص21."
+    },
+    {
+      "id": 32,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "ما هي وظيفة `fadeTo(speed, opacity, callback)` في `jQuery`؟",
+      "options": [
+        "إخفاء العنصر تماماً فقط",
+        "تغيير شفافية العناصر المحددة إلى قيمة شفافية محددة (`opacity`)",
+        "تغيير ارتفاع العنصر",
+        "إيقاف الحركة الحالية"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH9 ص35، تضبط الشفافية إلى قيمة محددة (مثل `0.5`)."
+    },
+    {
+      "id": 33,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH9: مهارات jQuery",
+      "question": "أي طريقة في `jQuery` تُوقف جميع الحركات (`animations`) الجارية حالياً على العناصر المحددة؟",
+      "options": [
+        "`pause()`",
+        "`stop()`",
+        "`end()`",
+        "`cancel()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`stop([clearQueue, gotoEnd])` توقف جميع الحركات الجارية حالياً (CH9 ص36)."
+    },
+    {
+      "id": 34,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في `jQuery AJAX`، أي وظيفة تُستخدم لضبط **الإعدادات العامة** (`global settings`) لطلبات `AJAX`؟",
+      "options": [
+        "`jQuery.ajax()`",
+        "`jQuery.ajaxSetup()`",
+        "`jQuery.ajaxConfig()`",
+        "`jQuery.ajaxStart()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH9 ص29: `jQuery.ajaxSetup(options)`."
+    },
+    {
+      "id": 35,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH9: مهارات jQuery",
+      "question": "في `jQuery UI`، ماذا يفعل التأثير `Puff`؟",
+      "options": [
+        "يهز العنصر أفقياً أو عمودياً",
+        "يدمج بين التكبير/التصغير والتلاشي (`Scale and fade out`)",
+        "يطوي العنصر كورقة",
+        "يفجّر العنصر إلى قطع"
+      ],
+      "correctIndex": 1,
+      "explanation": "جدول CH9 ص37: `Puff` = Scale + fade out، `Fold` = طي كورقة، `Shake` = هز، `Explode` = تفجير."
+    },
+    {
+      "id": 36,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي من عناصر التحكم `HTML Controls` التالية **لا يرفع أي حدث** (`None`) على المخدم؟",
+      "options": [
+        "`HtmlInputButton` و `HtmlAnchor`",
+        "`HtmlForm`, `HtmlTable`, `HtmlTableRow`, `HtmlTableCell`",
+        "`HtmlSelect` و `HtmlTextArea`",
+        "`HtmlInputCheckBox`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH10 ص10: عناصر النموذج والجدول الأربعة هذه لا ترفع أحداثاً (`None`)."
+    },
+    {
+      "id": 37,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هو الحدث الذي يرفعه عنصر `HtmlAnchor` (`<a>`) وعنصر `HtmlSelect` (`<select>`) في `HTML Controls` على الترتيب؟",
+      "options": [
+        "`ServerChange` ثم `ServerClick`",
+        "`ServerClick` ثم `ServerChange`",
+        "`None` لكليهما",
+        "`OnClick` ثم `OnChange`"
+      ],
+      "correctIndex": 1,
+      "explanation": "`HtmlAnchor` يرفع `ServerClick`، و`HtmlSelect` يرفع `ServerChange`."
+    },
+    {
+      "id": 38,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هي الواصفة الخاصة في `<asp:HyperLink>` التي تحدد عنوان الصفحة الهدف التي سينتقل إليها المستخدم؟",
+      "options": [
+        "`Href`",
+        "`NavigateUrl`",
+        "`ImageUrl`",
+        "`Action`"
+      ],
+      "correctIndex": 1,
+      "explanation": "في `HtmlAnchor` تُستخدم `Href`، أما في `<asp:HyperLink>` فتُستخدم `NavigateUrl` (CH10 ص26)."
+    },
+    {
+      "id": 39,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هي الخاصية في `<asp:RadioButton>` التي تربط عدة أزرار راديو معاً في مجموعة واحدة في `ASP.NET`؟",
+      "options": [
+        "`Name`",
+        "`GroupName`",
+        "`ID`",
+        "`SetName`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق جدول CH10 ص26، يملك `RadioButton` الخاصية `GroupName`."
+    },
+    {
+      "id": 40,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أي خاصية في `<asp:Button>` تحدد ما إذا كان النقر على الزر سيُفعّل عناصر التحقق من الصحة (`Validators`)؟",
+      "options": [
+        "`AutoPostBack`",
+        "`CausesValidation`",
+        "`EnableValidation`",
+        "`CheckValid`"
+      ],
+      "correctIndex": 1,
+      "explanation": "جدول CH10 ص26: `Button`, `LinkButton`, `ImageButton` تملك `CausesValidation`."
+    },
+    {
+      "id": 41,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "أيهما يُفضل لإظهار خرج مع التحكم بموضعه الدقيق داخل صفحة `ASP.NET`؟",
+      "options": [
+        "`Response.Write()`",
+        "عنصر التحكم `Label` عبر إسناد الخرج للخاصية `Text`",
+        "`document.write()`",
+        "`alert()`"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق CH10 ص27: للتحكم بموضع الإخراج يُفضل استخدام `Label` بدل `Response.Write`."
+    },
+    {
+      "id": 42,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH10: أساسيات ASP.NET 2013",
+      "question": "ما هي الأنماط الخمسة المقبولة للخاصية `Type` في عنصري `CompareValidator` و `RangeValidator`؟",
+      "options": [
+        "`String`, `Currency`, `Date`, `Double`, `Integer`",
+        "`int`, `float`, `bool`, `char`, `string`",
+        "`Text`, `Number`, `Email`, `URL`, `Date`",
+        "`Object`, `Array`, `List`, `Set`, `Map`"
+      ],
+      "correctIndex": 0,
+      "explanation": "جدول CH10 ص37."
+    },
+    {
+      "id": 43,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH11: إدارة الحالة",
+      "question": "متى تُحذف القيم المخزنة في `ViewState`؟",
+      "options": [
+        "بعد 20 دقيقة",
+        "عند مغادرة الصفحة والانتقال لصفحة أخرى",
+        "عند إغلاق الحاسوب فقط",
+        "لا تُحذف أبداً"
+      ],
+      "correctIndex": 1,
+      "explanation": "`ViewState` خاصة بنفس الصفحة وتُفقد بمجرد مغادرتها (الملخص ص13)."
+    },
+    {
+      "id": 44,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH11: إدارة الحالة",
+      "question": "أي أسلوب من أساليب إدارة الحالة يُستخدم للمحافظة على بيانات المستخدم **بين الجلسات المختلفة** (مثلاً عند عودته للموقع في اليوم التالي)؟",
+      "options": [
+        "`ViewState`",
+        "`Session Variables`",
+        "`Cookies`",
+        "`IsPostBack`"
+      ],
+      "correctIndex": 2,
+      "explanation": "`Cookies` تُخزن على جهاز المستخدم وتحفظ البيانات خلال الجلسة وبين الجلسات المختلفة (CH11 ص13)."
+    },
+    {
+      "id": 45,
+      "type": "mcq",
+      "difficulty": "سهل",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "في ربط البيانات مع قيمة وحيدة، أي مما يلي يُعدّ مصدراً صالحاً للربط؟",
+      "options": [
+        "قيمة خاصية (`<%# property %>`)",
+        "القيمة المعادة من طريقة (`<%# method() %>`)",
+        "نتيجة حساب تعبير (`<%# expression %>`)",
+        "جميع ما سبق صحيح"
+      ],
+      "correctIndex": 3,
+      "explanation": "وفق CH12 ص4، جميع الحالات الثلاث صالحة لربط قيمة وحيدة."
+    },
+    {
+      "id": 46,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "CH12: ربط عناصر التحكم مع البيانات",
+      "question": "ما الفرق بين طريقة الربط لعنصر **لا يدعم القوالب** وعنصر **يدعم القوالب** عند الربط مع قيم متعددة؟",
+      "options": [
+        "الذي لا يدعم القوالب تُسند الحقول لخصائصه (`DataTextField`)، والذي يدعم القوالب يُصرّح عن قالب لكل صف (`<ItemTemplate>`)",
+        "الذي يدعم القوالب لا يحتاج `DataBind()`",
+        "الذي لا يدعم القوالب يقبل قيمة وحيدة فقط",
+        "لا فرق بينهما"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق CH12 ص9."
+    },
+    {
+      "id": 47,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "ما هي وظيفة الغرض `SqlDataAdapter`؟",
+      "options": [
+        "يصل غرضاً من `SqlCommand` (أو أكثر) بغرض من `DataSet`",
+        "يفتح اتصالاً مباشراً للقراءة فقط مثل `DataReader`",
+        "يخزن سلسلة الاتصال في `Web.config`",
+        "يعرض البيانات كجدول على الصفحة"
+      ],
+      "correctIndex": 0,
+      "explanation": "وفق الملخص (ص16–17): يصل `SqlCommand` بـ `DataSet`."
+    },
+    {
+      "id": 48,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "متى نستدعي الطريقة `Update()` في `SqlDataAdapter`؟",
+      "options": [
+        "لملء `DataSet` بالبيانات من قاعدة البيانات",
+        "لعكس جميع التغييرات (`insert/update/delete`) التي أُجريت على `DataSet` إلى مصدر البيانات الموافق",
+        "لفتح الاتصال بقاعدة البيانات",
+        "لحذف قاعدة البيانات"
+      ],
+      "correctIndex": 1,
+      "explanation": "وفق الملخص (ص17): `Fill` للملء، و`Update` لاستدعاء أوامر الإدراج/التعديل/الحذف لكل تسجيلة متغيرة."
+    },
+    {
+      "id": 49,
+      "type": "mcq",
+      "difficulty": "متوسط",
+      "section": "قواعد البيانات (ADO.NET) وGlobal.asax",
+      "question": "أي من الأحداث التالية يُعدّ من أشهر أحداث التطبيق في ملف `Global.asax`؟",
+      "options": [
+        "`Application_Start` و `Session_Start`",
+        "`Page_Load` و `Page_Init`",
+        "`Button_Click` و `TextChanged`",
+        "`ajaxStart` و `ajaxStop`"
+      ],
+      "correctIndex": 0,
+      "explanation": "يُستخدم `Global.asax` (ملف وحيد للتطبيق) لمعالجة أحداث دورة حياة التطبيق والجلسات مثل `Application_Start` و`Application_End` و`Session_Start` و`Session_End`."
+    },
+    {
+      "id": 50,
+      "type": "true_false",
+      "difficulty": "سهل",
+      "section": "قواعد البيانات (ADO.NET)",
+      "question": "في `SqlDataSource`، يمكن معاينة عبارات `SQL` المولّدة في خصائص العنصر (`SelectQuery`, `InsertQuery`, `UpdateQuery`, `DeleteQuery`).",
+      "options": [
+        "صح",
+        "خطأ"
+      ],
+      "correctIndex": 0,
+      "explanation": "صح (الملخص ص15)."
+    }
+  ]
+}
