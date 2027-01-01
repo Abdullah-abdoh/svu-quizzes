@@ -4,15 +4,17 @@ const THEME_KEY = "quiz_platform_theme";
 let activeTab = "form-tab";
 let formQuestions = [];
 
-// === الوضع الليلي ===
+// === 1. الوضع الليلي ===
 const themeBtn = document.getElementById("btn-theme-toggle");
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem(THEME_KEY, theme);
-  themeBtn.textContent = theme === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+  if (themeBtn) {
+    themeBtn.textContent = theme === "dark" ? "☀️ نهاري" : "🌙 ليلي";
+  }
 }
 applyTheme(localStorage.getItem(THEME_KEY) || "light");
-themeBtn.addEventListener("click", () => {
+themeBtn?.addEventListener("click", () => {
   const next =
     document.documentElement.getAttribute("data-theme") === "dark"
       ? "light"
@@ -20,7 +22,7 @@ themeBtn.addEventListener("click", () => {
   applyTheme(next);
 });
 
-// === أدوات مساعدة ===
+// === 2. أدوات مساعدة ===
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -38,11 +40,35 @@ function utf8ToBase64(str) {
 
 function showStatus(elId, msg, isOk) {
   const el = document.getElementById(elId);
+  if (!el) return;
   el.textContent = msg;
   el.className = `status-banner ${isOk ? "ok" : "err"}`;
 }
 
-// === تحميل قائمة المواد والملفات الحالية من manifest.json ===
+// === 3. إعدادات GitHub ===
+const savedGh = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || "{}");
+if (savedGh.owner) document.getElementById("gh-owner").value = savedGh.owner;
+if (savedGh.repo) document.getElementById("gh-repo").value = savedGh.repo;
+if (savedGh.branch) document.getElementById("gh-branch").value = savedGh.branch;
+if (savedGh.token) document.getElementById("gh-token").value = savedGh.token;
+
+function getGhConfig() {
+  return {
+    owner: document.getElementById("gh-owner").value.trim(),
+    repo: document.getElementById("gh-repo").value.trim(),
+    branch: document.getElementById("gh-branch").value.trim() || "main",
+    token: document.getElementById("gh-token").value.trim(),
+  };
+}
+
+document.getElementById("btn-save-gh").addEventListener("click", () => {
+  localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(getGhConfig()));
+  showStatus("gh-save-status", "✅ تم حفظ إعدادات GitHub في متصفحك فقط.", true);
+  loadGitHubFolders();
+  loadManagerFolders();
+});
+
+// === 4. تحميل قائمة المواد الحالية (من manifest.json ثم GitHub) ===
 async function loadManifestOptions() {
   try {
     const res = await fetch(`./data/manifest.json?t=${Date.now()}`, {
@@ -52,53 +78,52 @@ async function loadManifestOptions() {
     const manifest = await res.json();
 
     const datalist = document.getElementById("subject-slug");
-    const deleteSelect = document.getElementById("delete-file-select");
     datalist.innerHTML = `<option value="">-- اختر مجلد المادة --</option>`;
-    deleteSelect.innerHTML = `<option value="">-- اختر محاضرة للحذف --</option>`;
 
     (manifest.subjects || []).forEach((subject) => {
       const optSub = document.createElement("option");
       optSub.value = subject.id;
       optSub.textContent = `${subject.id} — ${subject.title}`;
       datalist.appendChild(optSub);
-
-      const group = document.createElement("optgroup");
-      group.label = `${subject.title} (${subject.id})`;
-
-      (subject.lectures || []).forEach((lec) => {
-        const cleanPath = lec.file.replace(/^\.\//, "");
-        const opt = document.createElement("option");
-        opt.value = cleanPath;
-        opt.textContent = `${lec.title} (${cleanPath.split("/").pop()})`;
-        group.appendChild(opt);
-      });
-
-      if (subject.examsFile) {
-        const cleanExam = subject.examsFile.replace(/^\.\//, "");
-        const opt = document.createElement("option");
-        opt.value = cleanExam;
-        opt.textContent = `ملف النماذج الامتحانية (exams.json)`;
-        group.appendChild(opt);
-      }
-
-      if (group.children.length > 0) {
-        deleteSelect.appendChild(group);
-      }
     });
   } catch (err) {
     console.warn("لم يتم العثور على manifest.json حالياً:", err);
   }
 }
 
-document
-  .getElementById("delete-file-select")
-  .addEventListener("change", (e) => {
-    if (e.target.value) {
-      document.getElementById("delete-custom-path").value = e.target.value;
-    }
-  });
+async function loadGitHubFolders() {
+  const { owner, repo, branch, token } = getGhConfig();
+  if (!owner || !repo) return;
 
-// === التبديل بين التبويبات ===
+  const datalist = document.getElementById("subject-slug");
+  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data?ref=${branch}`;
+  const headers = { Accept: "application/vnd.github+json" };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  try {
+    const res = await fetch(apiUrl, { headers, cache: "no-store" });
+    if (!res.ok) return;
+    const items = await res.json();
+    if (!Array.isArray(items)) return;
+
+    const existingValues = new Set([...datalist.options].map((o) => o.value));
+
+    items
+      .filter((item) => item.type === "dir" && !item.name.startsWith("."))
+      .forEach((dir) => {
+        if (!existingValues.has(dir.name)) {
+          const opt = document.createElement("option");
+          opt.value = dir.name;
+          opt.textContent = `${dir.name} (من GitHub)`;
+          datalist.appendChild(opt);
+        }
+      });
+  } catch (err) {
+    console.warn("تعذر جلب المجلدات من GitHub:", err);
+  }
+}
+
+// === 5. التبديل بين التبويبات ===
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     activeTab = btn.dataset.tab;
@@ -112,7 +137,7 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
   });
 });
 
-// === الفورم: إضافة سؤال ===
+// === 6. الفورم: إضافة سؤال ===
 document.getElementById("btn-add-question").addEventListener("click", () => {
   const question = document.getElementById("q-text").value.trim();
   const code = document.getElementById("q-code").value.trim() || null;
@@ -124,8 +149,9 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
   );
   const explanation = document.getElementById("q-exp").value.trim();
 
-  if (!question)
+  if (!question) {
     return showStatus("action-status", "الرجاء كتابة نص السؤال أولاً.", false);
+  }
   if (options.some((o) => !o)) {
     return showStatus(
       "action-status",
@@ -184,7 +210,7 @@ function renderFormList() {
   });
 }
 
-// === JSON: رفع وفحص ===
+// === 7. JSON: رفع وفحص وبناء الملف النهائي ===
 document.getElementById("json-file-input").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -248,20 +274,20 @@ function buildFinalPayload() {
         document.getElementById("file-name").value.replace(/\.json$/i, ""),
       questions: formQuestions,
     };
-  } else {
-    const parsed = validateJsonBox();
-    if (!parsed) {
-      showStatus("action-status", "أصلح خطأ الـ JSON أولاً.", false);
-      return null;
-    }
-    if (Array.isArray(parsed) && title) {
-      return { title, questions: parsed };
-    }
-    return parsed;
   }
+
+  const parsed = validateJsonBox();
+  if (!parsed) {
+    showStatus("action-status", "أصلح خطأ الـ JSON أولاً.", false);
+    return null;
+  }
+  if (Array.isArray(parsed) && title) {
+    return { title, questions: parsed };
+  }
+  return parsed;
 }
 
-// === تحميل JSON محلياً ===
+// === 8. تحميل JSON محلياً ===
 document.getElementById("btn-download-json").addEventListener("click", () => {
   const payload = buildFinalPayload();
   if (!payload) return;
@@ -289,28 +315,7 @@ document.getElementById("btn-download-json").addEventListener("click", () => {
   );
 });
 
-// === إعدادات GitHub ===
-const savedGh = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || "{}");
-if (savedGh.owner) document.getElementById("gh-owner").value = savedGh.owner;
-if (savedGh.repo) document.getElementById("gh-repo").value = savedGh.repo;
-if (savedGh.branch) document.getElementById("gh-branch").value = savedGh.branch;
-if (savedGh.token) document.getElementById("gh-token").value = savedGh.token;
-
-function getGhConfig() {
-  return {
-    owner: document.getElementById("gh-owner").value.trim(),
-    repo: document.getElementById("gh-repo").value.trim(),
-    branch: document.getElementById("gh-branch").value.trim() || "main",
-    token: document.getElementById("gh-token").value.trim(),
-  };
-}
-
-document.getElementById("btn-save-gh").addEventListener("click", () => {
-  localStorage.setItem(GH_CONFIG_KEY, JSON.stringify(getGhConfig()));
-  showStatus("gh-save-status", "✅ تم حفظ إعدادات GitHub في متصفحك فقط.", true);
-});
-
-// === النشر المباشر على GitHub ===
+// === 9. النشر المباشر على GitHub ===
 document
   .getElementById("btn-publish-github")
   .addEventListener("click", async () => {
@@ -375,14 +380,15 @@ document
         `✅ تم نشر ${filePath} بنجاح! خلال ~30 ثانية سيحدّث GitHub Actions الموقع تلقائياً.`,
         true,
       );
+      loadManagerFolders();
     } catch (err) {
       showStatus("action-status", `❌ ${err.message}`, false);
     }
   });
 
-// === الحذف المباشر من GitHub ===
+// === 10. إنشاء مجلد مادة جديدة (عبر meta.json) ===
 document
-  .getElementById("btn-delete-github")
+  .getElementById("btn-create-subject")
   .addEventListener("click", async () => {
     try {
       const { owner, repo, branch, token } = getGhConfig();
@@ -392,26 +398,34 @@ document
         );
       }
 
-      let filePath = document.getElementById("delete-custom-path").value.trim();
-      if (!filePath) {
-        filePath = document.getElementById("delete-file-select").value.trim();
-      }
-      filePath = filePath.replace(/^\.?\//, "");
+      const rawSlug = document
+        .getElementById("new-sub-slug")
+        .value.trim()
+        .toLowerCase();
+      const title = document.getElementById("new-sub-title").value.trim();
+      const icon = document.getElementById("new-sub-icon").value.trim() || "📘";
+      const subtitle =
+        document.getElementById("new-sub-subtitle").value.trim() ||
+        "اختبارات أتمتة حسب المحاضرات مع نماذج امتحانية";
 
-      if (!filePath) {
-        throw new Error("اختر محاضرة أو اكتب مسار الملف المراد حذفه.");
+      if (!rawSlug || !title) {
+        throw new Error("الرجاء كتابة اسم المجلد واسم المادة.");
       }
-      if (!filePath.startsWith("data/") || filePath.includes("..")) {
+      if (!/^[a-z0-9-_]+$/.test(rawSlug)) {
         throw new Error(
-          "لأمان الموقع، يُسمح فقط بحذف الملفات الموجودة داخل مجلد data/ .",
+          "اسم المجلد يجب أن يحتوي فقط على أحرف إنكليزية وأرقام وشرطة (- أو _) بدون مسافات.",
         );
       }
 
-      const ok = confirm(
-        `هل أنت متأكد تماماً من حذف الملف:\n${filePath}\nمن المستودع؟`,
-      );
-      if (!ok) return;
+      const metaPayload = {
+        title,
+        subtitle,
+        icon,
+        randomExamCount: 50,
+        examDurationMinutes: 60,
+      };
 
+      const filePath = `data/${rawSlug}/meta.json`;
       const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
       const headers = {
         Authorization: `Bearer ${token}`,
@@ -420,397 +434,341 @@ document
       };
 
       showStatus(
-        "delete-status",
-        "⏳ جاري التحقق من الملف وحذفه من GitHub...",
+        "create-sub-status",
+        "⏳ جاري إنشاء المجلد على GitHub...",
         true,
       );
 
       const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
-      if (!checkRes.ok) {
-        throw new Error("الملف غير موجود في المستودع أو المسار غير صحيح.");
+      if (checkRes.ok) {
+        throw new Error(`المجلد data/${rawSlug} موجود مسبقاً!`);
       }
-      const existing = await checkRes.json();
 
-      const delRes = await fetch(apiUrl, {
-        method: "DELETE",
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
         headers,
         body: JSON.stringify({
-          message: `Delete ${filePath} via Admin Panel`,
-          sha: existing.sha,
+          message: `Create subject folder ${rawSlug} via Admin Panel`,
+          content: utf8ToBase64(JSON.stringify(metaPayload, null, 2)),
           branch,
         }),
       });
 
-      if (!delRes.ok) {
-        const errData = await delRes.json();
-        throw new Error(errData.message || `HTTP ${delRes.status}`);
+      if (!putRes.ok) {
+        const errData = await putRes.json();
+        throw new Error(errData.message || `HTTP ${putRes.status}`);
       }
 
-      const selectEl = document.getElementById("delete-file-select");
-      [...selectEl.options].forEach((opt) => {
-        if (opt.value === filePath) opt.remove();
-      });
-      document.getElementById("delete-custom-path").value = "";
+      const datalist = document.getElementById("subject-slug");
+      const opt = document.createElement("option");
+      opt.value = rawSlug;
+      opt.textContent = title;
+      datalist.appendChild(opt);
+      datalist.value = rawSlug;
+
+      document.getElementById("new-sub-slug").value = "";
+      document.getElementById("new-sub-title").value = "";
 
       showStatus(
-        "delete-status",
-        `✅ تم حذف ${filePath} بنجاح! خلال ~30 ثانية سيزيله GitHub Actions من الموقع تلقائياً.`,
+        "create-sub-status",
+        `✅ تم إنشاء المجلد ${rawSlug} بنجاح وتم تحديده بالأسفل! سيظهر بالموقع خلال ~30 ثانية.`,
         true,
       );
+      loadManagerFolders();
     } catch (err) {
-      showStatus("delete-status", `❌ ${err.message}`, false);
+      showStatus("create-sub-status", `❌ ${err.message}`, false);
     }
   });
 
-// === جلب المجلدات مباشرة من GitHub ودمجها مع القائمة ===
-async function loadGitHubFolders() {
-  const { owner, repo, branch, token } = getGhConfig();
-  if (!owner || !repo) return;
+// === 11. إدارة المجلدات والملفات (حذف / تعديل اسم عبر Git Trees API) ===
+const mgrEls = {
+  folderSelect: document.getElementById("mgr-folder-select"),
+  refreshBtn: document.getElementById("mgr-refresh-btn"),
+  actionsBox: document.getElementById("mgr-folder-actions"),
+  renameInput: document.getElementById("mgr-rename-input"),
+  renameBtn: document.getElementById("mgr-rename-btn"),
+  filesCount: document.getElementById("mgr-files-count"),
+  selectAll: document.getElementById("mgr-select-all"),
+  filesList: document.getElementById("mgr-files-list"),
+  deleteFilesBtn: document.getElementById("mgr-delete-files-btn"),
+  deleteFolderBtn: document.getElementById("mgr-delete-folder-btn"),
+  status: document.getElementById("mgr-status"),
+};
 
-  const datalist = document.getElementById("subject-slug");
-  const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/data?ref=${branch}`;
-  const headers = { Accept: "application/vnd.github+json" };
-  if (token) headers.Authorization = `Bearer ${token}`;
+let cachedBlobs = [];
 
+function setMgrStatus(msg, color = "#94a3b8") {
+  if (!mgrEls.status) return;
+  mgrEls.status.style.color = color;
+  mgrEls.status.textContent = msg;
+}
+
+async function ghTreeFetch(url, token, options = {}) {
+  const res = await fetch(url, {
+    ...options,
+    headers: {
+      Accept: "application/vnd.github+json",
+      ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      "Content-Type": "application/json",
+      ...(options.headers || {}),
+    },
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({}));
+    throw new Error(err.message || `HTTP ${res.status}`);
+  }
+  return res.json();
+}
+
+async function getFullTree({ owner, repo, branch, token }) {
+  const ref = await ghTreeFetch(
+    `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${branch}`,
+    token,
+  );
+  const commitSha = ref.object.sha;
+  const commit = await ghTreeFetch(
+    `https://api.github.com/repos/${owner}/${repo}/git/commits/${commitSha}`,
+    token,
+  );
+  const baseTreeSha = commit.tree.sha;
+  const treeData = await ghTreeFetch(
+    `https://api.github.com/repos/${owner}/${repo}/git/trees/${baseTreeSha}?recursive=1`,
+    token,
+  );
+  return { commitSha, baseTreeSha, tree: treeData.tree };
+}
+
+async function commitTreeChanges(
+  cfg,
+  { commitSha, baseTreeSha },
+  treeUpdates,
+  message,
+) {
+  const newTree = await ghTreeFetch(
+    `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/trees`,
+    cfg.token,
+    {
+      method: "POST",
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeUpdates }),
+    },
+  );
+  const newCommit = await ghTreeFetch(
+    `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/commits`,
+    cfg.token,
+    {
+      method: "POST",
+      body: JSON.stringify({ message, tree: newTree.sha, parents: [commitSha] }),
+    },
+  );
+  await ghTreeFetch(
+    `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/refs/heads/${cfg.branch}`,
+    cfg.token,
+    {
+      method: "PATCH",
+      body: JSON.stringify({ sha: newCommit.sha }),
+    },
+  );
+}
+
+async function loadManagerFolders() {
+  if (!mgrEls.folderSelect) return;
+  const cfg = getGhConfig();
+  if (!cfg.owner || !cfg.repo || !cfg.token) {
+    setMgrStatus("أدخل إعدادات GitHub والـ Token أولاً ثم اضغط تحديث.", "#f59e0b");
+    return;
+  }
   try {
-    const res = await fetch(apiUrl, { headers, cache: "no-store" });
-    if (!res.ok) return;
-    const items = await res.json();
-    if (!Array.isArray(items)) return;
+    setMgrStatus("⏳ جاري جلب المجلدات...", "#38bdf8");
+    const { tree } = await getFullTree(cfg);
+    cachedBlobs = tree.filter(
+      (item) =>
+        item.type === "blob" &&
+        item.path.startsWith("data/") &&
+        item.path.split("/").length > 2,
+    );
 
-    const existingValues = new Set([...datalist.options].map((o) => o.value));
+    const folders = [...new Set(cachedBlobs.map((b) => b.path.split("/")[1]))].sort();
 
-    items
-      .filter((item) => item.type === "dir" && !item.name.startsWith("."))
-      .forEach((dir) => {
-        if (!existingValues.has(dir.name)) {
-          const opt = document.createElement("option");
-          opt.value = dir.name;
-          opt.textContent = `${dir.name} (من GitHub)`;
-          datalist.appendChild(opt);
-        }
-      });
-  } catch (err) {
-    console.warn("تعذر جلب المجلدات من GitHub:", err);
+    mgrEls.folderSelect.innerHTML =
+      `<option value="">-- اختر مجلداً (${folders.length}) --</option>` +
+      folders.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
+
+    mgrEls.actionsBox.style.display = "none";
+    setMgrStatus("✅ تم تحديث القائمة.", "#22c55e");
+  } catch (e) {
+    setMgrStatus(`❌ خطأ في الجلب: ${e.message}`, "#ef4444");
   }
 }
 
-// === إنشاء مجلد مادة جديدة (عبر إنشاء meta.json بداخله) ===
-document.getElementById("btn-create-subject").addEventListener("click", async () => {
-  try {
-    const { owner, repo, branch, token } = getGhConfig();
-    if (!owner || !repo || !token) {
-      throw new Error("أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.");
-    }
-
-    const rawSlug = document.getElementById("new-sub-slug").value.trim().toLowerCase();
-    const title = document.getElementById("new-sub-title").value.trim();
-    const icon = document.getElementById("new-sub-icon").value.trim() || "📘";
-    const subtitle =
-      document.getElementById("new-sub-subtitle").value.trim() ||
-      "اختبارات أتمتة حسب المحاضرات مع نماذج امتحانية";
-
-    if (!rawSlug || !title) {
-      throw new Error("الرجاء كتابة اسم المجلد واسم المادة.");
-    }
-    if (!/^[a-z0-9-_]+$/.test(rawSlug)) {
-      throw new Error("اسم المجلد يجب أن يحتوي فقط على أحرف إنكليزية وأرقام وشرطة (- أو _) بدون مسافات.");
-    }
-
-    const metaPayload = {
-      title,
-      subtitle,
-      icon,
-      randomExamCount: 50,
-      examDurationMinutes: 60,
-    };
-
-    const filePath = `data/${rawSlug}/meta.json`;
-    const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${filePath}`;
-    const headers = {
-      Authorization: `Bearer ${token}`,
-      Accept: "application/vnd.github+json",
-      "Content-Type": "application/json",
-    };
-
-    showStatus("create-sub-status", "⏳ جاري إنشاء المجلد على GitHub...", true);
-
-    // التحقق من عدم وجود المجلد مسبقاً
-    const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
-    if (checkRes.ok) {
-      throw new Error(`المجلد data/${rawSlug} موجود مسبقاً!`);
-    }
-
-    const putRes = await fetch(apiUrl, {
-      method: "PUT",
-      headers,
-      body: JSON.stringify({
-        message: `Create subject folder ${rawSlug} via Admin Panel`,
-        content: utf8ToBase64(JSON.stringify(metaPayload, null, 2)),
-        branch,
-      }),
-    });
-
-    if (!putRes.ok) {
-      const errData = await putRes.json();
-      throw new Error(errData.message || `HTTP ${putRes.status}`);
-    }
-
-    // إضافته فوراً للقائمة وتحديده جاهزاً لرفع المحاضرات
-    const datalist = document.getElementById("subject-slug");
-    const opt = document.createElement("option");
-    opt.value = rawSlug;
-    opt.textContent = title;
-    datalist.appendChild(opt);
-    document.getElementById("subject-slug").value = rawSlug;
-
-    document.getElementById("new-sub-slug").value = "";
-    document.getElementById("new-sub-title").value = "";
-
-    showStatus(
-      "create-sub-status",
-      `✅ تم إنشاء المجلد ${rawSlug} بنجاح وتم تحديده بالأسفل! سيظهر بالموقع خلال ~30 ثانية.`,
-      true
-    );
-  } catch (err) {
-    showStatus("create-sub-status", `❌ ${err.message}`, false);
+function renderManagerFiles(folder) {
+  if (!folder) {
+    mgrEls.actionsBox.style.display = "none";
+    return;
   }
-});
+  const prefix = `data/${folder}/`;
+  const files = cachedBlobs.filter((b) => b.path.startsWith(prefix));
+  mgrEls.filesCount.textContent = files.length;
+  mgrEls.renameInput.value = folder;
+  mgrEls.selectAll.checked = false;
 
-// تحديث المجلدات تلقائياً عند حفظ إعدادات GitHub أيضاً
-document.getElementById("btn-save-gh").addEventListener("click", loadGitHubFolders);
-
-// تحميل القوائم عند فتح الصفحة
-loadManifestOptions().then(loadGitHubFolders);
-
-(() => {
-  // عدّل هذه الدالة إذا كان اسم مفتاح التوكن أو معرف الـ input مختلفاً عندك
-  function getRepoConfig() {
-    const tokenInput = document.querySelector("#github-token, #gh-token, #token");
-    const token = (tokenInput?.value || localStorage.getItem("github_token") || localStorage.getItem("gh_token") || "").trim();
-    return {
-      owner: "abdullah-abdoh",
-      repo: "svu-quizzes",
-      branch: "main",
-      token
-    };
-  }
-
-  const els = {
-    folderSelect: document.getElementById("mgr-folder-select"),
-    refreshBtn: document.getElementById("mgr-refresh-btn"),
-    actionsBox: document.getElementById("mgr-folder-actions"),
-    renameInput: document.getElementById("mgr-rename-input"),
-    renameBtn: document.getElementById("mgr-rename-btn"),
-    filesCount: document.getElementById("mgr-files-count"),
-    selectAll: document.getElementById("mgr-select-all"),
-    filesList: document.getElementById("mgr-files-list"),
-    deleteFilesBtn: document.getElementById("mgr-delete-files-btn"),
-    deleteFolderBtn: document.getElementById("mgr-delete-folder-btn"),
-    status: document.getElementById("mgr-status")
-  };
-
-  if (!els.folderSelect) return;
-
-  function setStatus(msg, color = "#94a3b8") {
-    els.status.style.color = color;
-    els.status.textContent = msg;
-  }
-
-  async function ghFetch(url, token, options = {}) {
-    const res = await fetch(url, {
-      ...options,
-      headers: {
-        Accept: "application/vnd.github+json",
-        ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        "Content-Type": "application/json",
-        ...(options.headers || {})
-      }
-    });
-    if (!res.ok) {
-      const err = await res.json().catch(() => ({}));
-      throw new Error(err.message || `HTTP ${res.status}`);
-    }
-    return res.json();
-  }
-
-  // جلب شجرة الفرع الحالية
-  async function getFullTree({ owner, repo, branch, token }) {
-    const ref = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${branch}`, token);
-    const commitSha = ref.object.sha;
-    const commit = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/commits/${commitSha}`, token);
-    const baseTreeSha = commit.tree.sha;
-    const treeData = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${baseTreeSha}?recursive=1`, token);
-    return { commitSha, baseTreeSha, tree: treeData.tree };
-  }
-
-  // تنفيذ تعديل Tree بـ Commit واحد
-  async function commitTreeChanges(cfg, { commitSha, baseTreeSha }, treeUpdates, message) {
-    const newTree = await ghFetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/trees`, cfg.token, {
-      method: "POST",
-      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeUpdates })
-    });
-    const newCommit = await ghFetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/commits`, cfg.token, {
-      method: "POST",
-      body: JSON.stringify({ message, tree: newTree.sha, parents: [commitSha] })
-    });
-    await ghFetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/refs/heads/${cfg.branch}`, cfg.token, {
-      method: "PATCH",
-      body: JSON.stringify({ sha: newCommit.sha })
-    });
-  }
-
-  let cachedBlobs = [];
-
-  // 1. تحميل المجلدات داخل data/
-  async function loadFolders() {
-    const cfg = getRepoConfig();
-    if (!cfg.token) {
-      setStatus("أدخل الـ GitHub Token أولاً ثم اضغط تحديث.", "#f59e0b");
-      return;
-    }
-    try {
-      setStatus("⏳ جاري جلب المجلدات...", "#38bdf8");
-      const { tree } = await getFullTree(cfg);
-      cachedBlobs = tree.filter(item => item.type === "blob" && item.path.startsWith("data/"));
-
-      const folders = [...new Set(
-        cachedBlobs
-          .map(b => b.path.split("/")[1])
-          .filter(Boolean)
-      )].sort();
-
-      els.folderSelect.innerHTML = `<option value="">-- اختر مجلداً (${folders.length}) --</option>` +
-        folders.map(f => `<option value="${f}">${f}</option>`).join("");
-
-      els.actionsBox.style.display = "none";
-      setStatus("✅ تم تحديث القائمة.", "#22c55e");
-    } catch (e) {
-      setStatus(`❌ خطأ في الجلب: ${e.message}`, "#ef4444");
-    }
-  }
-
-  // 2. عرض الملفات داخل المجلد المختار
-  function renderFiles(folder) {
-    if (!folder) {
-      els.actionsBox.style.display = "none";
-      return;
-    }
-    const prefix = `data/${folder}/`;
-    const files = cachedBlobs.filter(b => b.path.startsWith(prefix));
-    els.filesCount.textContent = files.length;
-    els.renameInput.value = folder;
-    els.selectAll.checked = false;
-
-    els.filesList.innerHTML = files.map(f => {
+  mgrEls.filesList.innerHTML = files
+    .map((f) => {
       const rel = f.path.slice(prefix.length);
       return `
         <label style="display: flex; align-items: center; gap: 8px; color: #e2e8f0; cursor: pointer; padding: 4px 6px; border-radius: 4px;">
-          <input type="checkbox" class="mgr-file-cb" value="${f.path}" />
-          <span dir="ltr" style="font-family: monospace; font-size: 0.9rem;">${rel}</span>
+          <input type="checkbox" class="mgr-file-cb" value="${escapeHtml(f.path)}" />
+          <span dir="ltr" style="font-family: monospace; font-size: 0.9rem;">${escapeHtml(rel)}</span>
         </label>`;
-    }).join("");
+    })
+    .join("");
 
-    els.actionsBox.style.display = "block";
-    setStatus("");
+  mgrEls.actionsBox.style.display = "block";
+  setMgrStatus("");
+}
+
+async function deleteSelectedFiles() {
+  const cfg = getGhConfig();
+  const folder = mgrEls.folderSelect.value;
+  const selected = [...document.querySelectorAll(".mgr-file-cb:checked")].map(
+    (cb) => cb.value,
+  );
+
+  if (!selected.length) return setMgrStatus("اختر ملفاً واحداً على الأقل.", "#f59e0b");
+  if (!confirm(`هل أنت متأكد من حذف ${selected.length} ملف(ات) من مجلد ${folder}؟`)) return;
+
+  try {
+    setMgrStatus("⏳ جاري حذف الملفات...", "#38bdf8");
+    const treeInfo = await getFullTree(cfg);
+    const updates = selected.map((path) => ({
+      path,
+      mode: "100644",
+      type: "blob",
+      sha: null,
+    }));
+    await commitTreeChanges(
+      cfg,
+      treeInfo,
+      updates,
+      `Delete ${selected.length} file(s) from data/${folder}`,
+    );
+    await loadManagerFolders();
+    if ([...mgrEls.folderSelect.options].some((o) => o.value === folder)) {
+      mgrEls.folderSelect.value = folder;
+      renderManagerFiles(folder);
+    }
+    setMgrStatus("✅ تم حذف الملفات المحددة بنجاح (بـ Commit واحد).", "#22c55e");
+  } catch (e) {
+    setMgrStatus(`❌ فشل الحذف: ${e.message}`, "#ef4444");
+  }
+}
+
+async function deleteWholeFolder() {
+  const cfg = getGhConfig();
+  const folder = mgrEls.folderSelect.value;
+  if (!folder) return;
+  if (
+    !confirm(
+      `⚠️ تحذير: سيتم حذف المجلد "data/${folder}" بالكامل مع جميع ملفاته!\nهل أنت متأكد؟`,
+    )
+  ) {
+    return;
   }
 
-  // 3. حذف الملفات المحددة
-  async function deleteSelectedFiles() {
-    const cfg = getRepoConfig();
-    const folder = els.folderSelect.value;
-    const selected = [...document.querySelectorAll(".mgr-file-cb:checked")].map(cb => cb.value);
+  try {
+    setMgrStatus(`⏳ جاري حذف المجلد ${folder}...`, "#38bdf8");
+    const treeInfo = await getFullTree(cfg);
+    const prefix = `data/${folder}/`;
+    const targets = treeInfo.tree.filter(
+      (item) => item.type === "blob" && item.path.startsWith(prefix),
+    );
+    if (!targets.length) return setMgrStatus("المجلد فارغ أو غير موجود.", "#f59e0b");
 
-    if (!selected.length) return setStatus("اختر ملفاً واحداً على الأقل.", "#f59e0b");
-    if (!confirm(`هل أنت متأكد من حذف ${selected.length} ملف(ات) من مجلد ${folder}؟`)) return;
-
-    try {
-      setStatus("⏳ جاري حذف الملفات...", "#38bdf8");
-      const treeInfo = await getFullTree(cfg);
-      const updates = selected.map(path => ({ path, mode: "100644", type: "blob", sha: null }));
-      await commitTreeChanges(cfg, treeInfo, updates, `Delete ${selected.length} file(s) from data/${folder}`);
-      await loadFolders();
-      if ([...els.folderSelect.options].some(o => o.value === folder)) {
-        els.folderSelect.value = folder;
-        renderFiles(folder);
-      }
-      setStatus("✅ تم حذف الملفات المحددة بنجاح (بـ Commit واحد).", "#22c55e");
-    } catch (e) {
-      setStatus(`❌ فشل الحذف: ${e.message}`, "#ef4444");
-    }
+    const updates = targets.map((t) => ({
+      path: t.path,
+      mode: t.mode,
+      type: "blob",
+      sha: null,
+    }));
+    await commitTreeChanges(
+      cfg,
+      treeInfo,
+      updates,
+      `Delete entire folder data/${folder}`,
+    );
+    await loadManagerFolders();
+    setMgrStatus(`✅ تم حذف المجلد ${folder} بالكامل بنجاح.`, "#22c55e");
+  } catch (e) {
+    setMgrStatus(`❌ فشل حذف المجلد: ${e.message}`, "#ef4444");
   }
+}
 
-  // 4. حذف المجلد بالكامل
-  async function deleteWholeFolder() {
-    const cfg = getRepoConfig();
-    const folder = els.folderSelect.value;
-    if (!folder) return;
-    if (!confirm(`⚠️ تحذير: سيتم حذف المجلد "data/${folder}" بالكامل مع جميع ملفاته!\nهل أنت متأكد؟`)) return;
+async function renameFolder() {
+  const cfg = getGhConfig();
+  const oldFolder = mgrEls.folderSelect.value;
+  const newFolder = mgrEls.renameInput.value.trim();
 
-    try {
-      setStatus(`⏳ جاري حذف المجلد ${folder}...`, "#38bdf8");
-      const treeInfo = await getFullTree(cfg);
-      const prefix = `data/${folder}/`;
-      const targets = treeInfo.tree.filter(item => item.type === "blob" && item.path.startsWith(prefix));
-      if (!targets.length) return setStatus("المجلد فارغ أو غير موجود.", "#f59e0b");
-
-      const updates = targets.map(t => ({ path: t.path, mode: t.mode, type: "blob", sha: null }));
-      await commitTreeChanges(cfg, treeInfo, updates, `Delete entire folder data/${folder}`);
-      await loadFolders();
-      setStatus(`✅ تم حذف المجلد ${folder} بالكامل بنجاح.`, "#22c55e");
-    } catch (e) {
-      setStatus(`❌ فشل حذف المجلد: ${e.message}`, "#ef4444");
-    }
+  if (!oldFolder || !newFolder || newFolder === oldFolder) return;
+  if (!/^[a-zA-Z0-9_-]+$/.test(newFolder)) {
+    return setMgrStatus(
+      "❌ الاسم يجب أن يحتوي فقط على أحرف إنكليزية وأرقام و - أو _ بدون فراغات.",
+      "#ef4444",
+    );
   }
-
-  // 5. تعديل اسم المجلد
-  async function renameFolder() {
-    const cfg = getRepoConfig();
-    const oldFolder = els.folderSelect.value;
-    const newFolder = els.renameInput.value.trim();
-
-    if (!oldFolder || !newFolder || newFolder === oldFolder) return;
-    if (!/^[a-zA-Z0-9_-]+$/.test(newFolder)) {
-      return setStatus("❌ الاسم يجب أن يحتوي فقط على أحرف إنكليزية وأرقام و - أو _ بدون فراغات.", "#ef4444");
-    }
-    if ([...els.folderSelect.options].some(o => o.value === newFolder)) {
-      return setStatus("❌ يوجد مجلد بهذا الاسم بالفعل.", "#ef4444");
-    }
-    if (!confirm(`تغيير اسم المجلد من "${oldFolder}" إلى "${newFolder}"؟`)) return;
-
-    try {
-      setStatus("⏳ جاري إعادة تسمية المجلد...", "#38bdf8");
-      const treeInfo = await getFullTree(cfg);
-      const oldPrefix = `data/${oldFolder}/`;
-      const newPrefix = `data/${newFolder}/`;
-      const targets = treeInfo.tree.filter(item => item.type === "blob" && item.path.startsWith(oldPrefix));
-
-      const updates = [];
-      for (const t of targets) {
-        updates.push({ path: newPrefix + t.path.slice(oldPrefix.length), mode: t.mode, type: "blob", sha: t.sha });
-        updates.push({ path: t.path, mode: t.mode, type: "blob", sha: null });
-      }
-
-      await commitTreeChanges(cfg, treeInfo, updates, `Rename folder data/${oldFolder} -> data/${newFolder}`);
-      await loadFolders();
-      els.folderSelect.value = newFolder;
-      renderFiles(newFolder);
-      setStatus(`✅ تم تغيير اسم المجلد إلى ${newFolder} بنجاح.`, "#22c55e");
-    } catch (e) {
-      setStatus(`❌ فشل تعديل الاسم: ${e.message}`, "#ef4444");
-    }
+  if ([...mgrEls.folderSelect.options].some((o) => o.value === newFolder)) {
+    return setMgrStatus("❌ يوجد مجلد بهذا الاسم بالفعل.", "#ef4444");
   }
+  if (!confirm(`تغيير اسم المجلد من "${oldFolder}" إلى "${newFolder}"؟`)) return;
 
-  // ربط الأحداث
-  els.refreshBtn.addEventListener("click", loadFolders);
-  els.folderSelect.addEventListener("change", e => renderFiles(e.target.value));
-  els.selectAll.addEventListener("change", e => {
-    document.querySelectorAll(".mgr-file-cb").forEach(cb => cb.checked = e.target.checked);
+  try {
+    setMgrStatus("⏳ جاري إعادة تسمية المجلد...", "#38bdf8");
+    const treeInfo = await getFullTree(cfg);
+    const oldPrefix = `data/${oldFolder}/`;
+    const newPrefix = `data/${newFolder}/`;
+    const targets = treeInfo.tree.filter(
+      (item) => item.type === "blob" && item.path.startsWith(oldPrefix),
+    );
+
+    const updates = [];
+    for (const t of targets) {
+      updates.push({
+        path: newPrefix + t.path.slice(oldPrefix.length),
+        mode: t.mode,
+        type: "blob",
+        sha: t.sha,
+      });
+      updates.push({ path: t.path, mode: t.mode, type: "blob", sha: null });
+    }
+
+    await commitTreeChanges(
+      cfg,
+      treeInfo,
+      updates,
+      `Rename folder data/${oldFolder} -> data/${newFolder}`,
+    );
+    await loadManagerFolders();
+    mgrEls.folderSelect.value = newFolder;
+    renderManagerFiles(newFolder);
+    setMgrStatus(`✅ تم تغيير اسم المجلد إلى ${newFolder} بنجاح.`, "#22c55e");
+  } catch (e) {
+    setMgrStatus(`❌ فشل تعديل الاسم: ${e.message}`, "#ef4444");
+  }
+}
+
+if (mgrEls.folderSelect) {
+  mgrEls.refreshBtn.addEventListener("click", loadManagerFolders);
+  mgrEls.folderSelect.addEventListener("change", (e) =>
+    renderManagerFiles(e.target.value),
+  );
+  mgrEls.selectAll.addEventListener("change", (e) => {
+    document
+      .querySelectorAll(".mgr-file-cb")
+      .forEach((cb) => (cb.checked = e.target.checked));
   });
-  els.deleteFilesBtn.addEventListener("click", deleteSelectedFiles);
-  els.deleteFolderBtn.addEventListener("click", deleteWholeFolder);
-  els.renameBtn.addEventListener("click", renameFolder);
+  mgrEls.deleteFilesBtn.addEventListener("click", deleteSelectedFiles);
+  mgrEls.deleteFolderBtn.addEventListener("click", deleteWholeFolder);
+  mgrEls.renameBtn.addEventListener("click", renameFolder);
+}
 
-  // تحميل تلقائي إذا كان التوكن محفوظاً
-  if (getRepoConfig().token) loadFolders();
-})();
+// === 12. التشغيل الأولي عند فتح الصفحة ===
+loadManifestOptions().then(loadGitHubFolders);
+if (getGhConfig().token) loadManagerFolders();
