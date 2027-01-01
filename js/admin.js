@@ -583,3 +583,234 @@ document.getElementById("btn-save-gh").addEventListener("click", loadGitHubFolde
 // تحميل القوائم عند فتح الصفحة
 loadManifestOptions().then(loadGitHubFolders);
 
+(() => {
+  // عدّل هذه الدالة إذا كان اسم مفتاح التوكن أو معرف الـ input مختلفاً عندك
+  function getRepoConfig() {
+    const tokenInput = document.querySelector("#github-token, #gh-token, #token");
+    const token = (tokenInput?.value || localStorage.getItem("github_token") || localStorage.getItem("gh_token") || "").trim();
+    return {
+      owner: "abdullah-abdoh",
+      repo: "svu-quizzes",
+      branch: "main",
+      token
+    };
+  }
+
+  const els = {
+    folderSelect: document.getElementById("mgr-folder-select"),
+    refreshBtn: document.getElementById("mgr-refresh-btn"),
+    actionsBox: document.getElementById("mgr-folder-actions"),
+    renameInput: document.getElementById("mgr-rename-input"),
+    renameBtn: document.getElementById("mgr-rename-btn"),
+    filesCount: document.getElementById("mgr-files-count"),
+    selectAll: document.getElementById("mgr-select-all"),
+    filesList: document.getElementById("mgr-files-list"),
+    deleteFilesBtn: document.getElementById("mgr-delete-files-btn"),
+    deleteFolderBtn: document.getElementById("mgr-delete-folder-btn"),
+    status: document.getElementById("mgr-status")
+  };
+
+  if (!els.folderSelect) return;
+
+  function setStatus(msg, color = "#94a3b8") {
+    els.status.style.color = color;
+    els.status.textContent = msg;
+  }
+
+  async function ghFetch(url, token, options = {}) {
+    const res = await fetch(url, {
+      ...options,
+      headers: {
+        Accept: "application/vnd.github+json",
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        "Content-Type": "application/json",
+        ...(options.headers || {})
+      }
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw new Error(err.message || `HTTP ${res.status}`);
+    }
+    return res.json();
+  }
+
+  // جلب شجرة الفرع الحالية
+  async function getFullTree({ owner, repo, branch, token }) {
+    const ref = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${branch}`, token);
+    const commitSha = ref.object.sha;
+    const commit = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/commits/${commitSha}`, token);
+    const baseTreeSha = commit.tree.sha;
+    const treeData = await ghFetch(`https://api.github.com/repos/${owner}/${repo}/git/trees/${baseTreeSha}?recursive=1`, token);
+    return { commitSha, baseTreeSha, tree: treeData.tree };
+  }
+
+  // تنفيذ تعديل Tree بـ Commit واحد
+  async function commitTreeChanges(cfg, { commitSha, baseTreeSha }, treeUpdates, message) {
+    const newTree = await ghFetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/trees`, cfg.token, {
+      method: "POST",
+      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeUpdates })
+    });
+    const newCommit = await ghFetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/commits`, cfg.token, {
+      method: "POST",
+      body: JSON.stringify({ message, tree: newTree.sha, parents: [commitSha] })
+    });
+    await ghFetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/refs/heads/${cfg.branch}`, cfg.token, {
+      method: "PATCH",
+      body: JSON.stringify({ sha: newCommit.sha })
+    });
+  }
+
+  let cachedBlobs = [];
+
+  // 1. تحميل المجلدات داخل data/
+  async function loadFolders() {
+    const cfg = getRepoConfig();
+    if (!cfg.token) {
+      setStatus("أدخل الـ GitHub Token أولاً ثم اضغط تحديث.", "#f59e0b");
+      return;
+    }
+    try {
+      setStatus("⏳ جاري جلب المجلدات...", "#38bdf8");
+      const { tree } = await getFullTree(cfg);
+      cachedBlobs = tree.filter(item => item.type === "blob" && item.path.startsWith("data/"));
+
+      const folders = [...new Set(
+        cachedBlobs
+          .map(b => b.path.split("/")[1])
+          .filter(Boolean)
+      )].sort();
+
+      els.folderSelect.innerHTML = `<option value="">-- اختر مجلداً (${folders.length}) --</option>` +
+        folders.map(f => `<option value="${f}">${f}</option>`).join("");
+
+      els.actionsBox.style.display = "none";
+      setStatus("✅ تم تحديث القائمة.", "#22c55e");
+    } catch (e) {
+      setStatus(`❌ خطأ في الجلب: ${e.message}`, "#ef4444");
+    }
+  }
+
+  // 2. عرض الملفات داخل المجلد المختار
+  function renderFiles(folder) {
+    if (!folder) {
+      els.actionsBox.style.display = "none";
+      return;
+    }
+    const prefix = `data/${folder}/`;
+    const files = cachedBlobs.filter(b => b.path.startsWith(prefix));
+    els.filesCount.textContent = files.length;
+    els.renameInput.value = folder;
+    els.selectAll.checked = false;
+
+    els.filesList.innerHTML = files.map(f => {
+      const rel = f.path.slice(prefix.length);
+      return `
+        <label style="display: flex; align-items: center; gap: 8px; color: #e2e8f0; cursor: pointer; padding: 4px 6px; border-radius: 4px;">
+          <input type="checkbox" class="mgr-file-cb" value="${f.path}" />
+          <span dir="ltr" style="font-family: monospace; font-size: 0.9rem;">${rel}</span>
+        </label>`;
+    }).join("");
+
+    els.actionsBox.style.display = "block";
+    setStatus("");
+  }
+
+  // 3. حذف الملفات المحددة
+  async function deleteSelectedFiles() {
+    const cfg = getRepoConfig();
+    const folder = els.folderSelect.value;
+    const selected = [...document.querySelectorAll(".mgr-file-cb:checked")].map(cb => cb.value);
+
+    if (!selected.length) return setStatus("اختر ملفاً واحداً على الأقل.", "#f59e0b");
+    if (!confirm(`هل أنت متأكد من حذف ${selected.length} ملف(ات) من مجلد ${folder}؟`)) return;
+
+    try {
+      setStatus("⏳ جاري حذف الملفات...", "#38bdf8");
+      const treeInfo = await getFullTree(cfg);
+      const updates = selected.map(path => ({ path, mode: "100644", type: "blob", sha: null }));
+      await commitTreeChanges(cfg, treeInfo, updates, `Delete ${selected.length} file(s) from data/${folder}`);
+      await loadFolders();
+      if ([...els.folderSelect.options].some(o => o.value === folder)) {
+        els.folderSelect.value = folder;
+        renderFiles(folder);
+      }
+      setStatus("✅ تم حذف الملفات المحددة بنجاح (بـ Commit واحد).", "#22c55e");
+    } catch (e) {
+      setStatus(`❌ فشل الحذف: ${e.message}`, "#ef4444");
+    }
+  }
+
+  // 4. حذف المجلد بالكامل
+  async function deleteWholeFolder() {
+    const cfg = getRepoConfig();
+    const folder = els.folderSelect.value;
+    if (!folder) return;
+    if (!confirm(`⚠️ تحذير: سيتم حذف المجلد "data/${folder}" بالكامل مع جميع ملفاته!\nهل أنت متأكد؟`)) return;
+
+    try {
+      setStatus(`⏳ جاري حذف المجلد ${folder}...`, "#38bdf8");
+      const treeInfo = await getFullTree(cfg);
+      const prefix = `data/${folder}/`;
+      const targets = treeInfo.tree.filter(item => item.type === "blob" && item.path.startsWith(prefix));
+      if (!targets.length) return setStatus("المجلد فارغ أو غير موجود.", "#f59e0b");
+
+      const updates = targets.map(t => ({ path: t.path, mode: t.mode, type: "blob", sha: null }));
+      await commitTreeChanges(cfg, treeInfo, updates, `Delete entire folder data/${folder}`);
+      await loadFolders();
+      setStatus(`✅ تم حذف المجلد ${folder} بالكامل بنجاح.`, "#22c55e");
+    } catch (e) {
+      setStatus(`❌ فشل حذف المجلد: ${e.message}`, "#ef4444");
+    }
+  }
+
+  // 5. تعديل اسم المجلد
+  async function renameFolder() {
+    const cfg = getRepoConfig();
+    const oldFolder = els.folderSelect.value;
+    const newFolder = els.renameInput.value.trim();
+
+    if (!oldFolder || !newFolder || newFolder === oldFolder) return;
+    if (!/^[a-zA-Z0-9_-]+$/.test(newFolder)) {
+      return setStatus("❌ الاسم يجب أن يحتوي فقط على أحرف إنكليزية وأرقام و - أو _ بدون فراغات.", "#ef4444");
+    }
+    if ([...els.folderSelect.options].some(o => o.value === newFolder)) {
+      return setStatus("❌ يوجد مجلد بهذا الاسم بالفعل.", "#ef4444");
+    }
+    if (!confirm(`تغيير اسم المجلد من "${oldFolder}" إلى "${newFolder}"؟`)) return;
+
+    try {
+      setStatus("⏳ جاري إعادة تسمية المجلد...", "#38bdf8");
+      const treeInfo = await getFullTree(cfg);
+      const oldPrefix = `data/${oldFolder}/`;
+      const newPrefix = `data/${newFolder}/`;
+      const targets = treeInfo.tree.filter(item => item.type === "blob" && item.path.startsWith(oldPrefix));
+
+      const updates = [];
+      for (const t of targets) {
+        updates.push({ path: newPrefix + t.path.slice(oldPrefix.length), mode: t.mode, type: "blob", sha: t.sha });
+        updates.push({ path: t.path, mode: t.mode, type: "blob", sha: null });
+      }
+
+      await commitTreeChanges(cfg, treeInfo, updates, `Rename folder data/${oldFolder} -> data/${newFolder}`);
+      await loadFolders();
+      els.folderSelect.value = newFolder;
+      renderFiles(newFolder);
+      setStatus(`✅ تم تغيير اسم المجلد إلى ${newFolder} بنجاح.`, "#22c55e");
+    } catch (e) {
+      setStatus(`❌ فشل تعديل الاسم: ${e.message}`, "#ef4444");
+    }
+  }
+
+  // ربط الأحداث
+  els.refreshBtn.addEventListener("click", loadFolders);
+  els.folderSelect.addEventListener("change", e => renderFiles(e.target.value));
+  els.selectAll.addEventListener("change", e => {
+    document.querySelectorAll(".mgr-file-cb").forEach(cb => cb.checked = e.target.checked);
+  });
+  els.deleteFilesBtn.addEventListener("click", deleteSelectedFiles);
+  els.deleteFolderBtn.addEventListener("click", deleteWholeFolder);
+  els.renameBtn.addEventListener("click", renameFolder);
+
+  // تحميل تلقائي إذا كان التوكن محفوظاً
+  if (getRepoConfig().token) loadFolders();
+})();
