@@ -4,8 +4,11 @@ const THEME_KEY = "quiz_platform_theme";
 let activeTab = "form-tab";
 let formQuestions = [];
 
-// === 1. الوضع الليلي ===
+// ==========================================================================
+// 1. الوضع الليلي (Theme Toggle)
+// ==========================================================================
 const themeBtn = document.getElementById("btn-theme-toggle");
+
 function applyTheme(theme) {
   document.documentElement.setAttribute("data-theme", theme);
   localStorage.setItem(THEME_KEY, theme);
@@ -13,7 +16,9 @@ function applyTheme(theme) {
     themeBtn.textContent = theme === "dark" ? "☀️ نهاري" : "🌙 ليلي";
   }
 }
+
 applyTheme(localStorage.getItem(THEME_KEY) || "light");
+
 themeBtn?.addEventListener("click", () => {
   const next =
     document.documentElement.getAttribute("data-theme") === "dark"
@@ -22,7 +27,9 @@ themeBtn?.addEventListener("click", () => {
   applyTheme(next);
 });
 
-// === 2. أدوات مساعدة ===
+// ==========================================================================
+// 2. أدوات مساعدة (Helpers)
+// ==========================================================================
 function escapeHtml(str) {
   return String(str || "")
     .replace(/&/g, "&amp;")
@@ -45,7 +52,9 @@ function showStatus(elId, msg, isOk) {
   el.className = `status-banner ${isOk ? "ok" : "err"}`;
 }
 
-// === 3. إعدادات GitHub ===
+// ==========================================================================
+// 3. إعدادات GitHub (Configuration)
+// ==========================================================================
 const savedGh = JSON.parse(localStorage.getItem(GH_CONFIG_KEY) || "{}");
 if (savedGh.owner) document.getElementById("gh-owner").value = savedGh.owner;
 if (savedGh.repo) document.getElementById("gh-repo").value = savedGh.repo;
@@ -68,7 +77,9 @@ document.getElementById("btn-save-gh").addEventListener("click", () => {
   loadManagerFolders();
 });
 
-// === 4. تحميل قائمة المواد الحالية (من manifest.json ثم GitHub) ===
+// ==========================================================================
+// 4. تحميل قائمة المواد الحالية (Manifest & GitHub)
+// ==========================================================================
 async function loadManifestOptions() {
   try {
     const res = await fetch(`./data/manifest.json?t=${Date.now()}`, {
@@ -123,7 +134,9 @@ async function loadGitHubFolders() {
   }
 }
 
-// === 5. التبديل بين التبويبات ===
+// ==========================================================================
+// 5. التبديل بين التبويبات (Tabs)
+// ==========================================================================
 document.querySelectorAll(".tab-btn").forEach((btn) => {
   btn.addEventListener("click", () => {
     activeTab = btn.dataset.tab;
@@ -137,7 +150,9 @@ document.querySelectorAll(".tab-btn").forEach((btn) => {
   });
 });
 
-// === 6. الفورم: إضافة سؤال ===
+// ==========================================================================
+// 6. الفورم: إضافة وعرض الأسئلة (Manual Form)
+// ==========================================================================
 document.getElementById("btn-add-question").addEventListener("click", () => {
   const question = document.getElementById("q-text").value.trim();
   const code = document.getElementById("q-code").value.trim() || null;
@@ -145,7 +160,7 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
   const options = optInputs.map((i) => i.value.trim());
   const correctIndex = parseInt(
     document.querySelector('input[name="correct-opt"]:checked').value,
-    10,
+    10
   );
   const explanation = document.getElementById("q-exp").value.trim();
 
@@ -156,7 +171,7 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
     return showStatus(
       "action-status",
       "الرجاء تعبئة جميع الخيارات الأربعة.",
-      false,
+      false
     );
   }
 
@@ -164,7 +179,10 @@ document.getElementById("btn-add-question").addEventListener("click", () => {
     .getElementById("file-name")
     .value.replace(/\.json$/i, "")
     .toUpperCase();
-  const id = `${fileBase || "LEC"}-Q${String(formQuestions.length + 1).padStart(2, "0")}`;
+  const id = `${fileBase || "LEC"}-Q${String(formQuestions.length + 1).padStart(
+    2,
+    "0"
+  )}`;
 
   formQuestions.push({
     id,
@@ -210,7 +228,9 @@ function renderFormList() {
   });
 }
 
-// === 7. JSON: رفع وفحص وبناء الملف النهائي ===
+// ==========================================================================
+// 7. JSON: رفع وفحص وبناء الملف النهائي
+// ==========================================================================
 document.getElementById("json-file-input").addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (!file) return;
@@ -237,14 +257,14 @@ function validateJsonBox() {
         typeof q.correctIndex !== "number"
       ) {
         throw new Error(
-          `السؤال رقم ${i + 1} ينقصه question أو options أو correctIndex.`,
+          `السؤال رقم ${i + 1} ينقصه question أو options أو correctIndex.`
         );
       }
     });
     showStatus(
       "json-check-banner",
       `✅ الملف سليم 100% ويحتوي على ${list.length} سؤال.`,
-      true,
+      true
     );
     return parsed;
   } catch (err) {
@@ -264,7 +284,7 @@ function buildFinalPayload() {
       showStatus(
         "action-status",
         "أضف سؤالاً واحداً على الأقل قبل الحفظ.",
-        false,
+        false
       );
       return null;
     }
@@ -287,7 +307,9 @@ function buildFinalPayload() {
   return parsed;
 }
 
-// === 8. تحميل JSON محلياً ===
+// ==========================================================================
+// 8. تحميل JSON محلياً (Download Local)
+// ==========================================================================
 document.getElementById("btn-download-json").addEventListener("click", () => {
   const payload = buildFinalPayload();
   if (!payload) return;
@@ -311,11 +333,13 @@ document.getElementById("btn-download-json").addEventListener("click", () => {
   showStatus(
     "action-status",
     `✅ تم تنزيل ${fileName}. ضعه داخل data/${slug}/ ثم شغّل: node scripts/generate-manifest.js`,
-    true,
+    true
   );
 });
 
-// === 9. النشر المباشر على GitHub ===
+// ==========================================================================
+// 9. النشر المباشر على GitHub (Publish File)
+// ==========================================================================
 document
   .getElementById("btn-publish-github")
   .addEventListener("click", async () => {
@@ -329,7 +353,7 @@ document
 
       if (!owner || !repo || !token) {
         throw new Error(
-          "أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.",
+          "أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً."
         );
       }
       if (!slug || !fileName) {
@@ -351,7 +375,10 @@ document
       showStatus("action-status", "⏳ جاري رفع الملف إلى GitHub...", true);
 
       let sha = undefined;
-      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, {
+        headers,
+        cache: "no-store",
+      });
       if (checkRes.ok) {
         const existing = await checkRes.json();
         sha = existing.sha;
@@ -378,7 +405,7 @@ document
       showStatus(
         "action-status",
         `✅ تم نشر ${filePath} بنجاح! خلال ~30 ثانية سيحدّث GitHub Actions الموقع تلقائياً.`,
-        true,
+        true
       );
       loadManagerFolders();
     } catch (err) {
@@ -386,7 +413,9 @@ document
     }
   });
 
-// === 10. إنشاء مجلد مادة جديدة (عبر meta.json) ===
+// ==========================================================================
+// 10. إنشاء مجلد مادة جديدة (Create Subject Folder via meta.json)
+// ==========================================================================
 document
   .getElementById("btn-create-subject")
   .addEventListener("click", async () => {
@@ -394,7 +423,7 @@ document
       const { owner, repo, branch, token } = getGhConfig();
       if (!owner || !repo || !token) {
         throw new Error(
-          "أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً.",
+          "أدخل اسم المستودع والـ Token في إعدادات GitHub بالأعلى أولاً."
         );
       }
 
@@ -413,7 +442,7 @@ document
       }
       if (!/^[a-z0-9-_]+$/.test(rawSlug)) {
         throw new Error(
-          "اسم المجلد يجب أن يحتوي فقط على أحرف إنكليزية وأرقام وشرطة (- أو _) بدون مسافات.",
+          "اسم المجلد يجب أن يحتوي فقط على أحرف إنكليزية وأرقام وشرطة (- أو _) بدون مسافات."
         );
       }
 
@@ -436,10 +465,13 @@ document
       showStatus(
         "create-sub-status",
         "⏳ جاري إنشاء المجلد على GitHub...",
-        true,
+        true
       );
 
-      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, { headers });
+      const checkRes = await fetch(`${apiUrl}?ref=${branch}`, {
+        headers,
+        cache: "no-store",
+      });
       if (checkRes.ok) {
         throw new Error(`المجلد data/${rawSlug} موجود مسبقاً!`);
       }
@@ -472,7 +504,7 @@ document
       showStatus(
         "create-sub-status",
         `✅ تم إنشاء المجلد ${rawSlug} بنجاح وتم تحديده بالأسفل! سيظهر بالموقع خلال ~30 ثانية.`,
-        true,
+        true
       );
       loadManagerFolders();
     } catch (err) {
@@ -480,7 +512,9 @@ document
     }
   });
 
-// === 11. إدارة المجلدات والملفات (حذف / تعديل اسم عبر Git Trees API) ===
+// ==========================================================================
+// 11. إدارة المجلدات والملفات (Git Trees API — Full Tree Rebuild)
+// ==========================================================================
 const mgrEls = {
   folderSelect: document.getElementById("mgr-folder-select"),
   refreshBtn: document.getElementById("mgr-refresh-btn"),
@@ -505,6 +539,7 @@ function setMgrStatus(msg, color = "#94a3b8") {
 
 async function ghTreeFetch(url, token, options = {}) {
   const res = await fetch(url, {
+    cache: "no-store",
     ...options,
     headers: {
       Accept: "application/vnd.github+json",
@@ -523,34 +558,39 @@ async function ghTreeFetch(url, token, options = {}) {
 async function getFullTree({ owner, repo, branch, token }) {
   const ref = await ghTreeFetch(
     `https://api.github.com/repos/${owner}/${repo}/git/ref/heads/${branch}`,
-    token,
+    token
   );
   const commitSha = ref.object.sha;
   const commit = await ghTreeFetch(
     `https://api.github.com/repos/${owner}/${repo}/git/commits/${commitSha}`,
-    token,
+    token
   );
   const baseTreeSha = commit.tree.sha;
   const treeData = await ghTreeFetch(
     `https://api.github.com/repos/${owner}/${repo}/git/trees/${baseTreeSha}?recursive=1`,
-    token,
+    token
   );
+  if (treeData.truncated) {
+    throw new Error("شجرة المستودع كبيرة جداً ولا يمكن تعديلها تلقائياً.");
+  }
   return { commitSha, baseTreeSha, tree: treeData.tree };
 }
 
-async function commitTreeChanges(
-  cfg,
-  { commitSha, baseTreeSha },
-  treeUpdates,
-  message,
-) {
+async function commitNewTree(cfg, commitSha, items, message) {
+  const tree = items.map((item) => ({
+    path: item.path,
+    mode: item.mode,
+    type: item.type,
+    sha: item.sha,
+  }));
+
   const newTree = await ghTreeFetch(
     `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/trees`,
     cfg.token,
     {
       method: "POST",
-      body: JSON.stringify({ base_tree: baseTreeSha, tree: treeUpdates }),
-    },
+      body: JSON.stringify({ tree }),
+    }
   );
   const newCommit = await ghTreeFetch(
     `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/commits`,
@@ -558,7 +598,7 @@ async function commitTreeChanges(
     {
       method: "POST",
       body: JSON.stringify({ message, tree: newTree.sha, parents: [commitSha] }),
-    },
+    }
   );
   await ghTreeFetch(
     `https://api.github.com/repos/${cfg.owner}/${cfg.repo}/git/refs/heads/${cfg.branch}`,
@@ -566,7 +606,7 @@ async function commitTreeChanges(
     {
       method: "PATCH",
       body: JSON.stringify({ sha: newCommit.sha }),
-    },
+    }
   );
 }
 
@@ -574,7 +614,10 @@ async function loadManagerFolders() {
   if (!mgrEls.folderSelect) return;
   const cfg = getGhConfig();
   if (!cfg.owner || !cfg.repo || !cfg.token) {
-    setMgrStatus("أدخل إعدادات GitHub والـ Token أولاً ثم اضغط تحديث.", "#f59e0b");
+    setMgrStatus(
+      "أدخل إعدادات GitHub والـ Token أولاً ثم اضغط تحديث.",
+      "#f59e0b"
+    );
     return;
   }
   try {
@@ -584,14 +627,21 @@ async function loadManagerFolders() {
       (item) =>
         item.type === "blob" &&
         item.path.startsWith("data/") &&
-        item.path.split("/").length > 2,
+        item.path.split("/").length > 2
     );
 
-    const folders = [...new Set(cachedBlobs.map((b) => b.path.split("/")[1]))].sort();
+    const folders = [
+      ...new Set(cachedBlobs.map((b) => b.path.split("/")[1])),
+    ].sort();
 
     mgrEls.folderSelect.innerHTML =
       `<option value="">-- اختر مجلداً (${folders.length}) --</option>` +
-      folders.map((f) => `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`).join("");
+      folders
+        .map(
+          (f) =>
+            `<option value="${escapeHtml(f)}">${escapeHtml(f)}</option>`
+        )
+        .join("");
 
     mgrEls.actionsBox.style.display = "none";
     setMgrStatus("✅ تم تحديث القائمة.", "#22c55e");
@@ -630,26 +680,33 @@ async function deleteSelectedFiles() {
   const cfg = getGhConfig();
   const folder = mgrEls.folderSelect.value;
   const selected = [...document.querySelectorAll(".mgr-file-cb:checked")].map(
-    (cb) => cb.value,
+    (cb) => cb.value
   );
 
-  if (!selected.length) return setMgrStatus("اختر ملفاً واحداً على الأقل.", "#f59e0b");
-  if (!confirm(`هل أنت متأكد من حذف ${selected.length} ملف(ات) من مجلد ${folder}؟`)) return;
+  if (!selected.length) {
+    return setMgrStatus("اختر ملفاً واحداً على الأقل.", "#f59e0b");
+  }
+  if (
+    !confirm(
+      `هل أنت متأكد من حذف ${selected.length} ملف(ات) من مجلد ${folder}؟`
+    )
+  ) {
+    return;
+  }
 
   try {
     setMgrStatus("⏳ جاري حذف الملفات...", "#38bdf8");
     const treeInfo = await getFullTree(cfg);
-    const updates = selected.map((path) => ({
-      path,
-      mode: "100644",
-      type: "blob",
-      sha: null,
-    }));
-    await commitTreeChanges(
+    const selectedSet = new Set(selected);
+    const remaining = treeInfo.tree.filter(
+      (item) => item.type !== "tree" && !selectedSet.has(item.path)
+    );
+
+    await commitNewTree(
       cfg,
-      treeInfo,
-      updates,
-      `Delete ${selected.length} file(s) from data/${folder}`,
+      treeInfo.commitSha,
+      remaining,
+      `Delete ${selected.length} file(s) from data/${folder}`
     );
     await loadManagerFolders();
     if ([...mgrEls.folderSelect.options].some((o) => o.value === folder)) {
@@ -668,7 +725,7 @@ async function deleteWholeFolder() {
   if (!folder) return;
   if (
     !confirm(
-      `⚠️ تحذير: سيتم حذف المجلد "data/${folder}" بالكامل مع جميع ملفاته!\nهل أنت متأكد؟`,
+      `⚠️ تحذير: سيتم حذف المجلد "data/${folder}" بالكامل مع جميع ملفاته!\nهل أنت متأكد؟`
     )
   ) {
     return;
@@ -678,22 +735,18 @@ async function deleteWholeFolder() {
     setMgrStatus(`⏳ جاري حذف المجلد ${folder}...`, "#38bdf8");
     const treeInfo = await getFullTree(cfg);
     const prefix = `data/${folder}/`;
-    const targets = treeInfo.tree.filter(
-      (item) => item.type === "blob" && item.path.startsWith(prefix),
-    );
-    if (!targets.length) return setMgrStatus("المجلد فارغ أو غير موجود.", "#f59e0b");
+    const allFiles = treeInfo.tree.filter((item) => item.type !== "tree");
+    const remaining = allFiles.filter((item) => !item.path.startsWith(prefix));
 
-    const updates = targets.map((t) => ({
-      path: t.path,
-      mode: t.mode,
-      type: "blob",
-      sha: null,
-    }));
-    await commitTreeChanges(
+    if (remaining.length === allFiles.length) {
+      return setMgrStatus("المجلد فارغ أو غير موجود.", "#f59e0b");
+    }
+
+    await commitNewTree(
       cfg,
-      treeInfo,
-      updates,
-      `Delete entire folder data/${folder}`,
+      treeInfo.commitSha,
+      remaining,
+      `Delete entire folder data/${folder}`
     );
     await loadManagerFolders();
     setMgrStatus(`✅ تم حذف المجلد ${folder} بالكامل بنجاح.`, "#22c55e");
@@ -711,7 +764,7 @@ async function renameFolder() {
   if (!/^[a-zA-Z0-9_-]+$/.test(newFolder)) {
     return setMgrStatus(
       "❌ الاسم يجب أن يحتوي فقط على أحرف إنكليزية وأرقام و - أو _ بدون فراغات.",
-      "#ef4444",
+      "#ef4444"
     );
   }
   if ([...mgrEls.folderSelect.options].some((o) => o.value === newFolder)) {
@@ -724,26 +777,20 @@ async function renameFolder() {
     const treeInfo = await getFullTree(cfg);
     const oldPrefix = `data/${oldFolder}/`;
     const newPrefix = `data/${newFolder}/`;
-    const targets = treeInfo.tree.filter(
-      (item) => item.type === "blob" && item.path.startsWith(oldPrefix),
-    );
 
-    const updates = [];
-    for (const t of targets) {
-      updates.push({
-        path: newPrefix + t.path.slice(oldPrefix.length),
-        mode: t.mode,
-        type: "blob",
-        sha: t.sha,
-      });
-      updates.push({ path: t.path, mode: t.mode, type: "blob", sha: null });
-    }
+    const updated = treeInfo.tree
+      .filter((item) => item.type !== "tree")
+      .map((item) =>
+        item.path.startsWith(oldPrefix)
+          ? { ...item, path: newPrefix + item.path.slice(oldPrefix.length) }
+          : item
+      );
 
-    await commitTreeChanges(
+    await commitNewTree(
       cfg,
-      treeInfo,
-      updates,
-      `Rename folder data/${oldFolder} -> data/${newFolder}`,
+      treeInfo.commitSha,
+      updated,
+      `Rename folder data/${oldFolder} -> data/${newFolder}`
     );
     await loadManagerFolders();
     mgrEls.folderSelect.value = newFolder;
@@ -757,7 +804,7 @@ async function renameFolder() {
 if (mgrEls.folderSelect) {
   mgrEls.refreshBtn.addEventListener("click", loadManagerFolders);
   mgrEls.folderSelect.addEventListener("change", (e) =>
-    renderManagerFiles(e.target.value),
+    renderManagerFiles(e.target.value)
   );
   mgrEls.selectAll.addEventListener("change", (e) => {
     document
@@ -769,6 +816,8 @@ if (mgrEls.folderSelect) {
   mgrEls.renameBtn.addEventListener("click", renameFolder);
 }
 
-// === 12. التشغيل الأولي عند فتح الصفحة ===
+// ==========================================================================
+// 12. التشغيل الأولي عند فتح الصفحة (Init)
+// ==========================================================================
 loadManifestOptions().then(loadGitHubFolders);
 if (getGhConfig().token) loadManagerFolders();
